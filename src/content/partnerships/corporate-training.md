@@ -1,21 +1,20 @@
 ---
 title: "Corporate training"
-description: "Training built around your teams, from executive briefings for leadership to multi-day technical workshops."
+description: "AI and machine learning training designed for your team, from short executive briefings to multi-day technical workshops."
 featured: true
-gets: "Training built around your teams"
+gets: "Training built around your team and domain"
 time: "Half a day to five days"
-funding: "Scoped and quoted for your organization"
+funding: "Quoted based on scope"
 order: 2
 link: "/training"
 ---
 
-We design and deliver AI training programs tailored to your organization's needs, industry context, and skill levels.
+We design and run AI training for organizations based on their domain and technical background.
 
-**Training options include:**
-- Executive AI briefings for C-suite and senior leaders
-- Multi-day technical workshops for employees
-- Half-day workshops on specific topics
-- Ongoing project guidance and mentorship
+Formats include:
+- Half-day or full-day briefings for senior leaders
+- Multi-day technical workshops for engineering and analytics staff
+- Short sessions on specific topics such as large language models
+- Follow-up project guidance after training
 
-Our instructors bring both academic rigor and practical experience, ensuring your teams gain skills they can immediately apply.
-
+Sessions are taught by people who work directly with these methods in research and production.

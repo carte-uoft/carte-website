@@ -1,17 +1,16 @@
 ---
 title: "Capstone design projects"
-description: "Upper-year engineering students work on your applied AI problem for a semester, with faculty supervision."
+description: "A team of upper-year engineering students works on your problem over a semester with faculty supervision."
 featured: false
 order: 4
 ---
 
-If you have an applied AI research project but limited budget for sponsored research, consider engaging upper-year undergraduate students through capstone design projects.
+If you have an applied AI problem to explore without committing to a full sponsored research grant, upper-year undergraduate teams can take it on as a capstone design project.
 
-**How it works:**
-- You propose a real-world problem or challenge
-- Student teams work on the project over a semester
-- Faculty supervision ensures quality and rigor
-- You gain fresh perspectives and potential solutions
+How it works:
+- You propose a concrete engineering or data problem
+- A student team works on it over one academic semester
+- A faculty supervisor oversees technical progress
+- Your team reviews the prototype and final report
 
-This is a great way to explore AI applications while connecting with emerging talent.
-
+Capstone projects work well for early prototypes and exploratory studies.

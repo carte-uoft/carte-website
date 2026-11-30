@@ -1,23 +1,19 @@
 ---
-title: "Customized technical training"
+title: "Technical ML workshops"
 audience: "Technical teams & staff"
-duration: "3-5 days"
-description: "Intensive, hands-on machine learning training customized to your industry and use cases. Employees gain practical skills in Python, data handling, and building ML models relevant to your business."
+duration: "3–5 days"
+description: "Multi-day machine learning workshops built around your sector and data. Participants work in Python on data preparation, model building, and evaluation."
 featured: true
 order: 2
-testimonial:
-  quote: "I have been hearing about AI in the news, and wanted to understand how it could apply to my role."
-  attribution: "Training participant, 2023"
 ---
 
-Our technical training programs are designed to upskill employees with practical, hands-on AI and machine learning skills. Each program is customized to your organization's industry, data, and use cases.
+These workshops are built for engineering, data, and technical staff who need working familiarity with machine learning methods. Examples and datasets are chosen to fit your industry.
 
-**Typical program structure:**
-- **Day 1:** Introduction to AI, Machine Learning, and Data Handling in Python
-- **Day 2:** Industry-specific applications and use cases
-- **Day 3:** Predictive analytics and practical model building
-- **Day 4:** Advanced topics and case studies relevant to your sector
-- **Day 5:** Future of AI and developing an AI strategy for your organization
+Typical five-day structure:
+- Day 1: AI, machine learning foundations, and working with data in Python
+- Day 2: Sector-specific applications and case studies
+- Day 3: Predictive analytics and model building
+- Day 4: Advanced methods relevant to your domain
+- Day 5: Deploying models and planning internal AI projects
 
-Programs can be condensed to 3 days or extended based on your needs and team's experience level.
-
+Programs can be condensed to three days or adapted to your team's background.

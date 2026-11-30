@@ -1,17 +1,10 @@
 ---
 title: "Industry speaker seminars"
-description: "Speak to UofT students, faculty and researchers about how your organization uses AI."
+description: "Give a talk to UofT students and faculty about how your organization applies AI."
 featured: false
 order: 5
 ---
 
-Carte hosts industry speaker seminars where practitioners share insights on AI applications in their industries.
+Carte hosts seminars where practitioners talk through real AI projects and engineering trade-offs with UofT students and faculty.
 
-**Why participate:**
-- Showcase your organization's AI capabilities
-- Connect with top engineering talent
-- Build relationships with faculty researchers
-- Contribute to the AI education community
-
-Past speakers have come from diverse sectors including finance, healthcare, manufacturing, and technology. View past seminars on our YouTube channel.
-
+Speakers have joined us from finance, healthcare, manufacturing, and technology. Recordings of past talks are posted on our YouTube channel.

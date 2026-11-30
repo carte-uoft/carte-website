@@ -5,35 +5,32 @@ import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import { heroImage, heroAlt } from '../assets/hero';
 
-// Three front doors, one house: every audience gets a door of the same size
-// inside the first viewport. The audience is a title in the door's colour;
-// the copy names what each audience actually does with Carte.
+// Three equal entry points inside the first viewport, one per audience.
 const doors = [
   {
     tone: 'partners',
     audience: 'For partners',
-    pitch: 'Training, funded research and student talent through one relationship with UofT Engineering.',
+    pitch: 'Run a sponsored research project, book team training, or co-fund a Mitacs intern with UofT Engineering.',
     label: 'Partner with us',
     href: '/partnerships',
   },
   {
     tone: 'faculty',
     audience: 'For faculty',
-    pitch: 'Supervise a funded Mitacs intern, join the annual ML bootcamp, or get help with an NSERC Alliance application.',
-    label: 'See faculty programs',
+    pitch: 'Supervise a Mitacs Accelerate intern, attend the annual ML bootcamp, or get help with an NSERC Alliance proposal.',
+    label: 'Faculty programs',
     href: '/faculty',
   },
   {
     tone: 'students',
     audience: 'For students',
-    pitch: 'Paid applied-AI research roles, the Mitacs Project Explorer and the student CV bank.',
-    label: 'Find a project',
+    pitch: 'Browse paid applied AI research roles in the Mitacs Project Explorer, or add your CV to the bank that UofT professors search.',
+    label: 'Student opportunities',
     href: '/students',
   },
 ];
 
-// Proof is named work, not aggregate numbers: Director-approved picks from
-// the research collection, with no figures beside them.
+// Director-approved papers from the research collection.
 const recentWorkIds = ['cascadedebate', 'anybald', 'safecasa', 'prostate-cancer-mortality', 'gemmas'];
 const recentWork = await Promise.all(recentWorkIds.map(async id => {
   const paper = await getEntry('research', id);
@@ -45,7 +42,7 @@ const recentWork = await Promise.all(recentWorkIds.map(async id => {
 <BaseLayout title="Home" scrollColorTransition={true}>
   <Hero />
 
-  <!-- Three front doors -->
+  <!-- Three audience entry points -->
   <section class="pb-12 sm:pb-16" aria-label="Who Carte is for">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="door-row">
@@ -60,8 +57,7 @@ const recentWork = await Promise.all(recentWorkIds.map(async id => {
     </div>
   </section>
 
-  <!-- Below lg the hero photo opens the second screen, after the doors, so the
-       doors stay at the top of the first. Lazy: it is below the fold. -->
+  <!-- Below lg the hero photo sits after the doors so the doors stay in the first viewport. -->
   <div class="lg:hidden max-w-7xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
     <Image
       src={heroImage}
@@ -69,16 +65,16 @@ const recentWork = await Promise.all(recentWorkIds.map(async id => {
       widths={[400, 800, 1200]}
       sizes="calc(100vw - 2rem)"
       format="webp"
-      loading="lazy"
-      class="w-full aspect-video object-cover rounded-2xl"
+      loading="eager"
+      class="w-full aspect-video object-cover rounded-xl"
     />
   </div>
 
-  <!-- Recent work: named, dated papers are the proof -->
-  <section class="py-20 lg:py-28 bg-inverse">
+  <!-- Recent work and closing band -->
+  <section class="py-16 lg:py-24 bg-inverse">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="on-inverse mb-16">
-        <h2 class="carte-h2 mb-8 text-on-inverse">Recent work.</h2>
+      <div class="on-inverse mb-14">
+        <h2 class="carte-h2 mb-8 text-on-inverse">Recent work</h2>
         <ul class="work-list">
           {recentWork.map(paper => (
             <li>
@@ -88,34 +84,33 @@ const recentWork = await Promise.all(recentWorkIds.map(async id => {
             </li>
           ))}
         </ul>
-        <a class="work-more" href="/research"><span class="label">See all research</span> →</a>
+        <a class="work-more" href="/research"><span class="label">All research</span> →</a>
       </div>
 
-      <!-- The close: the page's best line at full h2 strength, contact first -->
-      <div class="inverse-cta inverse-cta--lead">
-        <h2>Bring a real problem. Leave with a plan.</h2>
-        <p>From a 3-day genomic ML intensive to LLM workshops for educators, we design AI training for each sector. Training satisfaction: 4.8/5.</p>
+      <div class="home-close on-inverse">
+        <div>
+          <h2>Training and partnerships</h2>
+          <p>We run sector-specific AI training and collaborative research with external organizations, from half-day leadership briefings to multi-year grants.</p>
+        </div>
         <div class="row">
           <a class="inv-btn primary" href="/contact">Get in touch</a>
-          <a class="inv-btn ghost" href="/training">Explore training</a>
+          <a class="inv-btn ghost" href="/training">Training programs</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Newsletter: one field, at the end of the page for readers who want to
-       keep in touch. Its own white surface: by here the dot field has turned
-       U of T Blue. Details are collected on /contact. -->
-  <section class="py-16 bg-card" aria-label="Newsletter">
+  <!-- Newsletter signup -->
+  <section class="py-14 bg-card border-t border-subtle" aria-label="Newsletter">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <form id="home-subscribe-form" class="max-w-md" data-subscribe>
         <div data-subscribe-fields>
-          <label for="home-email" class="carte-label">Newsletter</label>
+          <label for="home-email" class="carte-label">Mailing list</label>
           <div class="flex items-stretch gap-2">
             <input type="email" name="email" id="home-email" class="carte-input h-auto" autocomplete="email" placeholder="you@example.com" required />
             <button type="submit" class="carte-btn-primary shrink-0">Subscribe</button>
           </div>
-          <p class="carte-help">Occasional updates on training, funding calls and events.</p>
+          <p class="carte-help">Occasional emails when new training sessions, funding calls, or student openings are posted.</p>
         </div>
         <p class="carte-status" role="status" data-subscribe-status></p>
       </form>

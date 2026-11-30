@@ -3,28 +3,13 @@ title: "BioZone machine learning intensive"
 audience: "BioZone researchers"
 duration: "3 days"
 year: 2023
-description: "Intensive ML training covering fundamentals through deep learning, with applications to bioscience problems including gene expression analysis and biological data processing."
+description: "Three-day machine learning program for BioZone researchers, covering ML foundations through deep learning with gene expression and bioscience datasets."
 featured: false
 order: 4
-testimonial:
-  quote: "Alex was the highlight of the program for sure - he was a fantastic instructor. You could really tell he knew what he was talking about."
-  attribution: "BioZone participant, 2023"
 ---
 
-A three-day intensive program designed for BioZone researchers, covering:
+A three-day program for BioZone researchers at UofT.
 
-**Day 1: Machine Learning Basics**
-- Introduction to supervised and unsupervised learning
-- Hands-on practice with regression and classification
-- Model evaluation and validation strategies
-
-**Day 2: Application of ML to Bioscience**
-- SVMs, decision trees, and ensemble methods
-- Unsupervised learning for gene expression analysis
-- Applying techniques to public bioscience datasets
-
-**Day 3: Deep Learning**
-- Neural networks and deep learning fundamentals
-- Overview of GPT models and their applications
-- Experimentation with pre-trained models
-
+- Day 1: Supervised and unsupervised learning, regression, classification, and model evaluation
+- Day 2: SVMs, decision trees, ensemble methods, and unsupervised learning on public bioscience and gene expression datasets
+- Day 3: Neural networks, deep learning fundamentals, and working with pre-trained language models

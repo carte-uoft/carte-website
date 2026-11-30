@@ -1,75 +1,82 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection, getEntry } from 'astro:content';
-import CarouselNav from '../components/CarouselNav.astro';
-import CheckItem from '../components/CheckItem.astro';
 
-// Fetch all partnership services from content collection
 const allPartnerships = await getCollection('partnerships');
 
-// Split into featured and secondary, sorted by order
 const featuredServices = allPartnerships
   .filter(p => p.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
 
+const secondaryServices = allPartnerships
+  .filter(p => !p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
 
-// Proof for partners: papers whose problem a named partner set (Director-approved picks)
+// Director-approved papers with named external partners
 const partnerWorkIds = ['cascadedebate', 'anybald', 'prostate-cancer-mortality', 'faste', 'survey-response-evaluation'];
 const partnerWork = await Promise.all(partnerWorkIds.map(async id => {
   const paper = await getEntry('research', id);
   if (!paper?.data.partner) throw new Error(`Partner work: "${id}" missing or has no partner`);
   return paper;
 }));
-// The rows show one sentence of each paper's description
 const firstSentence = (text: string) => text.split(/(?<=\.)\s/)[0];
-// Venues like "ACL 2026 Industry Track" already carry the year
 const withYear = (venue: string, year: number) => venue.includes(String(year)) ? venue : `${venue} · ${year}`;
 
-// Comparison rows: Mitacs (from the funding section below) plus the featured services
 const engagements = [
-  { title: "Mitacs Accelerate", href: "#mitacs-accelerate", gets: "A UofT intern on your problem, with academic supervision", time: "4–6 months per internship, repeatable", funding: "From $7,500 CAD per internship, matched by Mitacs" },
-  ...featuredServices.map(s => ({ title: s.data.title, href: s.data.link, gets: s.data.gets, time: s.data.time, funding: s.data.funding })),
+  {
+    title: 'Mitacs Accelerate',
+    href: '#mitacs-accelerate',
+    gets: 'A UofT student or postdoc intern on your problem, with academic supervision',
+    time: '4–6 months per unit, repeatable',
+    funding: 'From $7,500 CAD per internship, matched by Mitacs',
+  },
+  ...featuredServices.map(s => ({
+    title: s.data.title,
+    href: s.data.link,
+    gets: s.data.gets,
+    time: s.data.time,
+    funding: s.data.funding,
+  })),
 ];
-
-const secondaryServices = allPartnerships
-  .filter(p => !p.data.featured)
-  .sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="Partnerships" description="Partner with Carte for sponsored research, corporate training, AI consulting, and more.">
-  <!-- Hero Section -->
+<BaseLayout title="Partnerships" description="Partner with Carte at UofT Engineering for sponsored research, Mitacs internships, corporate training, and technical advice.">
+  <!-- Hero -->
   <section class="relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 lg:pt-20 pb-12">
       <div class="max-w-3xl">
-        <h1 class="carte-h1 mb-6">
-          One relationship with all of UofT Engineering.
-        </h1>
+        <h1 class="carte-h1 mb-5">Partner with UofT Engineering</h1>
         <p class="text-xl text-muted leading-relaxed">
-          LG Electronics, Sunnybrook, ModiFace and other Toronto organizations have brought problems to Carte. We match each one to faculty and students, and help fund the work through NSERC Alliance and Mitacs.
+          Organizations including LG Electronics, Sunnybrook, ModiFace, and Lorex have brought applied AI problems to Carte. We help scope the project, match it to faculty and students across the Faculty, and apply for matching funding through NSERC Alliance and Mitacs.
         </p>
         <div class="mt-8 flex flex-col sm:flex-row gap-4">
-          <a class="carte-btn-primary" href="/contact">Get in touch</a>
-          <a class="carte-btn-ghost" href="#mitacs-accelerate">See how funding works</a>
+          <a class="carte-btn-primary" href="/contact">Contact us</a>
+          <a class="carte-btn-ghost" href="#mitacs-accelerate">Mitacs funding model</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Four engagements, compared on what differs: what you get, time, funding -->
-  <section class="py-20 lg:py-28">
+  <!-- Ways to work with us -->
+  <section class="py-12 lg:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="carte-h2 mb-8">Four ways to work with us.</h2>
+      <h2 class="carte-h2 mb-6">Ways to work with us</h2>
       <table class="carte-table carte-table--stack">
         <thead>
-          <tr><th scope="col"><span class="sr-only">Engagement</span></th><th scope="col">You get</th><th scope="col">Time</th><th scope="col">How it's paid for</th></tr>
+          <tr>
+            <th scope="col"><span class="sr-only">Engagement</span></th>
+            <th scope="col">What you get</th>
+            <th scope="col">Timeline</th>
+            <th scope="col">Funding</th>
+          </tr>
         </thead>
         <tbody>
           {engagements.map(e => (
             <tr>
               <th scope="row">{e.href ? <a href={e.href} class="link-arrow">{e.title} →</a> : e.title}</th>
-              <td data-label="You get">{e.gets}</td>
-              <td data-label="Time">{e.time}</td>
-              <td data-label="How it's paid for">{e.funding}</td>
+              <td data-label="What you get">{e.gets}</td>
+              <td data-label="Timeline">{e.time}</td>
+              <td data-label="Funding">{e.funding}</td>
             </tr>
           ))}
         </tbody>
@@ -77,10 +84,10 @@ const secondaryServices = allPartnerships
     </div>
   </section>
 
-  <!-- Proof: named partners, what the team built, where it was published -->
-  <section class="pb-20 lg:pb-28">
+  <!-- Named partner projects -->
+  <section class="py-12 lg:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="carte-h2 mb-8">Problems partners brought us.</h2>
+      <h2 class="carte-h2 mb-6">Recent partner projects</h2>
       <ul class="work-list work-list--light max-w-3xl">
         {partnerWork.map(paper => (
           <li>
@@ -90,162 +97,141 @@ const secondaryServices = allPartnerships
           </li>
         ))}
       </ul>
-      <a class="link-arrow mt-6" href="/research">See all research →</a>
+      <a class="link-arrow mt-6" href="/research">All research publications →</a>
     </div>
   </section>
 
-    <!-- Mitacs Accelerate Featured Section -->
-    <section id="mitacs-accelerate" class="py-20 lg:py-28 scroll-mt-24 bg-warm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-4xl mx-auto">
-          <div class="text-center mb-12">
-            <h2 class="carte-h2 mb-4">Mitacs Accelerate</h2>
-            <p class="text-xl text-muted max-w-2xl mx-auto">
-              Mitacs matches your contribution so a UofT student can work on your research problem for four to six months.
+  <!-- Mitacs Accelerate -->
+  <section id="mitacs-accelerate" class="py-16 lg:py-20 scroll-mt-24 bg-warm border-y border-subtle">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <h2 class="carte-h2 mb-3">Mitacs Accelerate</h2>
+        <p class="text-lg text-muted leading-relaxed">
+          Mitacs matches your organization's contribution so a UofT student or postdoctoral fellow can work on your research problem for four to six months under academic supervision.
+        </p>
+      </div>
+
+      <div class="carte-card p-6 sm:p-8 lg:p-10 mb-6">
+        <div class="grid md:grid-cols-2 gap-10 lg:gap-12">
+          <div>
+            <h3 class="carte-h3 mb-3">How it works</h3>
+            <p class="text-body mb-6 leading-relaxed">
+              You contribute starting at $7,500 CAD for a four- to six-month student internship, and Mitacs matches it to form a $15,000 CAD research award. For postdoctoral fellows, a $10,000 CAD contribution is matched to $20,000 CAD.
             </p>
+
+            <h4 class="carte-h4 mb-3 mt-6">What partners get</h4>
+            <ul class="plain-list text-muted mb-6">
+              <li>Government matching doubles your research budget</li>
+              <li>Dedicated graduate students, postdocs, or recent graduates on a specific technical problem</li>
+              <li>A low-risk way to work with students you may want to hire later</li>
+            </ul>
+
+            <h4 class="carte-h4 mb-3 mt-6">What Carte handles</h4>
+            <ul class="plain-list text-muted">
+              <li>Matching your project with qualified students and a faculty supervisor (or supervising directly)</li>
+              <li>Helping draft and submit the Mitacs application</li>
+              <li>Staying involved from initial scoping through completion</li>
+            </ul>
           </div>
-  
-          <div class="carte-card p-8 lg:p-12 mb-8">
-            <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
-              <div>
-                <h3 class="carte-h3 mb-4">How it works for partners</h3>
-                <p class="text-body mb-6 leading-relaxed">
-                  Mitacs Accelerate pairs your organization with a UofT student and an academic supervisor. You contribute starting at <strong>$7,500 CAD</strong> per four- or six-month internship, and Mitacs matches it to create a <strong>$15,000 CAD</strong> research award.
-                </p>
-                
-                <h4 class="carte-h4 mb-3 mt-6">Benefits for your organization</h4>
-                <ul class="space-y-2 text-muted">
-                  <CheckItem iconClass="text-secondary-blue">Government matching doubles what your contribution buys</CheckItem>
-                  <CheckItem iconClass="text-secondary-blue">Work with highly skilled graduate students, postdocs, and recent graduates</CheckItem>
-                  <CheckItem iconClass="text-secondary-blue">Tackle specific problems with dedicated student researchers</CheckItem>
-                  <CheckItem iconClass="text-secondary-blue">Identify potential hires through direct collaboration</CheckItem>
-                </ul>
-                
-                <h4 class="carte-h4 mb-3 mt-6">How Carte helps</h4>
-                <ul class="space-y-2 text-muted">
-                  <CheckItem iconClass="text-secondary-blue">We help you identify and match with qualified students</CheckItem>
-                  <CheckItem iconClass="text-secondary-blue">We provide direct academic supervision</CheckItem>
-                  <CheckItem iconClass="text-secondary-blue">We assist with application drafting and submission to ensure all requirements are met</CheckItem>
-                  <CheckItem iconClass="text-secondary-blue">We support you through the entire process, from project scoping to completion</CheckItem>
-                </ul>
-              </div>
-  
-              <div>
-                <h3 class="carte-h3 mb-4">Funding model</h3>
-                
-                <!-- Funding model: one panel, one switch. The switch swaps the
-                     figures in place so keyboard focus never leaves it. -->
-                <div id="funding-visual" class="relative mb-6" data-model="standard">
-                  <div class="absolute top-0 right-0 flex items-center gap-2">
-                    <button
-                      id="funding-toggle"
-                      type="button"
-                      class="relative inline-flex h-7 w-14 items-center rounded-full bg-uoft-blue-80 transition-colors"
-                      role="switch"
-                      aria-checked="false"
-                      aria-labelledby="funding-toggle-label"
-                    >
-                      <span
-                        id="funding-toggle-slider"
-                        class="inline-block h-5 w-5 transform rounded-full bg-card transition-transform translate-x-1"
-                      ></span>
-                    </button>
-                    <span id="funding-toggle-label" class="text-sm font-medium text-subtle">Postdoc model</span>
-                  </div>
 
-                  <div class="text-center mb-6 pt-12">
-                    <p class="text-sm font-semibold text-muted mb-4">Per 4- or 6-month internship</p>
-
-                    <!-- Funding Flow Diagram -->
-                    <div class="flex flex-col items-center gap-4">
-                      <!-- Partner Contribution -->
-                      <div class="w-full max-w-xs">
-                        <div class="bg-uoft-blue rounded-lg p-4 text-white text-center">
-                          <div class="text-xs font-medium mb-1">Your contribution</div>
-                          <div class="text-2xl font-bold" data-funding="contribution">$7,500 CAD</div>
-                        </div>
-                      </div>
-
-                      <!-- Plus Sign -->
-                      <div class="text-2xl font-bold text-subtle">+</div>
-
-                      <!-- Mitacs Match -->
-                      <div class="w-full max-w-xs">
-                        <div class="bg-secondary-blue rounded-lg p-4 text-white text-center">
-                          <div class="text-xs font-medium mb-1">Mitacs match</div>
-                          <div class="text-2xl font-bold" data-funding="match">$7,500 CAD</div>
-                        </div>
-                      </div>
-
-                      <!-- Equals Sign -->
-                      <div class="text-2xl font-bold text-subtle">=</div>
-
-                      <!-- Total Award -->
-                      <div class="w-full max-w-xs">
-                        <div class="rounded-lg p-5 text-white text-center border-2 bg-uoft-blue border-secondary-blue">
-                          <div class="text-xs font-medium mb-1">Total research award</div>
-                          <div class="text-3xl font-bold" data-funding="total">$15,000 CAD</div>
-                          <div class="text-xs mt-2 opacity-90" data-funding="intern">($10,000+ to intern)</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <p class="text-sm text-body text-center mt-2">
-                      <strong class="text-secondary-blue">Internships are repeatable:</strong> For example, 3 four-month internships = one full year of research with sponsored funding
-                  </p>
-                </div>
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-6">
+              <h3 class="carte-h3 m-0">Funding breakdown</h3>
+              <div class="flex items-center gap-2">
+                <button
+                  id="funding-toggle"
+                  type="button"
+                  class="relative inline-flex h-7 w-14 items-center rounded-full bg-uoft-blue-80 transition-colors"
+                  role="switch"
+                  aria-checked="false"
+                  aria-labelledby="funding-toggle-label"
+                >
+                  <span
+                    id="funding-toggle-slider"
+                    class="inline-block h-5 w-5 transform rounded-full bg-card transition-transform translate-x-1"
+                  ></span>
+                </button>
+                <span id="funding-toggle-label" class="text-sm font-medium text-subtle">Postdoc model</span>
               </div>
             </div>
-          </div>
-  
-          <div class="rounded-lg p-6 border bg-sunken border-subtle">
-            <p class="text-body text-center max-w-xl mx-auto">
-              <strong>Eligible organizations:</strong> for-profit corporations, not-for-profit corporations, hospitals, municipalities and Indigenous governments in Canada. For-profit partners contribute private-sector funds; projects with other partners must show an economic or productivity focus. Organizations outside Canada can join a project that has a Canadian partner.
-            </p>
+
+            <div id="funding-visual" data-model="standard">
+              <p class="text-sm font-medium text-muted mb-4">Per 4- to 6-month internship unit</p>
+
+              <div class="flex flex-col gap-3 max-w-sm">
+                <div class="bg-uoft-blue rounded-lg p-4 text-white flex items-baseline justify-between gap-3">
+                  <span class="text-xs font-medium">Partner contribution</span>
+                  <span class="text-lg sm:text-xl font-bold tabular-nums whitespace-nowrap" data-funding="contribution">$7,500 CAD</span>
+                </div>
+
+                <div class="text-sm font-bold text-subtle pl-4">+</div>
+
+                <div class="bg-secondary-blue rounded-lg p-4 text-white flex items-baseline justify-between gap-3">
+                  <span class="text-xs font-medium">Mitacs match</span>
+                  <span class="text-lg sm:text-xl font-bold tabular-nums whitespace-nowrap" data-funding="match">$7,500 CAD</span>
+                </div>
+
+                <div class="text-sm font-bold text-subtle pl-4">=</div>
+
+                <div class="rounded-lg p-5 text-white border-2 bg-uoft-blue border-secondary-blue">
+                  <div class="flex items-baseline justify-between gap-3">
+                    <span class="text-xs font-medium">Total research award</span>
+                    <span class="text-xl sm:text-2xl font-bold tabular-nums whitespace-nowrap" data-funding="total">$15,000 CAD</span>
+                  </div>
+                  <div class="text-xs mt-1.5 text-on-inverse-muted text-right tabular-nums" data-funding="intern">($10,000+ to intern)</div>
+                </div>
+              </div>
+
+              <p class="text-sm text-muted mt-5 leading-relaxed max-w-sm">
+                Units are repeatable: three four-month internships fund a full year of research.
+              </p>
+            </div>
           </div>
         </div>
       </div>
-    </section>
-  
 
-  <!-- Additional Engagement Options Carousel -->
-  <section id="engagement-options" class="py-20 lg:py-28 scroll-mt-24">
+      <div class="rounded-xl p-6 border bg-card border-subtle max-w-3xl">
+        <p class="text-sm text-body leading-relaxed">
+          <span class="font-semibold text-strong">Eligible organizations:</span> for-profit corporations, not-for-profit organizations, hospitals, municipalities, and Indigenous governments in Canada. For-profit partners contribute private-sector funds; projects with other partners must show an economic or productivity focus. Organizations outside Canada can join a project that includes a Canadian partner.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Other engagement options (3 items — clean row, no carousel) -->
+  <section id="engagement-options" class="py-14 lg:py-16 scroll-mt-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-12">
-        <div>
-          <h2 class="carte-h2 mb-4">Other ways to work with us.</h2>
-          <p class="text-lg text-muted max-w-2xl">More ways to connect with Carte and the UofT engineering community.</p>
-        </div>
-        <CarouselNav target="partnerships-carousel" label="engagement options" />
+      <div class="mb-8 max-w-2xl">
+        <h2 class="carte-h2 mb-3">Other ways to engage</h2>
+        <p class="text-muted leading-relaxed">Shorter-term ways to connect with UofT Engineering students and faculty.</p>
       </div>
-      
-      <!-- Carousel Container -->
-      <div class="relative -mx-4">
-        <div 
-          id="partnerships-carousel"
-          class="hide-scrollbar flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scroll-px-4 px-4 pb-4 -mb-4"
-        >
-          {secondaryServices.map((service) => (
-            <article class="carte-card card-demo flex-shrink-0 w-[320px] snap-start">
 
+      <div class="grid md:grid-cols-3 gap-6">
+        {secondaryServices.map((service) => (
+          <article class="carte-card card-demo">
+            <h3>{service.data.title}</h3>
+            <p class="mb-0">{service.data.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 
-              <h3>{service.data.title}</h3>
-              <p>{service.data.description}</p>
-            </article>
-          ))}
+  <!-- Page close -->
+  <section class="pb-16 lg:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="page-close">
+        <h2>Discuss a partnership</h2>
+        <p>Email us with your organization, a brief summary of the problem, your rough timeline, and whether you want help looking at NSERC Alliance or Mitacs funding.</p>
+        <div class="row">
+          <a class="carte-btn-primary" href="mailto:carte@utoronto.ca">Email carte@utoronto.ca</a>
+          <a class="link-arrow ml-2" href="/contact">Contact page →</a>
         </div>
-        
-        <!-- Fade edges -->
-        <div data-fade="start" class="absolute left-0 top-0 bottom-4 w-8 bg-gradient-to-r from-(--surface-page) to-transparent pointer-events-none"></div>
-        <div data-fade="end" class="absolute right-0 top-0 bottom-4 w-8 bg-gradient-to-l from-(--surface-page) to-transparent pointer-events-none"></div>
       </div>
     </div>
   </section>
 
   <script>
-    // Funding model switch: swap the figures in place. The switch stays in
-    // the DOM and keeps focus; only aria-checked and the numbers change.
     const FUNDING = {
       standard: { contribution: '$7,500 CAD',  match: '$7,500 CAD',  total: '$15,000 CAD', intern: '($10,000+ to intern)' },
       postdoc:  { contribution: '$10,000 CAD', match: '$10,000 CAD', total: '$20,000 CAD', intern: '($15,000+ to intern)' },
@@ -277,23 +263,4 @@ const secondaryServices = allPartnerships
       setFundingModel(fundingToggle.getAttribute('aria-checked') !== 'true');
     });
   </script>
-
-  <!-- CTA Section -->
-  <section class="py-20">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <div class="inverse-cta">
-        <h2>Your first email can be short.</h2>
-        <ul>
-          <li>Your organization, department or program</li>
-          <li>The problem or opportunity, in a sentence or two</li>
-          <li>Your timeline, even if it's rough</li>
-          <li>Whether you have funding in place or want help finding it</li>
-        </ul>
-        <div class="row">
-          <a class="inv-btn primary" href="mailto:carte@utoronto.ca">Email carte@utoronto.ca</a>
-        </div>
-      </div>
-    </div>
-  </section>
 </BaseLayout>
-

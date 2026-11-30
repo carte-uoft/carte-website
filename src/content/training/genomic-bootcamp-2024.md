@@ -3,22 +3,16 @@ title: "Genomic data science intensive"
 audience: "Clinical & genomics researchers"
 duration: "3 days"
 year: 2024
-description: "Intensive training at Princess Margaret Hospital on applying machine learning to genomic and clinical data, adapted from Carte's researcher training programs."
+description: "Three-day program with Princess Margaret Hospital on applying machine learning to genomic and clinical datasets."
 featured: false
 order: 12
-testimonial:
-  quote: "The program made complex ML concepts understandable and directly applicable to our genomic datasets."
-  attribution: "Genomics researcher, 2024"
 ---
 
-This three-day program was delivered in collaboration with Princess Margaret Hospital and focused on applying machine learning tools to genomic and clinical data.
+Delivered with Princess Margaret Hospital for clinical and genomics researchers working with high-dimensional biological data.
 
-**Program highlights:**
-- Introduction to supervised and unsupervised learning with biomedical examples
-- Working with large-scale genomic and clinical datasets
-- Building and evaluating models for prediction and risk stratification
-- Deep learning techniques for high-dimensional biological data
-- Discussion of data governance, privacy, and reproducibility in clinical research
-
-The program was adapted from Carte's established researcher training and tailored to the needs of genomics and clinical teams at PMH.
-
+Topics covered:
+- Supervised and unsupervised learning with biomedical examples
+- Working with large genomic and clinical datasets
+- Models for prediction and risk stratification
+- Deep learning methods for high-dimensional biological data
+- Data governance, privacy, and reproducibility in clinical research

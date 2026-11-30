@@ -1,121 +1,90 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
-import CarouselNav from '../components/CarouselNav.astro';
 
-// Fetch all training programs from content collection
 const allTraining = await getCollection('training');
 
-// Split into featured and secondary, sorted by order
 const featuredTraining = allTraining
   .filter(t => t.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
 
-const secondaryTraining = allTraining
+// Dated programs newest first, followed by recurring/ongoing programs
+const pastAndRecurring = allTraining
   .filter(t => !t.data.featured)
-  .sort((a, b) => a.data.order - b.data.order);
-
-// Collect testimonials from all training entries
-const testimonials = allTraining
-  .filter(t => t.data.testimonial)
-  .map(t => ({ ...t.data.testimonial, source: t.data.title }));
+  .sort((a, b) => {
+    const yearA = a.data.year ?? 0;
+    const yearB = b.data.year ?? 0;
+    if (yearB !== yearA) return yearB - yearA;
+    return a.data.order - b.data.order;
+  });
 ---
 
-<BaseLayout title="Training" description="Carte provides customizable AI and machine learning training for faculty, researchers, students, and industry partners.">
-  <!-- Hero Section -->
+<BaseLayout title="Training" description="AI and machine learning training from Carte for organizations, university faculty, and research groups.">
+  <!-- Hero -->
   <section class="relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 lg:pt-20 pb-12">
       <div class="max-w-3xl">
-        <h1 class="carte-h1 mb-6">
-          Upskill your organization in AI and machine learning.
-        </h1>
+        <h1 class="carte-h1 mb-5">AI and machine learning training</h1>
         <p class="text-xl text-muted leading-relaxed">
-          Custom AI training designed for your team, built on skills they can use at work the next day. From half-day executive briefings to multi-day technical workshops, we start from your team's current level.
+          We design and teach workshops for external organizations, UofT faculty, and research groups, from half-day leadership briefings to five-day technical courses built around your sector and data.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Featured Training Section (Static Grid) -->
-  <section class="py-20 lg:py-28">
+  <!-- Core formats -->
+  <section class="py-12 lg:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-12">
-        <h2 class="carte-h2 mb-4">Training built for your organization.</h2>
-        <p class="text-lg text-muted max-w-2xl">Practical AI training built for your organization's needs and technical level, delivered by people who have put these methods into production.</p>
+      <div class="mb-8 max-w-2xl">
+        <h2 class="carte-h2 mb-3">Formats</h2>
+        <p class="text-muted leading-relaxed">Sessions are built around your team's current technical background and taught by people who use these methods directly.</p>
       </div>
-      
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <div class="grid md:grid-cols-3 gap-6">
         {featuredTraining.map((program) => (
           <article class="carte-card card-demo">
             <h3>{program.data.title}</h3>
-            <p class="meta">{[program.data.audience, program.data.duration].filter(Boolean).join(" · ")}</p>
-            <p>{program.data.description}</p>
-            {program.data.testimonial && (
-              <div class="border-t border-subtle pt-3.5 mt-1">
-                <blockquote class="quote">"{program.data.testimonial.quote}"</blockquote>
-                <p class="cite">{program.data.testimonial.attribution}</p>
-              </div>
-            )}
+            <p class="meta">{[program.data.audience, program.data.duration].filter(Boolean).join(' · ')}</p>
+            <p class="mb-0">{program.data.description}</p>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Training Portfolio Carousel Section -->
-  <section class="py-20 lg:py-28">
+  <!-- Past and recurring programs ledger -->
+  <section class="py-12 lg:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-12">
-        <div>
-          <h2 class="carte-h2 mb-4">Programs we've delivered.</h2>
-          <p class="text-lg text-muted max-w-2xl">We also deliver training for university faculty, research groups, and international partnerships.</p>
-        </div>
-        <CarouselNav target="training-carousel" label="training programs" count={`${secondaryTraining.length} programs`} />
+      <div class="mb-8 max-w-2xl">
+        <h2 class="carte-h2 mb-3">Past and recurring programs</h2>
+        <p class="text-muted leading-relaxed">Examples of workshops and intensives we have run for industry partners, hospital and university research groups, faculty, and international delegations.</p>
       </div>
-      
-      <!-- Carousel Container -->
-      <div class="relative -mx-4">
-        <div 
-          id="training-carousel"
-          class="hide-scrollbar flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory scroll-px-4 px-4 pb-4 -mb-4"
-        >
-          {secondaryTraining.map((program) => (
-            <article class="carte-card flex-shrink-0 w-[320px] snap-start">
-              
-              
-              <h3 class="text-base font-bold text-uoft-blue mb-2 leading-snug line-clamp-2">
-                {program.data.title}
-              </h3>
-              
-              <p class="text-sm text-muted mb-3">
-                {[program.data.audience, program.data.duration, program.data.year].filter(Boolean).join(" · ")}
-              </p>
-              
-              <p class="text-muted text-sm leading-relaxed mb-4 line-clamp-3">
-                {program.data.description}
-              </p>
-            </article>
-          ))}
-        </div>
-        
-        <!-- Fade edges -->
-        <div data-fade="start" class="absolute left-0 top-0 bottom-4 w-8 bg-gradient-to-r from-(--surface-page) to-transparent pointer-events-none"></div>
-        <div data-fade="end" class="absolute right-0 top-0 bottom-4 w-8 bg-gradient-to-l from-(--surface-page) to-transparent pointer-events-none"></div>
-      </div>
+
+      <ul class="record-list max-w-4xl">
+        {pastAndRecurring.map((program) => (
+          <li>
+            <span class="year">{program.data.year ?? 'Ongoing'}</span>
+            <div class="body">
+              <h3 class="title">{program.data.title}</h3>
+              <p class="meta">{[program.data.audience, program.data.duration].filter(Boolean).join(' · ')}</p>
+              <p class="summary">{program.data.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <!-- CTA Section -->
-  <section class="py-20">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="inverse-cta">
-        <h2>Tell us who needs to learn what.</h2>
-        <p>Describe the team and the goal. We'll propose a format, a length and a date.</p>
+  <!-- Page close -->
+  <section class="pb-16 lg:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="page-close">
+        <h2>Request training</h2>
+        <p>Tell us about your team's background and what you want to cover. We can put together a proposed syllabus, format, and schedule.</p>
         <div class="row">
-          <a class="inv-btn primary" href="/contact">Get in touch</a>
+          <a class="carte-btn-primary" href="/contact">Contact us</a>
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
-

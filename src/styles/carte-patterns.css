@@ -8,8 +8,99 @@
   display: inline-flex; align-items: center; gap: 6px; min-height: 24px;
   color: var(--brand-primary); font: 600 15px var(--font-sans);
   text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 .link-arrow:hover { color: var(--brand-secondary); }
+.link-arrow:active { color: var(--color-secondary-blue-dark); }
+
+/* ---- Plain typographic list (replaces circle-checkmark spam) ------ */
+@layer components {
+  .plain-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .plain-list li {
+    position: relative;
+    padding-left: 18px;
+    line-height: 1.6;
+  }
+  .plain-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.66em;
+    width: 6px;
+    height: 1.5px;
+    background: var(--brand-secondary);
+  }
+}
+
+/* ---- Quiet page close (replaces repetitive dark-blue CTA boxes) --- */
+.page-close {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+.page-close h2 {
+  margin: 0;
+  font: 700 clamp(22px, 2.4vw, 28px)/1.25 var(--font-sans);
+  letter-spacing: -0.015em;
+  color: var(--text-strong);
+}
+.page-close p {
+  margin: 0;
+  max-width: 54ch;
+  color: var(--text-muted);
+  font: 400 16px/1.6 var(--font-sans);
+}
+.page-close .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+/* ---- Home close inside the inverse U of T Blue band --------------- */
+.home-close {
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  padding-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+@media (min-width: 768px) {
+  .home-close {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 48px;
+  }
+}
+.home-close h2 {
+  margin: 0 0 10px;
+  font: 700 clamp(26px, 3vw, 34px)/1.2 var(--font-sans);
+  letter-spacing: -0.02em;
+  color: var(--text-on-inverse);
+}
+.home-close p {
+  margin: 0;
+  max-width: 50ch;
+  color: var(--text-on-inverse-muted);
+  font: 400 16px/1.6 var(--font-sans);
+}
+.home-close .row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
 
 /* ---- Card content helpers ----------------------------------------- */
 .card-demo h3,
@@ -50,7 +141,7 @@
 .empty svg    { color: var(--text-muted); }
 
 /* ---- Data table --------------------------------------------------- */
-.carte-table { width: 100%; border-collapse: collapse; background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); overflow: hidden; font: 500 13px var(--font-sans); }
+.carte-table { width: 100%; border-collapse: collapse; background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; font: 500 13px var(--font-sans); }
 .carte-table th, .carte-table td { padding: 12px 16px; text-align: left; }
 .carte-table thead th { background: var(--surface-sunken); font: 700 11px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-subtle); border-bottom: 1px solid var(--border-subtle); }
 .carte-table tbody tr { border-bottom: 1px solid var(--border-subtle); }
@@ -86,9 +177,13 @@
 .inverse-cta li { position: relative; padding-left: 20px; }
 .inverse-cta li::before { content: ""; position: absolute; left: 4px; top: .6em; width: 6px; height: 6px; border-radius: 999px; background: var(--brand-accent-warm); }
 
-.inv-btn { display: inline-flex; align-items: center; padding: 12px 26px; border-radius: var(--radius-pill); font: 700 15px var(--font-sans); text-decoration: none; }
+.inv-btn { display: inline-flex; align-items: center; padding: 12px 26px; border-radius: var(--radius-pill); font: 700 15px var(--font-sans); text-decoration: none; transition: background var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out); }
 .inv-btn.primary { background: #fff; color: var(--brand-primary); }
+.inv-btn.primary:hover { background: var(--color-cool-gray-25); color: var(--brand-primary); }
+.inv-btn.primary:active { background: var(--color-cool-gray-50); }
 .inv-btn.ghost   { color: #fff; border: 2px solid rgba(255,255,255,.6); }
+.inv-btn.ghost:hover { background: rgba(255,255,255,.12); border-color: #fff; color: #fff; }
+.inv-btn.ghost:active { background: rgba(255,255,255,.2); }
 
 /* ---- Stat card ---------------------------------------------------- */
 .stat { text-align: center; padding: 28px 20px; border-radius: var(--radius-xl); background: var(--surface-card); border: 1px solid var(--border-subtle); }
@@ -109,12 +204,24 @@
   .work-list li { grid-template-columns: 1fr; }
   .work-list .where { grid-column: 1; }
 }
-/* Light variant for white pages: the partner leads, then what was built, then where */
+/* Light variant for white pages: year or partner leads, then title/description, then metadata */
 .work-list--light { border-top-color: var(--border-subtle); }
 .work-list--light li { display: block; border-bottom-color: var(--border-subtle); }
 .work-list--light .title { color: var(--text-strong); }
-.work-list--light .summary { margin: 6px 0 4px; font: 400 16px/1.55 var(--font-sans); color: var(--text-body); }
+.work-list--light .summary { margin: 6px 0 4px; font: 400 15px/1.6 var(--font-sans); color: var(--text-body); max-width: 62ch; }
 .work-list--light .where { color: var(--text-muted); }
+
+/* Chronological ledger on white pages (year column on the left from sm+) */
+.record-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border-subtle); }
+.record-list li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 4px 24px; padding: 20px 0; border-bottom: 1px solid var(--border-subtle); }
+.record-list .year { font: 600 15px/1.4 var(--font-sans); font-variant-numeric: tabular-nums; color: var(--text-subtle); padding-top: 2px; }
+.record-list .body { min-width: 0; }
+.record-list .title { margin: 0 0 4px; font: 700 18px/1.35 var(--font-sans); color: var(--text-strong); }
+.record-list .meta { margin: 0 0 8px; font: 500 13px/1.5 var(--font-sans); color: var(--text-muted); }
+.record-list .summary { margin: 0; font: 400 15px/1.6 var(--font-sans); color: var(--text-body); max-width: 62ch; }
+@media (max-width: 640px) {
+  .record-list li { grid-template-columns: 1fr; gap: 2px; }
+}
 
 /* ---- Front doors ------------------------------------------------- */
 /* Three equal cells: the audience as a title in the door's colour, one line
@@ -125,23 +232,24 @@
 .door {
   display: flex; flex-direction: column;
   background: var(--surface-card); border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl); overflow: hidden;
+  border-radius: var(--radius-lg); overflow: hidden;
   transition: border-color var(--dur-base) var(--ease-out);
 }
 .door:hover, .door:focus-within { border-color: var(--brand-secondary); }
 .door .audience {
-  display: block; padding: 18px 18px 0;
-  font: 700 24px/1.2 var(--font-sans); letter-spacing: -0.01em; color: var(--brand-primary);
+  display: block; padding: 20px 20px 0;
+  font: 700 22px/1.2 var(--font-sans); letter-spacing: -0.01em; color: var(--brand-primary);
 }
 .door--partners .audience { color: var(--brand-secondary); }
 .door--faculty .audience { color: var(--color-uoft-dark-green); }
-.door .pitch { flex: 1; margin: 0; padding: 8px 18px 0; color: var(--text-body); font: 500 15px/1.5 var(--font-sans); }
+.door .pitch { flex: 1; margin: 0; padding: 8px 20px 0; color: var(--text-body); font: 400 15px/1.55 var(--font-sans); }
 .door .cta {
   display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
-  margin: 14px 18px 16px; min-height: 24px;
+  margin: 16px 20px 18px; min-height: 24px;
   color: var(--brand-primary); font: 700 14px var(--font-sans); text-decoration: none;
 }
 .door .cta:hover { color: var(--brand-secondary); }
+.door .cta:active { color: var(--color-secondary-blue-dark); }
 .door .cta .label { border-bottom: 2px solid var(--brand-accent-warm); padding-bottom: 2px; }
 
 /* ---- Carousel edge fades ------------------------------------------ */

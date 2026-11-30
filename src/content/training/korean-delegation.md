@@ -2,12 +2,9 @@
 title: "South Korea study abroad program"
 audience: "International graduate students"
 duration: "6 months"
-description: "Partnership program bringing graduate students from South Korea to Toronto for an applied AI program, facilitated by Carte in collaboration with Korean institutions."
+description: "Six-month applied AI program hosted at UofT Engineering for graduate students from partner institutions in South Korea."
 featured: false
 order: 9
 ---
 
-Carte facilitates study abroad programs for international students in analytics, artificial intelligence, and machine learning. Our partnership with South Korea brings graduate students to the University of Toronto's Faculty of Applied Science & Engineering for a six-month applied AI program.
-
-School administrators interested in similar programs are encouraged to contact us to explore possibilities.
-
+In collaboration with Korean partner institutions, Carte hosts graduate students at the University of Toronto's Faculty of Applied Science & Engineering for a six-month applied AI program. University administrators interested in similar exchanges can contact us directly.

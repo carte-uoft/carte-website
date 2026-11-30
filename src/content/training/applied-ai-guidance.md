@@ -2,25 +2,17 @@
 title: "Applied AI project guidance"
 audience: "Project teams"
 duration: "Ongoing"
-description: "Hands-on consulting and guidance for your organization's AI initiatives. We help teams scope, develop, and implement applied analytics projects that drive real business value."
+description: "Ongoing technical advice for teams scoping, building, and deploying applied analytics and machine learning projects."
 featured: true
 order: 3
-testimonial:
-  quote: "The guidance helped us move from AI concepts to actual implementation with projects that made a real difference."
-  attribution: "Project lead, 2022"
 ---
 
-Beyond training, Carte provides ongoing guidance on applied AI projects, helping your organization identify opportunities and execute initiatives that deliver measurable results.
+Alongside workshops, Carte works with internal teams on active applied AI projects, from scoping through deployment.
 
-**What we offer:**
-- Project scoping and feasibility assessment
-- Technical guidance on ML model development
-- Best practices for data handling and model deployment
-- Regular check-ins and problem-solving support
+What this includes:
+- Scoping projects and checking feasibility before building
+- Technical review of model design and evaluation
+- Advice on data handling and deployment
+- Regular check-ins while your team iterates
 
-**Example projects we've supported:**
-- Employee turnover prediction modeling
-- Product cannibalization analysis
-- Production efficiency optimization
-- Customer segmentation and targeting
-
+Past examples include employee turnover modelling, product cannibalization analysis, production efficiency modelling, and customer segmentation.

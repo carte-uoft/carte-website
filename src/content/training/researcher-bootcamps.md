@@ -1,16 +1,10 @@
 ---
-title: "Customized ML training for research groups"
-audience: "Research groups"
-duration: "3-5 days"
-description: "Fully customized machine learning training tailored to specific research domains, from biomedical sciences to postdoctoral fellows in AI-adjacent fields."
+title: "ML training for research groups"
+audience: "Academic research groups"
+duration: "3–5 days"
+description: "Domain-focused machine learning workshops for university research groups, including BioZone and the Schmidt AI in Science Postdoctoral Fellows."
 featured: false
 order: 11
-testimonial:
-  quote: "Very interesting material, knowledgeable instructor and helpers, felt like a comprehensive overview of topics."
-  attribution: "Schmidt AI Postdoc participant, 2023"
 ---
 
-We design and deliver customized training programs for research groups including BioZone and The Eric and Wendy Schmidt AI in Science Postdoctoral Fellows at the University of Toronto.
-
-Training agendas are tailored to each group's specific research focus, whether that's genomic data analysis, protein engineering, or applying AI methods to scientific discovery.
-
+We run three- to five-day machine learning workshops for research groups across UofT, including BioZone and the Eric and Wendy Schmidt AI in Science Postdoctoral Fellows. Agendas are built around each group's data and problems, such as genomic analysis, protein engineering, and scientific modelling.

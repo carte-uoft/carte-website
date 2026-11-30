@@ -1,16 +1,10 @@
 ---
-title: "Machine learning training for faculty"
-audience: "Faculty members"
-duration: "5 days"
-description: "Annual week-long intensive in collaboration with the Data Sciences Institute, designed to equip faculty with AI and machine learning skills applicable to their research domains."
+title: "Machine learning bootcamp for faculty"
+audience: "UofT faculty"
+duration: "5 days (annual)"
+description: "Annual five-day intensive run with the Data Sciences Institute for faculty looking to apply machine learning in their own research."
 featured: false
 order: 10
-testimonial:
-  quote: "I've learned more in one week than in one year of self-directed efforts, which are generally bumped off track by the nature of running a lab/teaching."
-  attribution: "Faculty participant, 2023"
 ---
 
-Our flagship faculty training agenda is revised annually to incorporate emerging technologies in the field. The program takes faculty members from foundational concepts through to advanced topics like reinforcement learning, with hands-on workshops and collaborative discussions throughout.
-
-Past participants have praised the excellent instruction and the opportunity to learn alongside colleagues from diverse research backgrounds.
-
+Run each year with the Data Sciences Institute, this five-day bootcamp moves from machine learning foundations through deep learning and reinforcement learning, with the syllabus updated each year. Faculty attend alongside colleagues from across the university to work on methods they can bring back to their own labs.

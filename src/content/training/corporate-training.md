@@ -2,18 +2,15 @@
 title: "Executive AI briefings"
 audience: "C-suite & senior leaders"
 duration: "Half-day to full-day"
-description: "Strategic AI briefings designed for executive leadership, covering AI capabilities, industry trends, organizational implications, and how to develop an effective AI strategy."
+description: "Short briefings for leadership teams on what current AI and machine learning systems can and cannot do, sector trends, and how to plan internal adoption."
 featured: true
 order: 1
-testimonial:
-  quote: "I want to learn what today's students are learning and bring that conversation back to our company."
-  attribution: "Corporate executive, 2023"
 ---
 
-Our executive briefings help senior leaders understand what AI can and cannot do for their organization, and decide accordingly. Sessions cover:
+These briefings give senior leaders a grounded look at where AI fits in their organization and where it does not.
 
-- Current state of AI and machine learning capabilities
-- Industry-specific trends and medium-term outlook
-- Organizational implications and change management
-- Developing an effective AI strategy for your organization
-
+Topics usually include:
+- Current capabilities and limits of machine learning and large language models
+- Industry trends and medium-term outlook
+- Organizational readiness and data requirements
+- Setting realistic priorities for internal projects

@@ -3,14 +3,9 @@ title: "Trade consulting executive training"
 audience: "Trade consulting firm"
 duration: "Executive session"
 year: 2024
-description: "Executive-level AI training for C-suite leaders at a trade consulting firm, covering industry trends and medium-term outlook for AI in the sector."
+description: "Executive session for senior leaders at a trade consulting firm covering current AI capabilities and medium-term sector outlook."
 featured: false
 order: 8
 ---
 
-Executive engagement with a trade consulting firm:
-
-- Executive training to the C-suite on artificial intelligence
-- Customized guidance on industry trends and medium-term outlook
-- In-depth discussion on specific industry needs and opportunities
-
+Executive briefing delivered to the leadership team of a trade consulting firm, covering current AI capabilities, sector-specific outlook, and internal use cases.

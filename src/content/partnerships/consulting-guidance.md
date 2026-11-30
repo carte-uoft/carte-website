@@ -1,21 +1,19 @@
 ---
 title: "AI consulting & guidance"
-description: "Help scoping an AI project, judging whether it is feasible, and building and deploying the model."
+description: "Help scoping an AI project, checking whether the approach is feasible, and guiding development and deployment."
 featured: true
-gets: "Help scoping, judging feasibility, building and deploying a model"
-time: "Scoped with you"
-funding: "Scoped and quoted for your organization"
+gets: "Project scoping, feasibility review, and technical advice"
+time: "Scoped per project"
+funding: "Quoted based on scope"
 order: 3
 ---
 
-Beyond training and research, Carte provides hands-on consulting to help your organization successfully implement AI initiatives.
+Alongside training and sponsored research, Carte advises organizations working through applied AI projects.
 
-**How we help:**
-- Project scoping and feasibility assessment
-- Technical guidance on ML model development
-- Data strategy and architecture recommendations
-- Best practices for deployment and monitoring
-- Ongoing support and problem-solving
+This covers:
+- Scoping projects and checking whether ML is the right tool
+- Technical review of model design and evaluation
+- Advice on data pipelines, architecture, and deployment
+- Regular check-ins while your team builds
 
-We've guided organizations through projects including predictive maintenance, customer analytics, efficiency optimization, and more.
-
+Past projects have covered predictive maintenance, customer analytics, and production efficiency.

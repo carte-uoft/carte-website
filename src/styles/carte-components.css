@@ -165,7 +165,7 @@
 /* ---- Buttons ------------------------------------------------------- */
 .carte-btn-primary {
   display: inline-flex; align-items: center; justify-content: center;
-  padding: 14px 32px;
+  padding: 13px 28px;
   font-family: var(--font-sans); font-weight: 700; font-size: 16px;
   color: var(--text-on-inverse); background: var(--brand-primary);
   border: none; border-radius: var(--radius-pill);
@@ -173,11 +173,12 @@
   transition: background var(--dur-base) var(--ease-out);
 }
 .carte-btn-primary:hover { background: var(--brand-secondary); }
+.carte-btn-primary:active { background: var(--color-secondary-blue-dark); }
 .carte-btn-primary[aria-busy="true"] { opacity: 0.7; cursor: progress; }
 
 .carte-btn-ghost {
   display: inline-flex; align-items: center; justify-content: center;
-  padding: 12px 30px;
+  padding: 11px 26px;
   font-weight: 600; font-size: 16px;
   color: var(--brand-primary); background: transparent;
   border: 2px solid var(--brand-primary);
@@ -185,6 +186,7 @@
   transition: background var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
 }
 .carte-btn-ghost:hover { background: var(--color-cool-gray-25); }
+.carte-btn-ghost:active { background: var(--color-cool-gray-50); }
 
 /* ---- Forms --------------------------------------------------------- */
 .carte-label {
@@ -278,7 +280,7 @@
 .carte-card {
   background: var(--surface-card);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-lg);
   padding: var(--space-6);
   transition: border-color var(--dur-base) var(--ease-out);
 }

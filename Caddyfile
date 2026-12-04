@@ -1,3 +1,9 @@
+{
+    servers {
+        protocols h1 h2
+    }
+}
+
 # Redirect www to non-www (canonical URL)
 www.carte.utoronto.ca {
     redir https://carte.utoronto.ca{uri} permanent
@@ -5,11 +11,7 @@ www.carte.utoronto.ca {
 
 # Main site
 carte.utoronto.ca {
-    # Proxy /beta to the beta service
-    redir /beta /beta/
-    handle_path /beta/* {
-        reverse_proxy beta:80
-    }
+    encode zstd gzip
 
     # Legacy WordPress URL — the "What is Carte" page is now /about
     @what_is_carte path /what-is-carte /what-is-carte/
@@ -18,6 +20,10 @@ carte.utoronto.ca {
     # Generative AI Training Program page removed 2026-10-25
     @genai_program path /genai-training-program /genai-training-program/
     redir @genai_program /faculty permanent
+
+    # Mitacs Project Explorer retired — redirect to student opportunities
+    @mitacs_explorer path /mitacs-project-explorer /mitacs-project-explorer/
+    redir @mitacs_explorer /students permanent
 
     # Redirect US spelling to Canadian spelling
     @us_spelling path_regexp us_spelling ^/neighborhoods(/.*)?$
@@ -36,17 +42,29 @@ carte.utoronto.ca {
     # Main site
     handle {
         root * /srv
-        file_server
+        route {
+            try_files {path}/index.html {path} {path}.html
 
-        # Immutable cache for Astro assets (hashed filenames)
-        @astro path /_astro/*
-        header @astro Cache-Control "public, max-age=31536000, immutable"
+            # Immutable cache for content-hashed Astro assets and self-hosted fonts
+            @immutable path /_astro/* /fonts/*
+            header @immutable Cache-Control "public, max-age=31536000, immutable"
 
-        try_files {path} {path}/ {path}/index.html {path}.html
+            # Revalidate HTML documents on every navigation
+            @html path *.html
+            header @html Cache-Control "public, max-age=0, must-revalidate"
+
+            # 7-day cache for unhashed static assets
+            @static path /favicon.svg /hero-image.jpg
+            header @static Cache-Control "public, max-age=604800"
+
+            file_server
+        }
     }
 
-    # Security headers (gloasbal)
+    # Security headers (global)
     header {
+        Strict-Transport-Security "max-age=31536000"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
         X-Content-Type-Options "nosniff"
         X-Frame-Options "DENY"
         Referrer-Policy "strict-origin-when-cross-origin"

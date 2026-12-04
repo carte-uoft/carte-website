@@ -94,7 +94,7 @@ jobs:
 
             # Deploy
             docker compose pull web subscribe-api
-            docker compose up -d web subscribe-api
+            docker compose up -d --remove-orphans web subscribe-api
 
             # Prune old images
             docker image prune -f

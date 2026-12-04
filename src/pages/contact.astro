@@ -1,17 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import SocialLinks from '../components/SocialLinks.astro';
+import SubscribeForm from '../components/SubscribeForm.astro';
 import alexHeadshot from '../assets/alex-headshot.jpg';
 ---
 
 <BaseLayout title="Contact" description="Contact Carte at the University of Toronto's Myhal Centre or join our mailing list.">
   <!-- Hero -->
-  <section class="relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 lg:pt-20 pb-10">
-      <div class="max-w-3xl">
-        <h1 class="carte-h1 mb-5">Contact</h1>
-        <p class="text-xl text-muted leading-relaxed">
+  <section class="page-hero">
+    <div class="container band--hero">
+      <div class="lead-measure">
+        <h1 class="carte-h1 page-hero-title">Contact</h1>
+        <p class="carte-lead text-muted">
           Send us a short email about what you are working on, or join our mailing list for updates on training, funding calls, and student opportunities.
         </p>
       </div>
@@ -19,142 +20,144 @@ import alexHeadshot from '../assets/alex-headshot.jpg';
   </section>
 
   <!-- Main Content -->
-  <section class="pt-4 pb-20 lg:pb-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+  <section class="contact-band">
+    <div class="container">
+      <div class="contact-grid">
 
         <!-- Left column: email, what to include, office details -->
         <div>
-          <h2 class="carte-h3 mb-5">Email</h2>
+          <h2 class="carte-h3 section-heading">Email</h2>
           <a href="mailto:carte@utoronto.ca" class="carte-btn-primary">Email carte@utoronto.ca</a>
 
-          <h3 class="carte-h4 mt-10 mb-3">Helpful details to include</h3>
-          <ul class="plain-list text-body max-w-lg">
+          <h3 class="carte-h4 contact-subheading">Helpful details to include</h3>
+          <ul class="plain-list text-body contact-checklist">
             <li>Your organization, department, or program</li>
             <li>A short description of the problem or training need</li>
             <li>Your rough timeline</li>
             <li>Whether you have funding in place or want to look at NSERC Alliance or Mitacs</li>
           </ul>
 
-          <div class="mt-10 pt-8 border-t border-subtle flex items-center gap-4">
-            <div class="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0">
-              <Image src={alexHeadshot} alt="Alex Olson" width={128} height={128} class="w-full h-full object-cover" />
+          <div class="contact-director">
+            <div class="headshot-frame headshot-frame--sm">
+              <Picture
+                src={alexHeadshot}
+                alt="Alex Olson"
+                widths={[64, 128]}
+                sizes="64px"
+                width={64}
+                height={64}
+                formats={['avif', 'webp']}
+                quality={50}
+                class="headshot-img"
+              />
             </div>
             <div>
-              <p class="font-bold text-strong">Alex Olson</p>
-              <p class="text-sm text-muted">Director, Carte</p>
+              <p class="contact-director-name">Alex Olson</p>
+              <p class="carte-small text-muted">Director, Carte</p>
             </div>
           </div>
 
-          <div class="mt-8 pt-8 border-t border-subtle space-y-6">
+          <div class="contact-details stack stack--lg">
             <div>
-              <h3 class="carte-h4 mb-1">Office</h3>
-              <p class="text-muted leading-relaxed">
-                Myhal Centre for Engineering Innovation & Entrepreneurship<br/>
-                55 St. George Street<br/>
+              <h3 class="carte-h4">Office</h3>
+              <p class="carte-body text-muted">
+                Myhal Centre for Engineering Innovation &amp; Entrepreneurship<br />
+                55 St. George Street<br />
                 Toronto, ON M5S 0C9
               </p>
             </div>
 
             <div>
-              <h3 class="carte-h4 mb-2">Elsewhere</h3>
-              <SocialLinks class="flex items-center -ml-3" iconClass="w-6 h-6" />
+              <h3 class="carte-h4">Elsewhere</h3>
+              <SocialLinks class="social-links social-links--flush social-links--lg" />
             </div>
           </div>
         </div>
 
         <!-- Right column: mailing list form -->
-        <div id="newsletter" class="carte-card p-6 sm:p-8 scroll-mt-28">
-          <h2 class="carte-h3 mb-1">Mailing list</h2>
-          <p class="text-sm text-muted mb-6">Occasional updates on training sessions, funding calls, and student openings.</p>
+        <div id="newsletter" class="carte-card contact-card scroll-target">
+          <h2 class="carte-h3">Mailing list</h2>
+          <p class="carte-small text-muted contact-card-sub">Occasional updates on training sessions, funding calls, and student openings.</p>
 
-          <form id="contact-subscribe-form" class="space-y-4" data-subscribe>
-            <div class="space-y-4" data-subscribe-fields>
-              <div>
-                <label for="contact-email" class="carte-label">
-                  Email<span class="carte-label__req">*</span>
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  id="contact-email"
-                  placeholder="you@example.com"
-                  class="carte-input"
-                  autocomplete="email"
-                  required
-                />
-              </div>
-
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label for="contact-first-name" class="carte-label">First name</label>
-                  <input type="text" name="first_name" id="contact-first-name" class="carte-input" autocomplete="given-name" />
-                </div>
-                <div>
-                  <label for="contact-last-name" class="carte-label">Last name</label>
-                  <input type="text" name="last_name" id="contact-last-name" class="carte-input" autocomplete="family-name" />
-                </div>
-              </div>
-
-              <div>
-                <label for="contact-organization" class="carte-label">Organization</label>
-                <input type="text" name="organization" id="contact-organization" class="carte-input" autocomplete="organization" />
-                <p class="carte-help">If you are outside UofT.</p>
-              </div>
-
-              <div>
-                <label for="contact-academic-unit" class="carte-label">Academic unit</label>
-                <select name="academic_unit" id="contact-academic-unit" class="carte-select">
-                  <option value="">Select if you are at UofT</option>
-                  <option value="Applied Science &amp; Engineering">Applied Science & Engineering</option>
-                  <option value="Architecture, Landscape &amp; Design">Architecture, Landscape & Design</option>
-                  <option value="Arts &amp; Science">Arts & Science</option>
-                  <option value="Continuing Studies">Continuing Studies</option>
-                  <option value="Dentistry">Dentistry</option>
-                  <option value="Education">Education</option>
-                  <option value="Information">Information</option>
-                  <option value="Kinesiology &amp; Physical Education">Kinesiology & Physical Education</option>
-                  <option value="Law">Law</option>
-                  <option value="Management">Management</option>
-                  <option value="Medicine">Medicine</option>
-                  <option value="Music">Music</option>
-                  <option value="Nursing">Nursing</option>
-                  <option value="Pharmacy">Pharmacy</option>
-                  <option value="Public Health">Public Health</option>
-                  <option value="Social Work">Social Work</option>
-                  <option value="University of Toronto Mississauga">University of Toronto Mississauga</option>
-                  <option value="University of Toronto Scarborough">University of Toronto Scarborough</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-
-              <!-- One affiliation: mutually exclusive -->
-              <fieldset>
-                <legend class="carte-label">Affiliation</legend>
-                <div class="grid grid-cols-2 gap-2 text-sm">
-                  <label class="carte-check"><input type="radio" name="affiliation" value="Undergraduate" /> Undergraduate</label>
-                  <label class="carte-check"><input type="radio" name="affiliation" value="Graduate Student" /> Graduate student</label>
-                  <label class="carte-check"><input type="radio" name="affiliation" value="Postdoc" /> Postdoc</label>
-                  <label class="carte-check"><input type="radio" name="affiliation" value="Faculty" /> Faculty</label>
-                  <label class="carte-check"><input type="radio" name="affiliation" value="Librarian" /> Librarian</label>
-                  <label class="carte-check"><input type="radio" name="affiliation" value="UofT Staff" /> UofT staff</label>
-                  <label class="carte-check"><input type="radio" name="affiliation" value="Alumni" /> Alumni</label>
-                  <label class="carte-check"><input type="radio" name="affiliation" value="External Partner" /> External partner</label>
-                </div>
-              </fieldset>
+          <SubscribeForm id="contact-subscribe-form" class="stack">
+            <div>
+              <label for="contact-email" class="carte-label">
+                Email<span class="carte-label__req">*</span>
+              </label>
+              <input
+                type="email"
+                name="email"
+                id="contact-email"
+                placeholder="you@example.com"
+                class="carte-input"
+                autocomplete="email"
+                required
+              />
             </div>
 
-            <p class="carte-status" role="status" data-subscribe-status></p>
+            <div class="contact-name-grid">
+              <div>
+                <label for="contact-first-name" class="carte-label">First name</label>
+                <input type="text" name="first_name" id="contact-first-name" class="carte-input" autocomplete="given-name" />
+              </div>
+              <div>
+                <label for="contact-last-name" class="carte-label">Last name</label>
+                <input type="text" name="last_name" id="contact-last-name" class="carte-input" autocomplete="family-name" />
+              </div>
+            </div>
 
-            <button type="submit" class="carte-btn-primary w-full">Subscribe</button>
-          </form>
+            <div>
+              <label for="contact-organization" class="carte-label">Organization</label>
+              <input type="text" name="organization" id="contact-organization" class="carte-input" autocomplete="organization" />
+              <p class="carte-help">If you are outside UofT.</p>
+            </div>
+
+            <div>
+              <label for="contact-academic-unit" class="carte-label">Academic unit</label>
+              <select name="academic_unit" id="contact-academic-unit" class="carte-select">
+                <option value="">Select if you are at UofT</option>
+                <option value="Applied Science &amp; Engineering">Applied Science &amp; Engineering</option>
+                <option value="Architecture, Landscape &amp; Design">Architecture, Landscape &amp; Design</option>
+                <option value="Arts &amp; Science">Arts &amp; Science</option>
+                <option value="Continuing Studies">Continuing Studies</option>
+                <option value="Dentistry">Dentistry</option>
+                <option value="Education">Education</option>
+                <option value="Information">Information</option>
+                <option value="Kinesiology &amp; Physical Education">Kinesiology &amp; Physical Education</option>
+                <option value="Law">Law</option>
+                <option value="Management">Management</option>
+                <option value="Medicine">Medicine</option>
+                <option value="Music">Music</option>
+                <option value="Nursing">Nursing</option>
+                <option value="Pharmacy">Pharmacy</option>
+                <option value="Public Health">Public Health</option>
+                <option value="Social Work">Social Work</option>
+                <option value="University of Toronto Mississauga">University of Toronto Mississauga</option>
+                <option value="University of Toronto Scarborough">University of Toronto Scarborough</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <!-- One affiliation: mutually exclusive -->
+            <fieldset>
+              <legend class="carte-label">Affiliation</legend>
+              <div class="contact-affiliation-grid">
+                <label class="carte-check"><input type="radio" name="affiliation" value="Undergraduate" /> Undergraduate</label>
+                <label class="carte-check"><input type="radio" name="affiliation" value="Graduate Student" /> Graduate student</label>
+                <label class="carte-check"><input type="radio" name="affiliation" value="Postdoc" /> Postdoc</label>
+                <label class="carte-check"><input type="radio" name="affiliation" value="Faculty" /> Faculty</label>
+                <label class="carte-check"><input type="radio" name="affiliation" value="Librarian" /> Librarian</label>
+                <label class="carte-check"><input type="radio" name="affiliation" value="UofT Staff" /> UofT staff</label>
+                <label class="carte-check"><input type="radio" name="affiliation" value="Alumni" /> Alumni</label>
+                <label class="carte-check"><input type="radio" name="affiliation" value="External Partner" /> External partner</label>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="carte-btn-primary btn-full">Subscribe</button>
+          </SubscribeForm>
         </div>
 
       </div>
     </div>
   </section>
-
-  <script>
-    import "../scripts/subscribe";
-  </script>
 </BaseLayout>

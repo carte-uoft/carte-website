@@ -15,11 +15,11 @@ const archiveResearch = allResearch
 
 <BaseLayout title="Research" description="Applied AI research publications supported by Carte across computer vision, healthcare, civil engineering, and sustainability.">
   <!-- Hero -->
-  <section class="relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 lg:pt-20 pb-12">
-      <div class="max-w-3xl">
-        <h1 class="carte-h1 mb-5">Research</h1>
-        <p class="text-xl text-muted leading-relaxed">
+  <section class="page-hero">
+    <div class="container band--hero">
+      <div class="lead-measure">
+        <h1 class="carte-h1 page-hero-title">Research</h1>
+        <p class="carte-lead text-muted">
           Carte supports applied AI research across UofT Engineering, pairing faculty and graduate students with external partners in areas including healthcare, civil infrastructure, computer vision, and sustainability.
         </p>
       </div>
@@ -27,19 +27,19 @@ const archiveResearch = allResearch
   </section>
 
   <!-- Selected publications -->
-  <section class="py-12 lg:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-8 max-w-2xl">
-        <h2 class="carte-h2 mb-3">Selected publications</h2>
-        <p class="text-muted leading-relaxed">Recent Carte-supported papers from partner projects and faculty collaborations.</p>
+  <section class="band--compact">
+    <div class="container">
+      <div class="section-intro section-measure">
+        <h2 class="carte-h2">Selected publications</h2>
+        <p class="carte-body text-muted">Recent Carte-supported papers from partner projects and faculty collaborations.</p>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid-3--staggered">
         {featuredResearch.map((paper) => (
           <article class="carte-card card-demo">
             <h3>{paper.data.title}</h3>
             <p class="meta">{[paper.data.venue, paper.data.year, paper.data.partner].filter(Boolean).join(' · ')}</p>
-            {paper.data.description && <p class="mb-0">{paper.data.description}</p>}
+            {paper.data.description && <p>{paper.data.description}</p>}
           </article>
         ))}
       </div>
@@ -47,14 +47,14 @@ const archiveResearch = allResearch
   </section>
 
   <!-- Full publication archive (scannable chronological ledger) -->
-  <section class="py-12 lg:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-8 max-w-2xl">
-        <h2 class="carte-h2 mb-3">More publications</h2>
-        <p class="text-muted leading-relaxed">{archiveResearch.length} additional papers from Carte-supported projects, ordered newest first.</p>
+  <section class="band--compact">
+    <div class="container">
+      <div class="section-intro section-measure">
+        <h2 class="carte-h2">More publications</h2>
+        <p class="carte-body text-muted">{archiveResearch.length} additional papers from Carte-supported projects, ordered newest first.</p>
       </div>
 
-      <ul class="record-list max-w-4xl">
+      <ul class="record-list record-measure">
         {archiveResearch.map((paper) => (
           <li>
             <span class="year">{paper.data.year}</span>
@@ -70,14 +70,14 @@ const archiveResearch = allResearch
   </section>
 
   <!-- Page close -->
-  <section class="pb-16 lg:pb-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="band--close">
+    <div class="container">
       <div class="page-close">
         <h2>Propose a research project</h2>
         <p>If your organization has an engineering or data problem that fits a research collaboration, we can introduce you to relevant faculty and look at NSERC Alliance or Mitacs funding.</p>
         <div class="row">
           <a class="carte-btn-primary" href="/contact">Contact us</a>
-          <a class="link-arrow ml-2" href="/partnerships">How partnerships work →</a>
+          <a class="link-arrow" href="/partnerships">How partnerships work →</a>
         </div>
       </div>
     </div>

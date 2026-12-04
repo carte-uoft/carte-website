@@ -42,14 +42,14 @@ const engagements = [
 
 <BaseLayout title="Partnerships" description="Partner with Carte at UofT Engineering for sponsored research, Mitacs internships, corporate training, and technical advice.">
   <!-- Hero -->
-  <section class="relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 lg:pt-20 pb-12">
-      <div class="max-w-3xl">
-        <h1 class="carte-h1 mb-5">Partner with UofT Engineering</h1>
-        <p class="text-xl text-muted leading-relaxed">
+  <section class="page-hero">
+    <div class="container band--hero">
+      <div class="lead-measure">
+        <h1 class="carte-h1 page-hero-title">Partner with UofT Engineering</h1>
+        <p class="carte-lead text-muted">
           Organizations including LG Electronics, Sunnybrook, ModiFace, and Lorex have brought applied AI problems to Carte. We help scope the project, match it to faculty and students across the Faculty, and apply for matching funding through NSERC Alliance and Mitacs.
         </p>
-        <div class="mt-8 flex flex-col sm:flex-row gap-4">
+        <div class="partners-cta-row">
           <a class="carte-btn-primary" href="/contact">Contact us</a>
           <a class="carte-btn-ghost" href="#mitacs-accelerate">Mitacs funding model</a>
         </div>
@@ -58,9 +58,9 @@ const engagements = [
   </section>
 
   <!-- Ways to work with us -->
-  <section class="py-12 lg:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="carte-h2 mb-6">Ways to work with us</h2>
+  <section class="band--compact">
+    <div class="container">
+      <h2 class="carte-h2 section-heading">Ways to work with us</h2>
       <table class="carte-table carte-table--stack">
         <thead>
           <tr>
@@ -85,10 +85,10 @@ const engagements = [
   </section>
 
   <!-- Named partner projects -->
-  <section class="py-12 lg:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="carte-h2 mb-6">Recent partner projects</h2>
-      <ul class="work-list work-list--light max-w-3xl">
+  <section class="band--compact">
+    <div class="container">
+      <h2 class="carte-h2 section-heading">Recent partner projects</h2>
+      <ul class="work-list work-list--light lead-measure">
         {partnerWork.map(paper => (
           <li>
             <p class="title">{paper.data.partner}</p>
@@ -97,36 +97,36 @@ const engagements = [
           </li>
         ))}
       </ul>
-      <a class="link-arrow mt-6" href="/research">All research publications →</a>
+      <a class="link-arrow partners-more" href="/research">All research publications →</a>
     </div>
   </section>
 
   <!-- Mitacs Accelerate -->
-  <section id="mitacs-accelerate" class="py-16 lg:py-20 scroll-mt-24 bg-warm border-y border-subtle">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-10">
-        <h2 class="carte-h2 mb-3">Mitacs Accelerate</h2>
-        <p class="text-lg text-muted leading-relaxed">
+  <section id="mitacs-accelerate" class="band scroll-target bg-warm border-y">
+    <div class="container">
+      <div class="lead-measure mitacs-intro">
+        <h2 class="carte-h2">Mitacs Accelerate</h2>
+        <p class="carte-body-lg text-muted">
           Mitacs matches your organization's contribution so a UofT student or postdoctoral fellow can work on your research problem for four to six months under academic supervision.
         </p>
       </div>
 
-      <div class="carte-card p-6 sm:p-8 lg:p-10 mb-6">
-        <div class="grid md:grid-cols-2 gap-10 lg:gap-12">
+      <div class="carte-card mitacs-card">
+        <div class="grid-2 mitacs-grid">
           <div>
-            <h3 class="carte-h3 mb-3">How it works</h3>
-            <p class="text-body mb-6 leading-relaxed">
+            <h3 class="carte-h3 mitacs-heading">How it works</h3>
+            <p class="carte-body mitacs-copy">
               You contribute starting at $7,500 CAD for a four- to six-month student internship, and Mitacs matches it to form a $15,000 CAD research award. For postdoctoral fellows, a $10,000 CAD contribution is matched to $20,000 CAD.
             </p>
 
-            <h4 class="carte-h4 mb-3 mt-6">What partners get</h4>
-            <ul class="plain-list text-muted mb-6">
+            <h4 class="carte-h4 mitacs-subhead">What partners get</h4>
+            <ul class="plain-list text-muted mitacs-copy">
               <li>Government matching doubles your research budget</li>
               <li>Dedicated graduate students, postdocs, or recent graduates on a specific technical problem</li>
               <li>A low-risk way to work with students you may want to hire later</li>
             </ul>
 
-            <h4 class="carte-h4 mb-3 mt-6">What Carte handles</h4>
+            <h4 class="carte-h4 mitacs-subhead">What Carte handles</h4>
             <ul class="plain-list text-muted">
               <li>Matching your project with qualified students and a faculty supervisor (or supervising directly)</li>
               <li>Helping draft and submit the Mitacs application</li>
@@ -135,54 +135,51 @@ const engagements = [
           </div>
 
           <div>
-            <div class="flex items-center justify-between gap-4 mb-6">
-              <h3 class="carte-h3 m-0">Funding breakdown</h3>
-              <div class="flex items-center gap-2">
+            <div class="funding-header">
+              <h3 class="carte-h3">Funding breakdown</h3>
+              <div class="funding-switch-wrap">
                 <button
                   id="funding-toggle"
                   type="button"
-                  class="relative inline-flex h-7 w-14 items-center rounded-full bg-uoft-blue-80 transition-colors"
+                  class="funding-switch"
                   role="switch"
                   aria-checked="false"
                   aria-labelledby="funding-toggle-label"
                 >
-                  <span
-                    id="funding-toggle-slider"
-                    class="inline-block h-5 w-5 transform rounded-full bg-card transition-transform translate-x-1"
-                  ></span>
+                  <span class="funding-switch-thumb"></span>
                 </button>
-                <span id="funding-toggle-label" class="text-sm font-medium text-subtle">Postdoc model</span>
+                <span id="funding-toggle-label" class="funding-switch-label">Postdoc model</span>
               </div>
             </div>
 
-            <div id="funding-visual" data-model="standard">
-              <p class="text-sm font-medium text-muted mb-4">Per 4- to 6-month internship unit</p>
+            <div id="funding-visual" data-funding-model="standard">
+              <p class="carte-small text-muted funding-unit">Per 4- to 6-month internship unit</p>
 
-              <div class="flex flex-col gap-3 max-w-sm">
-                <div class="bg-uoft-blue rounded-lg p-4 text-white flex items-baseline justify-between gap-3">
-                  <span class="text-xs font-medium">Partner contribution</span>
-                  <span class="text-lg sm:text-xl font-bold tabular-nums whitespace-nowrap" data-funding="contribution">$7,500 CAD</span>
+              <div class="funding-bars">
+                <div class="funding-bar funding-bar--partner">
+                  <span class="funding-label">Partner contribution</span>
+                  <span class="funding-amount tabular-nums" data-funding="contribution">$7,500 CAD</span>
                 </div>
 
-                <div class="text-sm font-bold text-subtle pl-4">+</div>
+                <div class="funding-op">+</div>
 
-                <div class="bg-secondary-blue rounded-lg p-4 text-white flex items-baseline justify-between gap-3">
-                  <span class="text-xs font-medium">Mitacs match</span>
-                  <span class="text-lg sm:text-xl font-bold tabular-nums whitespace-nowrap" data-funding="match">$7,500 CAD</span>
+                <div class="funding-bar funding-bar--match">
+                  <span class="funding-label">Mitacs match</span>
+                  <span class="funding-amount tabular-nums" data-funding="match">$7,500 CAD</span>
                 </div>
 
-                <div class="text-sm font-bold text-subtle pl-4">=</div>
+                <div class="funding-op">=</div>
 
-                <div class="rounded-lg p-5 text-white border-2 bg-uoft-blue border-secondary-blue">
-                  <div class="flex items-baseline justify-between gap-3">
-                    <span class="text-xs font-medium">Total research award</span>
-                    <span class="text-xl sm:text-2xl font-bold tabular-nums whitespace-nowrap" data-funding="total">$15,000 CAD</span>
+                <div class="funding-bar funding-bar--total">
+                  <div class="funding-bar-row">
+                    <span class="funding-label">Total research award</span>
+                    <span class="funding-amount funding-amount--total tabular-nums" data-funding="total">$15,000 CAD</span>
                   </div>
-                  <div class="text-xs mt-1.5 text-on-inverse-muted text-right tabular-nums" data-funding="intern">($10,000+ to intern)</div>
+                  <div class="funding-sub tabular-nums" data-funding="intern">($10,000+ to intern)</div>
                 </div>
               </div>
 
-              <p class="text-sm text-muted mt-5 leading-relaxed max-w-sm">
+              <p class="carte-small text-muted funding-note">
                 Units are repeatable: three four-month internships fund a full year of research.
               </p>
             </div>
@@ -190,27 +187,27 @@ const engagements = [
         </div>
       </div>
 
-      <div class="rounded-xl p-6 border bg-card border-subtle max-w-3xl">
-        <p class="text-sm text-body leading-relaxed">
-          <span class="font-semibold text-strong">Eligible organizations:</span> for-profit corporations, not-for-profit organizations, hospitals, municipalities, and Indigenous governments in Canada. For-profit partners contribute private-sector funds; projects with other partners must show an economic or productivity focus. Organizations outside Canada can join a project that includes a Canadian partner.
+      <div class="eligibility-note lead-measure">
+        <p class="carte-small text-body">
+          <span class="eligibility-label">Eligible organizations:</span> for-profit corporations, not-for-profit organizations, hospitals, municipalities, and Indigenous governments in Canada. For-profit partners contribute private-sector funds; projects with other partners must show an economic or productivity focus. Organizations outside Canada can join a project that includes a Canadian partner.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Other engagement options (3 items — clean row, no carousel) -->
-  <section id="engagement-options" class="py-14 lg:py-16 scroll-mt-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-8 max-w-2xl">
-        <h2 class="carte-h2 mb-3">Other ways to engage</h2>
-        <p class="text-muted leading-relaxed">Shorter-term ways to connect with UofT Engineering students and faculty.</p>
+  <!-- Other engagement options -->
+  <section id="engagement-options" class="band--compact scroll-target">
+    <div class="container">
+      <div class="section-intro section-measure">
+        <h2 class="carte-h2">Other ways to engage</h2>
+        <p class="carte-body text-muted">Shorter-term ways to connect with UofT Engineering students and faculty.</p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6">
+      <div class="grid-3">
         {secondaryServices.map((service) => (
           <article class="carte-card card-demo">
             <h3>{service.data.title}</h3>
-            <p class="mb-0">{service.data.description}</p>
+            <p>{service.data.description}</p>
           </article>
         ))}
       </div>
@@ -218,14 +215,14 @@ const engagements = [
   </section>
 
   <!-- Page close -->
-  <section class="pb-16 lg:pb-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="band--close">
+    <div class="container">
       <div class="page-close">
         <h2>Discuss a partnership</h2>
         <p>Email us with your organization, a brief summary of the problem, your rough timeline, and whether you want help looking at NSERC Alliance or Mitacs funding.</p>
         <div class="row">
           <a class="carte-btn-primary" href="mailto:carte@utoronto.ca">Email carte@utoronto.ca</a>
-          <a class="link-arrow ml-2" href="/contact">Contact page →</a>
+          <a class="link-arrow" href="/contact">Contact page →</a>
         </div>
       </div>
     </div>
@@ -238,25 +235,16 @@ const engagements = [
     } as const;
     const fundingVisual = document.getElementById('funding-visual');
     const fundingToggle = document.getElementById('funding-toggle');
-    const fundingSlider = document.getElementById('funding-toggle-slider');
-    const fundingLabel = document.getElementById('funding-toggle-label');
 
     function setFundingModel(postdoc: boolean) {
-      if (!fundingVisual || !fundingToggle || !fundingSlider || !fundingLabel) return;
+      if (!fundingVisual || !fundingToggle) return;
       const model = postdoc ? 'postdoc' : 'standard';
-      fundingVisual.dataset.model = model;
+      fundingVisual.dataset.fundingModel = model;
+      fundingToggle.setAttribute('aria-checked', String(postdoc));
       for (const [key, value] of Object.entries(FUNDING[model])) {
         const el = fundingVisual.querySelector<HTMLElement>(`[data-funding="${key}"]`);
         if (el) el.textContent = value;
       }
-      fundingToggle.setAttribute('aria-checked', String(postdoc));
-      fundingToggle.classList.toggle('bg-secondary-blue', postdoc);
-      fundingToggle.classList.toggle('bg-uoft-blue-80', !postdoc);
-      fundingSlider.classList.toggle('translate-x-8', postdoc);
-      fundingSlider.classList.toggle('translate-x-1', !postdoc);
-      fundingLabel.classList.toggle('text-secondary-blue', postdoc);
-      fundingLabel.classList.toggle('font-semibold', postdoc);
-      fundingLabel.classList.toggle('text-subtle', !postdoc);
     }
 
     fundingToggle?.addEventListener('click', () => {

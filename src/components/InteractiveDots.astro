@@ -4,8 +4,7 @@
 // canvas is only ever viewport-sized: each frame translates by scrollY and
 // draws the dots that are in view. The frame loop runs only while something
 // is changing (cursor activation fading, a scroll, the colour transition) and
-// stops when the page is idle or hidden.
-// Optionally shifts colours based on scroll position: light theme → dark theme.
+// stops cleanly at 0% idle CPU when settled or hidden.
 
 interface Props {
   scrollColorTransition?: boolean;
@@ -14,8 +13,8 @@ interface Props {
 const { scrollColorTransition = false } = Astro.props;
 ---
 
-<div id="dots-container" class="fixed inset-0 -z-10 pointer-events-none overflow-hidden bg-canvas" data-scroll-transition={scrollColorTransition.toString()} aria-hidden="true">
-  <canvas id="dots-canvas" class="block pointer-events-none"></canvas>
+<div id="dots-container" class="dots-container" data-scroll-transition={scrollColorTransition.toString()} aria-hidden="true">
+  <canvas id="dots-canvas" class="dots-canvas"></canvas>
 </div>
 
 <script>
@@ -23,29 +22,37 @@ const { scrollColorTransition = false } = Astro.props;
   const ctx = canvas.getContext('2d')!;
   const container = document.getElementById('dots-container')!;
 
-  // Configuration
   const GRID_SIZE = 24;
   const DOT_RADIUS = 1.5;
-  const ACTIVATION_RADIUS = 60; // pixels from cursor to directly activate dots
-  const FADE_SPEED = 0.08; // how fast activation changes (lower = smoother)
-  const MAX_CONNECTION_DISTANCE = GRID_SIZE * 3; // search for neighbours within 3 grid cells
+  const ACTIVATION_RADIUS = 60;
+  const FADE_SPEED = 0.08;
+  const MAX_CONNECTION_DISTANCE = GRID_SIZE * 3;
   const MIN_CONNECTIONS = 2;
   const MAX_CONNECTIONS = 4;
-  const MAX_HOPS = 4; // how many hops activation can spread
-  const HOP_DECAY = 0.55; // opacity multiplier per hop
-  const MAX_DPR = 2; // 3x backing stores triple the fill cost for no visible gain at 1.5px dots
-  const CULL_MARGIN = MAX_CONNECTION_DISTANCE; // draw a little beyond the viewport so lines don't clip
-  const TOUCH_HOLD_MS = 700; // how long a lifted finger keeps its activation before fading
+  const MAX_HOPS = 4;
+  const HOP_DECAY = 0.55;
+  const MAX_DPR = 2;
+  const CULL_MARGIN = MAX_CONNECTION_DISTANCE;
+  const TOUCH_HOLD_MS = 700;
+  const TAU = Math.PI * 2;
 
-  // Colour themes for the scroll-based transition. The canvas needs RGB
-  // triples, so read the palette primitives (theme.css) once at start-up.
+  // Read palette primitives from :root once at start-up (handles #rgb and #rrggbb).
   const rootStyle = getComputedStyle(document.documentElement);
   function tokenRgb(name: string, fallback: number[]): number[] {
-    const m = rootStyle.getPropertyValue(name).trim().match(/^#([0-9a-f]{6})$/i);
-    if (!m) return fallback;
-    const n = parseInt(m[1], 16);
-    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    const raw = rootStyle.getPropertyValue(name).trim();
+    const hex6 = raw.match(/^#([0-9a-f]{6})$/i);
+    if (hex6) {
+      const n = parseInt(hex6[1], 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+    const hex3 = raw.match(/^#([0-9a-f]{3})$/i);
+    if (hex3) {
+      const [r, g, b] = hex3[1];
+      return [parseInt(r + r, 16), parseInt(g + g, 16), parseInt(b + b, 16)];
+    }
+    return fallback;
   }
+
   const LIGHT_BG = tokenRgb('--color-canvas', [255, 255, 255]);
   const LIGHT_DOT = tokenRgb('--color-uoft-blue', [30, 55, 101]);
   const LIGHT_DOT_BASE_OPACITY = 0.06;
@@ -58,47 +65,47 @@ const { scrollColorTransition = false } = Astro.props;
   const DARK_DOT_ACTIVE_OPACITY = 0.35;
   const DARK_LINE_MAX_OPACITY = 0.25;
 
-  // Scroll transition config (mobile transitions sooner)
   const isMobile = window.innerWidth < 640;
   const TRANSITION_START = isMobile ? 0.55 : 0.75;
   const TRANSITION_END = isMobile ? 0.60 : 0.80;
   const SCROLL_TRANSITION_ENABLED = container.dataset.scrollTransition === 'true';
 
-  // Reduced motion: the field stays as a static texture. No cursor activation,
-  // and the light→dark colour shift steps with scroll position instead of easing.
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   interface Connection {
     neighborIdx: number;
-    baseOpacity: number; // per-connection multiplier (0.6 – 1.0)
+    baseOpacity: number;
   }
 
   interface Dot {
     x: number;
-    y: number; // page-space y
-    connections: Connection[]; // outgoing ("forward") links
-    incoming: Connection[]; // reverse index so BFS never scans the whole field
+    y: number;
+    connections: Connection[];
+    incoming: Connection[];
     currentActivation: number;
     targetActivation: number;
   }
 
   let dots: Dot[] = [];
+  const activeDots = new Set<number>();
   let cols = 0;
   let rows = 0;
   let viewportW = 0;
   let viewportH = 0;
+  let lastDocH = 0;
   let dpr = 1;
   let scrollY = window.scrollY;
-  let mouseX = -1000; // viewport space; any pointer, not only a mouse
+  let mouseX = -1000;
   let mouseY = -1000;
+  let bfsDirty = true;
+  let lastBfsX = -1000;
+  let lastBfsY = -1000;
   let releaseTimer = 0;
-  let currentScrollT = 0; // 0 = light, 1 = dark
+  let currentScrollT = 0;
   let animationId = 0;
   let running = false;
-  let anyActivation = false;
   let lastBg = '';
 
-  // Seeded random number generator for stable, repeatable connections
   function seededRandom(seed: number): () => number {
     return function () {
       seed = (seed * 1103515245 + 12345) & 0x7fffffff;
@@ -114,10 +121,9 @@ const { scrollColorTransition = false } = Astro.props;
     return Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, window.innerHeight);
   }
 
-  // Build the dot field over the whole document (positions only; cheap even
-  // for very long pages), with 2–4 seeded forward connections per dot.
   function generateDots(width: number, height: number) {
     dots = [];
+    activeDots.clear();
     cols = Math.ceil(width / GRID_SIZE) + 1;
     rows = Math.ceil(height / GRID_SIZE) + 1;
 
@@ -136,7 +142,7 @@ const { scrollColorTransition = false } = Astro.props;
       const potential: number[] = [];
       for (let dr = 0; dr <= 3; dr++) {
         for (let dc = -2; dc <= 3; dc++) {
-          if (dr === 0 && dc <= 0) continue; // only "forward" so each line exists once
+          if (dr === 0 && dc <= 0) continue;
           const nc = col + dc;
           const nr = row + dr;
           if (nc < 0 || nc >= cols || nr < 0 || nr >= rows) continue;
@@ -162,15 +168,16 @@ const { scrollColorTransition = false } = Astro.props;
   }
 
   // Spread activation from the cursor through the network (BFS, both directions).
+  // Only touches previously active dots and the newly visited neighbourhood.
   function calculateActivations(px: number, py: number) {
-    anyActivation = false;
-    for (const dot of dots) dot.targetActivation = 0;
-    if (px < -500 || py < -500) return;
+    for (const idx of activeDots) {
+      dots[idx].targetActivation = 0;
+    }
+    if (px < -500 || py < -500 || reducedMotion.matches) return;
 
-    const visited = new Map<number, number>(); // dot index → hop count
+    const visited = new Map<number, number>();
     const queue: { idx: number; hops: number }[] = [];
 
-    // Seeds: only rows near the cursor can be within ACTIVATION_RADIUS
     const rowFrom = Math.max(0, Math.floor((py - ACTIVATION_RADIUS) / GRID_SIZE));
     const rowTo = Math.min(rows - 1, Math.ceil((py + ACTIVATION_RADIUS) / GRID_SIZE));
     for (let row = rowFrom; row <= rowTo; row++) {
@@ -179,9 +186,9 @@ const { scrollColorTransition = false } = Astro.props;
         const dist = getDistance(dots[i].x, dots[i].y, px, py);
         if (dist < ACTIVATION_RADIUS) {
           dots[i].targetActivation = Math.pow(1 - dist / ACTIVATION_RADIUS, 1.5);
+          activeDots.add(i);
           visited.set(i, 0);
           queue.push({ idx: i, hops: 0 });
-          anyActivation = true;
         }
       }
     }
@@ -197,7 +204,10 @@ const { scrollColorTransition = false } = Astro.props;
         if (seen !== undefined && seen <= hops + 1) return;
         visited.set(j, hops + 1);
         const v = parent * HOP_DECAY * conn.baseOpacity;
-        if (v > dots[j].targetActivation) dots[j].targetActivation = v;
+        if (v > dots[j].targetActivation) {
+          dots[j].targetActivation = v;
+          activeDots.add(j);
+        }
         if (v > 0.01) queue.push({ idx: j, hops: hops + 1 });
       };
       for (const c of dots[idx].connections) spread(c);
@@ -224,19 +234,28 @@ const { scrollColorTransition = false } = Astro.props;
   }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
-    viewportW = window.innerWidth;
-    viewportH = window.innerHeight;
+    const nextDpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+    const nextW = window.innerWidth;
+    const nextH = window.innerHeight;
+    const nextDocH = documentHeight();
+    // Skip duplicate resize/ResizeObserver fires when nothing changed.
+    if (nextW === viewportW && nextH === viewportH && nextDocH === lastDocH && nextDpr === dpr) {
+      return;
+    }
+    dpr = nextDpr;
+    viewportW = nextW;
+    viewportH = nextH;
+    lastDocH = nextDocH;
     canvas.width = viewportW * dpr;
     canvas.height = viewportH * dpr;
     canvas.style.width = `${viewportW}px`;
     canvas.style.height = `${viewportH}px`;
-    generateDots(viewportW, documentHeight());
+    generateDots(viewportW, nextDocH);
+    bfsDirty = true;
     kick();
   }
 
   function draw() {
-    // Ease the colour transition toward the scroll target
     const targetT = getScrollT();
     const dT = targetT - currentScrollT;
     currentScrollT = reducedMotion.matches || Math.abs(dT) < 0.002 ? targetT : currentScrollT + dT * 0.1;
@@ -246,38 +265,54 @@ const { scrollColorTransition = false } = Astro.props;
     const baseOpacity = lerp(LIGHT_DOT_BASE_OPACITY, DARK_DOT_BASE_OPACITY, currentScrollT);
     const activeOpacity = lerp(LIGHT_DOT_ACTIVE_OPACITY, DARK_DOT_ACTIVE_OPACITY, currentScrollT);
     const lineMax = lerp(LIGHT_LINE_MAX_OPACITY, DARK_LINE_MAX_OPACITY, currentScrollT);
-    // Only touch the DOM when the colour actually moves (idle frames otherwise
-    // trigger a style recalc on the fixed backdrop every frame)
+
     const bgCss = `rgb(${bg[0]}, ${bg[1]}, ${bg[2]})`;
     if (bgCss !== lastBg) {
       container.style.backgroundColor = bgCss;
       lastBg = bgCss;
     }
 
-    // Page-space drawing on a viewport-sized canvas
     ctx.setTransform(dpr, 0, 0, dpr, 0, -scrollY * dpr);
     ctx.clearRect(0, scrollY, viewportW, viewportH);
 
-    calculateActivations(mouseX, mouseY + scrollY);
+    // Recompute BFS only when pointer page-space coordinates changed.
+    const pageX = mouseX;
+    const pageY = mouseY < -500 ? -1000 : mouseY + scrollY;
+    if (bfsDirty || pageX !== lastBfsX || pageY !== lastBfsY) {
+      calculateActivations(pageX, pageY);
+      lastBfsX = pageX;
+      lastBfsY = pageY;
+      bfsDirty = false;
+    }
 
+    // Update only active dots and snap near-target convergence so rAF settles to 0% idle CPU.
     let stillFading = false;
+    for (const idx of activeDots) {
+      const dot = dots[idx];
+      const diff = dot.targetActivation - dot.currentActivation;
+      if (Math.abs(diff) < 0.001) {
+        dot.currentActivation = dot.targetActivation;
+      } else {
+        dot.currentActivation += diff * FADE_SPEED;
+        stillFading = true;
+      }
+      if (dot.currentActivation === 0 && dot.targetActivation === 0) {
+        activeDots.delete(idx);
+      }
+    }
+
     const top = scrollY - CULL_MARGIN;
     const bottom = scrollY + viewportH + CULL_MARGIN;
     const rowFrom = Math.max(0, Math.floor(top / GRID_SIZE));
     const rowTo = Math.min(rows - 1, Math.ceil(bottom / GRID_SIZE));
-
-    for (const dot of dots) {
-      const before = dot.currentActivation;
-      dot.currentActivation += (dot.targetActivation - dot.currentActivation) * FADE_SPEED;
-      if (dot.currentActivation < 0.001) dot.currentActivation = 0;
-      if (dot.currentActivation !== before) stillFading = true;
-    }
-
     const rgb = `${dotColor[0]}, ${dotColor[1]}, ${dotColor[2]}`;
-    ctx.lineWidth = 0.5;
-    for (let row = rowFrom; row <= rowTo; row++) {
-      for (let col = 0; col < cols; col++) {
-        const dot = dots[row * cols + col];
+
+    // Draw active network edges (only among active dots in view).
+    if (activeDots.size > 0) {
+      ctx.lineWidth = 0.5;
+      for (const idx of activeDots) {
+        const dot = dots[idx];
+        if (dot.currentActivation <= 0.001 || dot.y < top || dot.y > bottom) continue;
         for (const conn of dot.connections) {
           const n = dots[conn.neighborIdx];
           const s = Math.min(dot.currentActivation, n.currentActivation);
@@ -292,18 +327,32 @@ const { scrollColorTransition = false } = Astro.props;
       }
     }
 
+    // Batch all visible inactive dots into a single canvas fill call.
+    ctx.beginPath();
     for (let row = rowFrom; row <= rowTo; row++) {
+      const rowOffset = row * cols;
       for (let col = 0; col < cols; col++) {
-        const dot = dots[row * cols + col];
-        ctx.beginPath();
-        ctx.arc(dot.x, dot.y, DOT_RADIUS, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${rgb}, ${baseOpacity + (activeOpacity - baseOpacity) * dot.currentActivation})`;
-        ctx.fill();
+        const dot = dots[rowOffset + col];
+        if (dot.currentActivation === 0) {
+          ctx.moveTo(dot.x + DOT_RADIUS, dot.y);
+          ctx.arc(dot.x, dot.y, DOT_RADIUS, 0, TAU);
+        }
       }
     }
+    ctx.fillStyle = `rgba(${rgb}, ${baseOpacity})`;
+    ctx.fill();
 
-    // Keep animating only while something is still changing
-    if (anyActivation || stillFading || currentScrollT !== targetT) {
+    // Draw only visible active dots with per-dot activation opacity.
+    for (const idx of activeDots) {
+      const dot = dots[idx];
+      if (dot.currentActivation <= 0 || dot.y < top || dot.y > bottom) continue;
+      ctx.beginPath();
+      ctx.arc(dot.x, dot.y, DOT_RADIUS, 0, TAU);
+      ctx.fillStyle = `rgba(${rgb}, ${baseOpacity + (activeOpacity - baseOpacity) * dot.currentActivation})`;
+      ctx.fill();
+    }
+
+    if (stillFading || currentScrollT !== targetT) {
       animationId = requestAnimationFrame(draw);
     } else {
       running = false;
@@ -316,14 +365,12 @@ const { scrollColorTransition = false } = Astro.props;
     animationId = requestAnimationFrame(draw);
   }
 
-  // Pointer events cover mouse, touch and pen. Touch has no hover, so a lifted
-  // finger holds its activation briefly and then lets it fade; otherwise a tap
-  // would either flash for a few frames or stay lit forever.
   function handlePointer(e: PointerEvent) {
     if (reducedMotion.matches) return;
     clearTimeout(releaseTimer);
     mouseX = e.clientX;
     mouseY = e.clientY;
+    bfsDirty = true;
     kick();
   }
 
@@ -336,11 +383,13 @@ const { scrollColorTransition = false } = Astro.props;
   function handleMouseLeave() {
     mouseX = -1000;
     mouseY = -1000;
+    bfsDirty = true;
     kick();
   }
 
   function handleScroll() {
     scrollY = window.scrollY;
+    if (mouseX > -500 && mouseY > -500) bfsDirty = true;
     kick();
   }
 
@@ -363,7 +412,6 @@ const { scrollColorTransition = false } = Astro.props;
     window.addEventListener('resize', resize);
     document.addEventListener('visibilitychange', handleVisibility);
 
-    // Regenerate the field when content changes the page height
     let pending = 0;
     const observer = new ResizeObserver(() => {
       cancelAnimationFrame(pending);
@@ -374,5 +422,6 @@ const { scrollColorTransition = false } = Astro.props;
     resize();
   }
 
-  init();
+  // Defer canvas allocation off initial FCP/LCP paint.
+  requestAnimationFrame(init);
 </script>

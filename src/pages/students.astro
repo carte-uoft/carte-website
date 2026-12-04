@@ -23,11 +23,11 @@ const cvMailto = "mailto:carte@utoronto.ca?subject=Student CV Bank Submission&bo
 
 <BaseLayout title="Students" description="Applied AI research opportunities for UofT students: Mitacs Accelerate internships, the Student CV Bank, and our opportunities mailing list.">
   <!-- Hero -->
-  <section class="relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 lg:pt-20 pb-10">
-      <div class="max-w-3xl">
-        <h1 class="carte-h1 mb-5">Applied AI opportunities for UofT students</h1>
-        <p class="text-xl text-muted leading-relaxed max-w-2xl">
+  <section class="page-hero">
+    <div class="container band--hero">
+      <div class="lead-measure">
+        <h1 class="carte-h1 page-hero-title">Applied AI opportunities for UofT students</h1>
+        <p class="carte-lead text-muted section-measure">
           Paid research internships through Mitacs Accelerate, a CV bank searched by UofT faculty, and a mailing list for new openings.
         </p>
       </div>
@@ -36,84 +36,84 @@ const cvMailto = "mailto:carte@utoronto.ca?subject=Student CV Bank Submission&bo
     </div>
   </section>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 lg:pb-20 lg:grid lg:grid-cols-[13rem_1fr] lg:gap-16">
+  <div class="container sidebar-layout">
     <SectionIndex sections={sections} variant="rail" />
 
-    <div class="max-w-[38rem]">
+    <div class="prose-measure">
       <!-- Mitacs Accelerate -->
-      <section id="mitacs" class="pb-14 scroll-mt-28">
-        <h2 class="carte-h2 mb-5">Mitacs Accelerate internships</h2>
-        <p class="text-lg text-body leading-relaxed mb-8">
+      <section id="mitacs" class="prose-section prose-section--first scroll-target">
+        <h2 class="carte-h2">Mitacs Accelerate internships</h2>
+        <p class="carte-body-lg">
           Mitacs Accelerate pairs an external partner, a university supervisor, and a student or postdoctoral intern on an applied research project. As the intern, you work on the partner's problem under academic supervision and receive a paid stipend or salary.
         </p>
 
-        <h3 id="find-a-project" class="carte-h4 mb-3 scroll-mt-28">Finding a project</h3>
-        <ul class="plain-list text-muted mb-8">
-          <li>Browse open projects in the <a href="/mitacs-project-explorer" class="text-secondary-blue hover:text-secondary-blue-dark font-semibold underline">Mitacs Project Explorer</a></li>
+        <h3 id="find-a-project" class="carte-h4 scroll-target">Finding a project</h3>
+        <ul class="plain-list text-muted">
+          <li>Add your CV to the <a href="#cv-bank" class="inline-link">Student CV bank</a> or join the <a href="/contact#newsletter" class="inline-link">opportunities mailing list</a> to hear about open projects</li>
           <li>Carte matches you with a UofT professor to supervise, or supervises the academic side directly</li>
           <li>We help draft the Mitacs application and stay involved through submission and the project itself</li>
         </ul>
 
-        <h3 id="pay" class="carte-h4 mb-3 scroll-mt-28">Stipend and pay</h3>
-        <p class="text-body leading-relaxed mb-8">
+        <h3 id="pay" class="carte-h4 scroll-target">Stipend and pay</h3>
+        <p class="carte-body">
           Each four- to six-month internship carries a research award. Student interns receive at least $10,000 CAD as a stipend or salary, and postdoctoral fellows receive at least $15,000 CAD.
         </p>
 
-        <h3 id="eligibility" class="carte-h4 mb-3 scroll-mt-28">Eligibility</h3>
-        <ul class="plain-list text-muted mb-8">
+        <h3 id="eligibility" class="carte-h4 scroll-target">Eligibility</h3>
+        <ul class="plain-list text-muted">
           <li>You are a registered student or postdoctoral fellow, or you graduated within two years of the project's start date</li>
           <li>For postdoctoral fellows, your PhD was awarded less than five years before the project starts (exceptions are possible)</li>
           <li>You are a Canadian citizen, permanent resident, international student with a valid study permit, or international postdoc with a valid work permit</li>
           <li>You are 18 or older</li>
         </ul>
 
-        <h3 id="how-many" class="carte-h4 mb-3 scroll-mt-28">Internship limits</h3>
-        <ul class="plain-list text-muted mb-8">
+        <h3 id="how-many" class="carte-h4 scroll-target">Internship limits</h3>
+        <ul class="plain-list text-muted">
           <li>Current students can complete any number of internships, at UofT's discretion</li>
           <li>Recent graduates can complete up to three four-month internships within two years of graduating</li>
           <li>Postdoctoral fellows can complete up to nine four-month internships (three years total)</li>
           <li>You can hold one Mitacs internship at a time</li>
         </ul>
 
-        <h3 id="applying" class="carte-h4 mb-3 scroll-mt-28">Review timeline</h3>
-        <p class="text-body leading-relaxed mb-8">
+        <h3 id="applying" class="carte-h4 scroll-target">Review timeline</h3>
+        <p class="carte-body">
           Mitacs peer-reviews every application, which usually takes six to eight weeks. Proposals that bundle several internships or need revisions can take longer.
         </p>
 
-        <a class="link-arrow" href="/mitacs-project-explorer">Open Mitacs Project Explorer →</a>
+        <a class="link-arrow" href="#cv-bank">Add your CV to the Student CV bank →</a>
       </section>
 
       <!-- CV bank -->
-      <section id="cv-bank" class="py-14 border-t border-subtle scroll-mt-28">
-        <h2 class="carte-h2 mb-5">Student CV bank</h2>
-        <p class="text-lg text-body leading-relaxed mb-8">
+      <section id="cv-bank" class="prose-section scroll-target">
+        <h2 class="carte-h2">Student CV bank</h2>
+        <p class="carte-body-lg">
           We maintain a bank of student CVs shared with UofT faculty across engineering and related departments. Professors search it when they are recruiting for research projects, assistantships, and internships.
         </p>
 
-        <h3 class="carte-h4 mb-3">How it works</h3>
-        <ul class="plain-list text-muted mb-8">
+        <h3 class="carte-h4">How it works</h3>
+        <ul class="plain-list text-muted">
           <li>Email your CV to carte@utoronto.ca with a short note on your interests and availability</li>
           <li>We add your profile to the bank shared with UofT faculty</li>
           <li>If a professor has a matching role, they contact you directly</li>
         </ul>
 
-        <h3 class="carte-h4 mb-3">What to include</h3>
-        <ul class="plain-list text-muted mb-8">
+        <h3 class="carte-h4">What to include</h3>
+        <ul class="plain-list text-muted">
           <li>Your degree program and academic background</li>
           <li>Relevant coursework, programming languages, and technical tools</li>
           <li>Past research or engineering projects</li>
           <li>Topics you want to work on and your availability (full-time, part-time, or summer)</li>
         </ul>
 
-        <p class="text-body leading-relaxed">
-          If you would like feedback on your CV before we add it, email <a href="mailto:carte@utoronto.ca" class="text-secondary-blue hover:text-secondary-blue-dark font-semibold underline">carte@utoronto.ca</a> and we will review it first.
+        <p class="carte-body">
+          If you would like feedback on your CV before we add it, email <a href="mailto:carte@utoronto.ca" class="inline-link">carte@utoronto.ca</a> and we will review it first.
         </p>
       </section>
 
       <!-- Mailing list -->
-      <section id="mailing-list" class="pt-14 border-t border-subtle scroll-mt-28">
-        <h2 class="carte-h2 mb-5">Opportunities mailing list</h2>
-        <p class="text-lg text-body leading-relaxed mb-6">
+      <section id="mailing-list" class="prose-section prose-section--last scroll-target">
+        <h2 class="carte-h2">Opportunities mailing list</h2>
+        <p class="carte-body-lg">
           Our mailing list shares applied AI openings from industry partners and UofT professors, including Mitacs projects, paid research assistantships, competitions, workshops, and speaker seminars.
         </p>
 
@@ -123,13 +123,13 @@ const cvMailto = "mailto:carte@utoronto.ca?subject=Student CV Bank Submission&bo
   </div>
 
   <!-- Page close -->
-  <section class="pb-16 lg:pb-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="band--close">
+    <div class="container">
       <div class="page-close">
         <h2>Next steps</h2>
-        <p>Browse open Mitacs internships in the Project Explorer, or send us your CV to be included in the Student CV Bank.</p>
+        <p>Join the opportunities mailing list for open applied AI roles, or send us your CV to be included in the Student CV bank.</p>
         <div class="row">
-          <a class="carte-btn-primary" href="/mitacs-project-explorer">Mitacs Project Explorer</a>
+          <a class="carte-btn-primary" href="/contact#newsletter">Join the mailing list</a>
           <a class="carte-btn-ghost" href={cvMailto}>Email your CV</a>
         </div>
       </div>

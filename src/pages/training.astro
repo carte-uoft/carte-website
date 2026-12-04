@@ -21,11 +21,11 @@ const pastAndRecurring = allTraining
 
 <BaseLayout title="Training" description="AI and machine learning training from Carte for organizations, university faculty, and research groups.">
   <!-- Hero -->
-  <section class="relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 lg:pt-20 pb-12">
-      <div class="max-w-3xl">
-        <h1 class="carte-h1 mb-5">AI and machine learning training</h1>
-        <p class="text-xl text-muted leading-relaxed">
+  <section class="page-hero">
+    <div class="container band--hero">
+      <div class="lead-measure">
+        <h1 class="carte-h1 page-hero-title">AI and machine learning training</h1>
+        <p class="carte-lead text-muted">
           We design and teach workshops for external organizations, UofT faculty, and research groups, from half-day leadership briefings to five-day technical courses built around your sector and data.
         </p>
       </div>
@@ -33,19 +33,19 @@ const pastAndRecurring = allTraining
   </section>
 
   <!-- Core formats -->
-  <section class="py-12 lg:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-8 max-w-2xl">
-        <h2 class="carte-h2 mb-3">Formats</h2>
-        <p class="text-muted leading-relaxed">Sessions are built around your team's current technical background and taught by people who use these methods directly.</p>
+  <section class="band--compact">
+    <div class="container">
+      <div class="section-intro section-measure">
+        <h2 class="carte-h2">Formats</h2>
+        <p class="carte-body text-muted">Sessions are built around your team's current technical background and taught by people who use these methods directly.</p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6">
+      <div class="grid-3">
         {featuredTraining.map((program) => (
           <article class="carte-card card-demo">
             <h3>{program.data.title}</h3>
             <p class="meta">{[program.data.audience, program.data.duration].filter(Boolean).join(' · ')}</p>
-            <p class="mb-0">{program.data.description}</p>
+            <p>{program.data.description}</p>
           </article>
         ))}
       </div>
@@ -53,14 +53,14 @@ const pastAndRecurring = allTraining
   </section>
 
   <!-- Past and recurring programs ledger -->
-  <section class="py-12 lg:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-8 max-w-2xl">
-        <h2 class="carte-h2 mb-3">Past and recurring programs</h2>
-        <p class="text-muted leading-relaxed">Examples of workshops and intensives we have run for industry partners, hospital and university research groups, faculty, and international delegations.</p>
+  <section class="band--compact">
+    <div class="container">
+      <div class="section-intro section-measure">
+        <h2 class="carte-h2">Past and recurring programs</h2>
+        <p class="carte-body text-muted">Examples of workshops and intensives we have run for industry partners, hospital and university research groups, faculty, and international delegations.</p>
       </div>
 
-      <ul class="record-list max-w-4xl">
+      <ul class="record-list record-measure">
         {pastAndRecurring.map((program) => (
           <li>
             <span class="year">{program.data.year ?? 'Ongoing'}</span>
@@ -76,8 +76,8 @@ const pastAndRecurring = allTraining
   </section>
 
   <!-- Page close -->
-  <section class="pb-16 lg:pb-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="band--close">
+    <div class="container">
       <div class="page-close">
         <h2>Request training</h2>
         <p>Tell us about your team's background and what you want to cover. We can put together a proposed syllabus, format, and schedule.</p>

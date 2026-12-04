@@ -1,0 +1,19 @@
+---
+interface Props {
+  id: string;
+  class?: string;
+}
+
+const { id, class: className } = Astro.props;
+---
+
+<form id={id} class={className} data-subscribe>
+  <div data-subscribe-fields>
+    <slot />
+  </div>
+  <p class="carte-status" role="status" data-subscribe-status></p>
+</form>
+
+<script>
+  import '../scripts/subscribe';
+</script>

@@ -21,14 +21,14 @@ const sections = [
 const cvMailto = "mailto:carte@utoronto.ca?subject=Student CV Bank Submission&body=Hi, I'd like to add my CV to the Student CV Bank.%0D%0A%0D%0AMy research interests include: [Please describe]%0D%0AAvailability: [Full-time/Part-time/Summer/etc.]%0D%0A%0D%0A[Please attach your CV]";
 ---
 
-<BaseLayout title="Students" description="Applied AI research opportunities for UofT students: Mitacs Accelerate internships, the Student CV Bank, and our opportunities mailing list.">
+<BaseLayout title="Students" description="Applied AI research opportunities for UofT students: Mitacs internships, the Student CV Bank, and our opportunities mailing list.">
   <!-- Hero -->
   <section class="page-hero">
     <div class="container band--hero">
       <div class="lead-measure">
         <h1 class="carte-h1 page-hero-title">Applied AI opportunities for UofT students</h1>
         <p class="carte-lead text-muted section-measure">
-          Paid research internships through Mitacs Accelerate, a CV bank searched by UofT faculty, and a mailing list for new openings.
+          Paid research internships through Mitacs, a CV bank searched by UofT faculty, and a mailing list for new openings.
         </p>
       </div>
 
@@ -40,23 +40,24 @@ const cvMailto = "mailto:carte@utoronto.ca?subject=Student CV Bank Submission&bo
     <SectionIndex sections={sections} variant="rail" />
 
     <div class="prose-measure">
-      <!-- Mitacs Accelerate -->
+      <!-- Mitacs internships -->
       <section id="mitacs" class="prose-section prose-section--first scroll-target">
-        <h2 class="carte-h2">Mitacs Accelerate internships</h2>
+        <h2 class="carte-h2">Mitacs internships</h2>
         <p class="carte-body-lg">
-          Mitacs Accelerate pairs an external partner, a university supervisor, and a student or postdoctoral intern on an applied research project. As the intern, you work on the partner's problem under academic supervision and receive a paid stipend or salary.
+          Most Carte projects run under our Mitacs umbrella as <a href="https://www.mitacs.ca/our-programs/accelerate/" target="_blank" rel="noopener noreferrer" class="inline-link">Mitacs Accelerate</a> or <a href="https://innovation.mitacs.ca/en/ai-advantage" target="_blank" rel="noopener noreferrer" class="inline-link">AI Advantage</a> internships. Each project pairs an external partner, a university supervisor, and a student or postdoctoral intern on an applied research problem, with a paid stipend or salary.
         </p>
 
         <h3 id="find-a-project" class="carte-h4 scroll-target">Finding a project</h3>
         <ul class="plain-list text-muted">
-          <li>Add your CV to the <a href="#cv-bank" class="inline-link">Student CV bank</a> or join the <a href="/contact#newsletter" class="inline-link">opportunities mailing list</a> to hear about open projects</li>
+          <li>Add your CV to the <a href="#cv-bank" class="inline-link">Student CV bank</a> or join the <a href="/contact#newsletter" class="inline-link">opportunities mailing list</a> to hear about open Carte projects</li>
+          <li>Browse open industry postings across Canada on <a href="https://webform.mitacs.ca/en/open-projects" target="_blank" rel="noopener noreferrer" class="inline-link">Mitacs Open Projects</a></li>
           <li>Carte matches you with a UofT professor to supervise, or supervises the academic side directly</li>
-          <li>We help draft the Mitacs application and stay involved through submission and the project itself</li>
+          <li>We help prepare the Mitacs application under our umbrella and stay involved through completion</li>
         </ul>
 
         <h3 id="pay" class="carte-h4 scroll-target">Stipend and pay</h3>
         <p class="carte-body">
-          Each four- to six-month internship carries a research award. Student interns receive at least $10,000 CAD as a stipend or salary, and postdoctoral fellows receive at least $15,000 CAD.
+          Each four- to six-month internship carries a research award. Student interns receive at least $10,000 CAD as a stipend or salary, and postdoctoral fellows receive at least $15,000 CAD, and up to $20,000 CAD on some AI Advantage projects. See <a href="https://www.mitacs.ca/our-programs/accelerate/" target="_blank" rel="noopener noreferrer" class="inline-link">Mitacs Accelerate</a> and <a href="https://innovation.mitacs.ca/en/ai-advantage" target="_blank" rel="noopener noreferrer" class="inline-link">Mitacs AI Advantage</a> for current program rules.
         </p>
 
         <h3 id="eligibility" class="carte-h4 scroll-target">Eligibility</h3>
@@ -77,10 +78,23 @@ const cvMailto = "mailto:carte@utoronto.ca?subject=Student CV Bank Submission&bo
 
         <h3 id="applying" class="carte-h4 scroll-target">Review timeline</h3>
         <p class="carte-body">
-          Mitacs peer-reviews every application, which usually takes six to eight weeks. Proposals that bundle several internships or need revisions can take longer.
+          Mitacs peer-reviews standalone applications, which usually takes six to eight weeks. Proposals that bundle several internships or need revisions can take longer.
         </p>
 
-        <a class="link-arrow" href="#cv-bank">Add your CV to the Student CV bank →</a>
+        <div class="mitacs-links">
+          <a class="link-arrow" href="#cv-bank">Add your CV to the Student CV bank →</a>
+          <a
+            href="https://webform.mitacs.ca/en/open-projects"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="external-link"
+          >
+            Browse Mitacs Open Projects
+            <svg class="external-link-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
       </section>
 
       <!-- CV bank -->

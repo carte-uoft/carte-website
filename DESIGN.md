@@ -236,7 +236,7 @@ A single 1280px content rail (`max-w-7xl`) with 16px, 24px, and 32px horizontal 
 
 Each page uses the layout its content needs rather than a shared template:
 - **Home:** split hero (text left, photo right on desktop; photo below the three equal audience doors on mobile), full-bleed U of T Blue band for named recent work and a hairline-separated closing row, then a compact mailing-list strip.
-- **Partnerships:** comparison table first, named partner projects ledger, a Cool Gray 25 Mitacs Accelerate band with the interactive Standard/Postdoc funding switch, and a 3-column grid for shorter engagements.
+- **Partnerships:** comparison table first, named partner projects ledger, a Cool Gray 25 Mitacs band with the interactive Accelerate and AI Advantage funding breakdown, and a 3-column grid for shorter engagements.
 - **Training & Research:** 3-up grid for core formats or selected papers at top, followed by a chronological `.record-list` ledger (year column on left from 640px, title/metadata/summary on right) rather than horizontal carousels.
 - **Students & Faculty:** handbook layout with a 13rem sticky section index rail on desktop (horizontal jump row below 1024px) beside a 38rem reading column.
 - **About & Contact:** left-aligned editorial reading columns (two-column split on Contact pairing direct email/office info with an always-open mailing-list panel).

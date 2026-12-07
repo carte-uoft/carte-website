@@ -111,6 +111,11 @@ jobs:
           echo "$redirect_headers" | grep -qiE '^HTTP/[0-9.]+ 301\b'
           echo "$redirect_headers" | grep -qiE '^location:\s*/students$'
 
+          # Verify legacy WordPress Mitacs post /?p=1464 returns 301 -> /students
+          wp_redirect_headers=$(curl -sSI "https://carte.utoronto.ca/?p=1464" | tr -d '\r')
+          echo "$wp_redirect_headers" | grep -qiE '^HTTP/[0-9.]+ 301\b'
+          echo "$wp_redirect_headers" | grep -qiE '^location:\s*/students$'
+
           # Verify HTTP/2-only (no Alt-Svc: h3 advertised)
           home_headers=$(curl -sSI https://carte.utoronto.ca/ | tr -d '\r')
           if echo "$home_headers" | grep -qiE '^alt-svc:.*h3'; then

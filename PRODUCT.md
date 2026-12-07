@@ -11,7 +11,7 @@ web
 Three audiences, weighted equally (confirmed by the Director). Each has its own landing path and none outranks the others.
 
 - **Industry and public-sector partners.** Decision-makers at organisations (energy, food and beverage, healthcare, genomics, trade, manufacturing, government) who want to apply AI and need expertise, trained staff, or research capacity. They arrive evaluating whether Carte is a credible, low-friction route into UofT Engineering, and want to know what an engagement looks like before they email.
-- **UofT Engineering faculty.** Researchers deciding whether to supervise a Mitacs Accelerate intern, attend the annual faculty ML bootcamp, or get help with NSERC Alliance / Mitacs applications.
+- **UofT Engineering faculty.** Researchers deciding whether to supervise a funded Mitacs intern, attend the annual faculty ML bootcamp, or get help with NSERC Alliance / Mitacs applications.
 - **UofT Engineering students** (undergraduate, graduate, postdoc). Looking for paid applied-AI research roles, the Student CV Bank, hackathons, and the opportunities mailing list.
 
 ## Product Purpose
@@ -30,7 +30,7 @@ Mitacs project flow (students finding projects, faculty listing them) is served 
 
 - **Translation, not publication.** Carte is explicitly not a traditional research institute. It helps organisations implement AI through training, partnerships, and practical collaboration, and prioritises deployment over papers.
 - **One partnership reaches all of UofT Engineering.** A single relationship with Carte gives access to 100+ faculty affiliates across 8 engineering departments (Chemical; Civil & Mineral; Electrical & Computer; Biomedical; Mechanical & Industrial; Materials Science; Aerospace; Transdisciplinary), plus 700+ graduate students and postdocs.
-- **Funding navigation is part of the offer.** Carte guides partners and faculty through NSERC Alliance and Mitacs Accelerate (research awards of $15,000 to $20,000 per internship, industry funding matched by government).
+- **Funding navigation is part of the offer.** Carte holds an approved Mitacs Accelerate umbrella for applied AI at UofT Engineering and guides partners and faculty through NSERC Alliance and Mitacs internships (Accelerate and AI Advantage, with research awards from $10,000 to $25,000 per internship unit matched 1:1 by Mitacs).
 - **Sector-specific training delivered by practitioners**, from executive briefings to multi-day technical bootcamps.
 
 ## Operating Context
@@ -45,12 +45,12 @@ Mitacs project flow (students finding projects, faculty listing them) is served 
 ## Capabilities and Constraints
 
 - **Stack:** Stripped Astro (v7+) static build with pure vanilla CSS (`@layer` cascade in `src/styles/`, compiled and minified by Vite 8's built-in LightningCSS) and zero Tailwind or MDX dependencies. Deployed as a Docker image (`node:24-alpine` builder with `npm ci --omit=dev` → `caddy:alpine` runtime) on a VM via GitHub Actions. Primary domain carte.utoronto.ca with www redirecting.
-- **Routes:** `/`, `/about`, `/research`, `/training`, `/partnerships`, `/students`, `/faculty`, `/contact` (8 routes). Legacy redirects (`/what-is-carte/` → `/about`, `/genai-training-program/` → `/faculty`, `/mitacs-project-explorer/` → `/students`) are handled in Caddy (`301`).
+- **Routes:** `/`, `/about`, `/research`, `/training`, `/partnerships`, `/students`, `/faculty`, `/contact` (8 routes). Legacy redirects (`/what-is-carte/` → `/about`, `/genai-training-program/` → `/faculty`, `/mitacs-project-explorer/` → `/students`, `/?p=1464` → `/students`) are handled in Caddy (`301`).
 - **Content collections** (`src/content/`): `research` (28 entries with authors, venue, year), `training` (15 entries with audience, duration, optional testimonial), `partnerships` (6 service descriptions) — 49 Markdown+YAML `.md` files validated with `astro/zod` via `src/content.config.ts`.
 - **Component system:** `src/styles/` is the single CSS source of truth in this repo (`theme.css`, `carte-type.css`, `carte-components.css`, `carte-patterns.css`, `layout.css`, `site.css`, `utilities.css`); `../carte-design-system/` remains the external manual cross-surface reference. All design-system primitives are prefixed `carte-`.
 - **Terminology:** "Carte" (not CARTE) in prose and the header wordmark; "Mitacs" (not MITACS); "UofT" in running copy; "U of T Blue" for the primary brand colour. Headings and card titles use sentence case.
 - **Accessibility gate:** `npm run a11y` runs pa11y-ci at WCAG 2 AA across all eight routes (`.pa11yci.json`). Past violations were contrast and labelling; new work must pass this.
-- **Static hosting:** no server-side rendering. Interactive pieces are the subscribe form, the `/partnerships` funding model switch, the mobile header menu, and the background dot-network canvas.
+- **Static hosting:** no server-side rendering. Interactive pieces are the subscribe form, the `/partnerships` Mitacs funding breakdown widget, the mobile header menu, and the background dot-network canvas.
 - **Undecided:** whether meeting booking returns to the contact page, and in what form.
 
 ## Brand Commitments

@@ -10,7 +10,7 @@ const sections = [
 const fundingMailto = `mailto:carte@utoronto.ca?subject=${encodeURIComponent('Funding application')}`;
 ---
 
-<BaseLayout title="Faculty" description="Support for UofT Engineering faculty working with AI: Mitacs Accelerate supervision, the annual ML bootcamp, and NSERC Alliance funding applications.">
+<BaseLayout title="Faculty" description="Support for UofT Engineering faculty working with AI: Mitacs internship supervision, the annual ML bootcamp, and NSERC Alliance funding applications.">
   <!-- Hero -->
   <section class="page-hero">
     <div class="container band--hero">
@@ -29,24 +29,37 @@ const fundingMailto = `mailto:carte@utoronto.ca?subject=${encodeURIComponent('Fu
     <SectionIndex sections={sections} variant="rail" />
 
     <div class="prose-measure">
-      <!-- Mitacs Accelerate -->
+      <!-- Mitacs internships -->
       <section id="mitacs-faculty" class="prose-section prose-section--first scroll-target">
-        <h2 class="carte-h2">Mitacs Accelerate supervision</h2>
+        <h2 class="carte-h2">Mitacs internship supervision</h2>
         <p class="carte-body-lg">
-          Mitacs Accelerate pairs an external partner, a faculty supervisor, and a student or postdoctoral intern on an applied research project. The partner brings the problem and half of the funding, and Mitacs matches their contribution.
+          Mitacs pairs an external partner, a faculty supervisor, and a student or postdoctoral intern on an applied research project. Carte holds an approved Mitacs Accelerate umbrella for applied AI, so your project can be added as a new internship under an existing agreement.
         </p>
         <p class="carte-body">
-          Each four- to six-month internship carries a $15,000 CAD research award, or $20,000 CAD for a postdoctoral fellow. Units are repeatable: three four-month internships fund a full year of research without drawing on your own grants.
+          A standard <a href="https://www.mitacs.ca/our-programs/accelerate/" target="_blank" rel="noopener noreferrer" class="inline-link">Mitacs Accelerate</a> unit carries a $15,000 CAD research award ($20,000 CAD for a postdoctoral fellow) for four to six months, half from the partner and half from Mitacs. AI-focused projects may qualify for <a href="https://innovation.mitacs.ca/en/ai-advantage" target="_blank" rel="noopener noreferrer" class="inline-link">Mitacs AI Advantage</a>, with awards from $10,000 CAD to $25,000 CAD per unit. Units are repeatable: three four-month internships fund a full year of research without drawing on your own grants.
         </p>
 
         <h3 class="carte-h4">What Carte handles</h3>
         <ul class="plain-list text-muted">
           <li>Finding students interested in your research area</li>
           <li>Introducing industry partners looking for an academic collaborator</li>
-          <li>Drafting and submitting the application and staying involved through completion</li>
+          <li>Adding your project under our Mitacs umbrella and staying involved through completion</li>
         </ul>
 
-        <a class="link-arrow" href="/partnerships#mitacs-accelerate">Mitacs funding model →</a>
+        <div class="mitacs-links">
+          <a class="link-arrow" href="/partnerships#mitacs-accelerate">Mitacs funding model →</a>
+          <a
+            href="https://webform.mitacs.ca/en/open-projects"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="external-link"
+          >
+            Mitacs Open Projects
+            <svg class="external-link-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
       </section>
 
       <!-- Faculty training -->
@@ -66,7 +79,7 @@ const fundingMailto = `mailto:carte@utoronto.ca?subject=${encodeURIComponent('Fu
       <section id="funding" class="prose-section prose-section--last scroll-target">
         <h2 class="carte-h2">NSERC Alliance and Mitacs applications</h2>
         <p class="carte-body-lg">
-          We work with faculty preparing NSERC Alliance grants for collaborative research with external organizations, as well as Mitacs programs beyond Accelerate.
+          We work with faculty preparing NSERC Alliance grants for collaborative research with external organizations, as well as other Mitacs programs, including <a href="https://innovation.mitacs.ca/en/ai-advantage" target="_blank" rel="noopener noreferrer" class="inline-link">AI Advantage</a> and <a href="https://www.mitacs.ca/our-programs/business-strategy-internship/" target="_blank" rel="noopener noreferrer" class="inline-link">Business Strategy Internships</a>.
         </p>
 
         <h3 class="carte-h4">How we can help</h3>

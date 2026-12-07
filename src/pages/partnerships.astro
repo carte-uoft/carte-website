@@ -24,11 +24,11 @@ const withYear = (venue: string, year: number) => venue.includes(String(year)) ?
 
 const engagements = [
   {
-    title: 'Mitacs Accelerate',
+    title: 'Mitacs internships',
     href: '#mitacs-accelerate',
-    gets: 'A UofT student or postdoc intern on your problem, with academic supervision',
+    gets: "A UofT student or postdoc on your problem under Carte's Mitacs umbrella (Accelerate or AI Advantage)",
     time: '4–6 months per unit, repeatable',
-    funding: 'From $7,500 CAD per internship, matched by Mitacs',
+    funding: 'From $5,000 CAD per unit, matched 1:1 by Mitacs',
   },
   ...featuredServices.map(s => ({
     title: s.data.title,
@@ -101,13 +101,13 @@ const engagements = [
     </div>
   </section>
 
-  <!-- Mitacs Accelerate -->
+  <!-- Mitacs internships -->
   <section id="mitacs-accelerate" class="band scroll-target bg-warm border-y">
     <div class="container">
       <div class="lead-measure mitacs-intro">
-        <h2 class="carte-h2">Mitacs Accelerate</h2>
+        <h2 class="carte-h2">Mitacs internships through Carte's umbrella</h2>
         <p class="carte-body-lg text-muted">
-          Mitacs matches your organization's contribution so a UofT student or postdoctoral fellow can work on your research problem for four to six months under academic supervision.
+          Carte holds an approved Mitacs Accelerate umbrella for applied AI. Instead of building a new Mitacs proposal from scratch, your project joins an agreement that has already been reviewed and approved, with Carte as the holder.
         </p>
       </div>
 
@@ -116,7 +116,10 @@ const engagements = [
           <div>
             <h3 class="carte-h3 mitacs-heading">How it works</h3>
             <p class="carte-body mitacs-copy">
-              You contribute starting at $7,500 CAD for a four- to six-month student internship, and Mitacs matches it to form a $15,000 CAD research award. For postdoctoral fellows, a $10,000 CAD contribution is matched to $20,000 CAD.
+              Mitacs matches your contribution one-to-one over four- to six-month internship units. A standard <a href="https://www.mitacs.ca/our-programs/accelerate/" target="_blank" rel="noopener noreferrer" class="inline-link">Mitacs Accelerate</a> unit is $7,500 CAD from you and $7,500 CAD from Mitacs, for a $15,000 CAD research award. Postdoctoral fellows are $10,000 CAD matched to $20,000 CAD.
+            </p>
+            <p class="carte-body mitacs-copy">
+              If your project is about adopting AI in your organization (ADOPT) or applying AI to a problem in your sector (AI+X), it may qualify for <a href="https://innovation.mitacs.ca/en/ai-advantage" target="_blank" rel="noopener noreferrer" class="inline-link">Mitacs AI Advantage</a>. Units range from $10,000 CAD ($5,000 contribution) to $25,000 CAD for postdoctoral fellows. We will tell you which program and tier fits when we scope the project.
             </p>
 
             <h4 class="carte-h4 mitacs-subhead">What partners get</h4>
@@ -129,7 +132,7 @@ const engagements = [
             <h4 class="carte-h4 mitacs-subhead">What Carte handles</h4>
             <ul class="plain-list text-muted">
               <li>Matching your project with qualified students and a faculty supervisor (or supervising directly)</li>
-              <li>Helping draft and submit the Mitacs application</li>
+              <li>Scoping the right Mitacs program and submitting the project under our umbrella</li>
               <li>Staying involved from initial scoping through completion</li>
             </ul>
           </div>
@@ -137,23 +140,45 @@ const engagements = [
           <div>
             <div class="funding-header">
               <h3 class="carte-h3">Funding breakdown</h3>
-              <div class="funding-switch-wrap">
-                <button
-                  id="funding-toggle"
-                  type="button"
-                  class="funding-switch"
-                  role="switch"
-                  aria-checked="false"
-                  aria-labelledby="funding-toggle-label"
-                >
-                  <span class="funding-switch-thumb"></span>
+            </div>
+
+            <div class="funding-controls">
+              <div class="funding-program-group" role="group" aria-label="Mitacs program">
+                <button type="button" class="funding-program-btn" data-program="accelerate" aria-pressed="true">
+                  Accelerate
                 </button>
-                <span id="funding-toggle-label" class="funding-switch-label">Postdoc model</span>
+                <button type="button" class="funding-program-btn" data-program="ai-advantage" aria-pressed="false">
+                  AI Advantage
+                </button>
+              </div>
+
+              <div class="funding-tier-group" role="group" aria-label="Accelerate funding tier" data-tiers-for="accelerate">
+                <button type="button" class="funding-tier-btn tabular-nums" data-tier="accelerate-standard" aria-pressed="true">
+                  Standard ($15k)
+                </button>
+                <button type="button" class="funding-tier-btn tabular-nums" data-tier="accelerate-postdoc" aria-pressed="false">
+                  Postdoc ($20k)
+                </button>
+              </div>
+
+              <div class="funding-tier-group" role="group" aria-label="AI Advantage funding tier" data-tiers-for="ai-advantage" hidden>
+                <button type="button" class="funding-tier-btn tabular-nums" data-tier="ai-10k" aria-pressed="false">
+                  $10k
+                </button>
+                <button type="button" class="funding-tier-btn tabular-nums" data-tier="ai-15k" aria-pressed="false">
+                  $15k
+                </button>
+                <button type="button" class="funding-tier-btn tabular-nums" data-tier="ai-20k" aria-pressed="false">
+                  $20k
+                </button>
+                <button type="button" class="funding-tier-btn tabular-nums" data-tier="ai-25k" aria-pressed="false">
+                  $25k postdoc
+                </button>
               </div>
             </div>
 
-            <div id="funding-visual" data-funding-model="standard">
-              <p class="carte-small text-muted funding-unit">Per 4- to 6-month internship unit</p>
+            <div id="funding-visual" data-funding-model="accelerate-standard" aria-live="polite">
+              <p class="carte-small text-muted funding-unit" data-funding="unit">Per 4- to 6-month unit · Eligible students and recent graduates</p>
 
               <div class="funding-bars">
                 <div class="funding-bar funding-bar--partner">
@@ -175,12 +200,12 @@ const engagements = [
                     <span class="funding-label">Total research award</span>
                     <span class="funding-amount funding-amount--total tabular-nums" data-funding="total">$15,000 CAD</span>
                   </div>
-                  <div class="funding-sub tabular-nums" data-funding="intern">($10,000+ to intern)</div>
+                  <div class="funding-sub tabular-nums" data-funding="intern">$10,000+ to intern · up to $5,000 research costs</div>
                 </div>
               </div>
 
               <p class="carte-small text-muted funding-note">
-                Units are repeatable: three four-month internships fund a full year of research.
+                Units are repeatable: three four-month internships fund a full year of research. Amounts follow Mitacs's current program rules; see <a href="https://www.mitacs.ca/our-programs/accelerate/" target="_blank" rel="noopener noreferrer" class="inline-link">Accelerate</a> and <a href="https://innovation.mitacs.ca/en/ai-advantage" target="_blank" rel="noopener noreferrer" class="inline-link">AI Advantage</a> on mitacs.ca for details.
               </p>
             </div>
           </div>
@@ -191,6 +216,42 @@ const engagements = [
         <p class="carte-small text-body">
           <span class="eligibility-label">Eligible organizations:</span> for-profit corporations, not-for-profit organizations, hospitals, municipalities, and Indigenous governments in Canada. For-profit partners contribute private-sector funds; projects with other partners must show an economic or productivity focus. Organizations outside Canada can join a project that includes a Canadian partner.
         </p>
+      </div>
+
+      <div class="mitacs-links mitacs-links--band">
+        <a
+          href="https://www.mitacs.ca/our-programs/accelerate/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="external-link"
+        >
+          Mitacs Accelerate
+          <svg class="external-link-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+        <a
+          href="https://innovation.mitacs.ca/en/ai-advantage"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="external-link"
+        >
+          Mitacs AI Advantage
+          <svg class="external-link-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+        <a
+          href="https://webform.mitacs.ca/en/open-projects"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="external-link"
+        >
+          Mitacs Open Projects
+          <svg class="external-link-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
       </div>
     </div>
   </section>
@@ -229,26 +290,109 @@ const engagements = [
   </section>
 
   <script>
-    const FUNDING = {
-      standard: { contribution: '$7,500 CAD',  match: '$7,500 CAD',  total: '$15,000 CAD', intern: '($10,000+ to intern)' },
-      postdoc:  { contribution: '$10,000 CAD', match: '$10,000 CAD', total: '$20,000 CAD', intern: '($15,000+ to intern)' },
-    } as const;
-    const fundingVisual = document.getElementById('funding-visual');
-    const fundingToggle = document.getElementById('funding-toggle');
+    type ProgramKey = 'accelerate' | 'ai-advantage';
+    type TierKey = 'accelerate-standard' | 'accelerate-postdoc' | 'ai-10k' | 'ai-15k' | 'ai-20k' | 'ai-25k';
 
-    function setFundingModel(postdoc: boolean) {
-      if (!fundingVisual || !fundingToggle) return;
-      const model = postdoc ? 'postdoc' : 'standard';
-      fundingVisual.dataset.fundingModel = model;
-      fundingToggle.setAttribute('aria-checked', String(postdoc));
-      for (const [key, value] of Object.entries(FUNDING[model])) {
+    const TIERS: Record<TierKey, { program: ProgramKey; unit: string; contribution: string; match: string; total: string; intern: string }> = {
+      'accelerate-standard': {
+        program: 'accelerate',
+        unit: 'Per 4- to 6-month unit · Eligible students and recent graduates',
+        contribution: '$7,500 CAD',
+        match: '$7,500 CAD',
+        total: '$15,000 CAD',
+        intern: '$10,000+ to intern · up to $5,000 research costs',
+      },
+      'accelerate-postdoc': {
+        program: 'accelerate',
+        unit: 'Per 4- to 6-month unit · Postdoctoral fellows',
+        contribution: '$10,000 CAD',
+        match: '$10,000 CAD',
+        total: '$20,000 CAD',
+        intern: '$15,000+ to intern · up to $5,000 research costs',
+      },
+      'ai-10k': {
+        program: 'ai-advantage',
+        unit: 'Per 4- to 6-month unit · All eligible intern levels',
+        contribution: '$5,000 CAD',
+        match: '$5,000 CAD',
+        total: '$10,000 CAD',
+        intern: '$10,000 stipend to intern · no research costs',
+      },
+      'ai-15k': {
+        program: 'ai-advantage',
+        unit: 'Per 4- to 6-month unit · All eligible intern levels',
+        contribution: '$7,500 CAD',
+        match: '$7,500 CAD',
+        total: '$15,000 CAD',
+        intern: '$10,000+ to intern · up to $5,000 research costs',
+      },
+      'ai-20k': {
+        program: 'ai-advantage',
+        unit: 'Per 4- to 6-month unit · All eligible intern levels',
+        contribution: '$10,000 CAD',
+        match: '$10,000 CAD',
+        total: '$20,000 CAD',
+        intern: '$15,000+ to intern · up to $5,000 research costs',
+      },
+      'ai-25k': {
+        program: 'ai-advantage',
+        unit: 'Per 4- to 6-month unit · Postdoctoral fellows only',
+        contribution: '$12,500 CAD',
+        match: '$12,500 CAD',
+        total: '$25,000 CAD',
+        intern: '$20,000+ to intern · up to $5,000 research costs',
+      },
+    };
+
+    const lastTierByProgram: Record<ProgramKey, TierKey> = {
+      accelerate: 'accelerate-standard',
+      'ai-advantage': 'ai-10k',
+    };
+
+    const fundingVisual = document.getElementById('funding-visual');
+    const programButtons = document.querySelectorAll<HTMLButtonElement>('[data-program]');
+    const tierGroups = document.querySelectorAll<HTMLElement>('[data-tiers-for]');
+    const tierButtons = document.querySelectorAll<HTMLButtonElement>('[data-tier]');
+
+    function selectTier(tierKey: TierKey) {
+      if (!fundingVisual) return;
+      const tier = TIERS[tierKey];
+      lastTierByProgram[tier.program] = tierKey;
+      fundingVisual.dataset.fundingModel = tierKey;
+
+      programButtons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.program === tier.program));
+      });
+      tierGroups.forEach((group) => {
+        group.hidden = group.dataset.tiersFor !== tier.program;
+      });
+      tierButtons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.tier === tierKey));
+      });
+
+      const fields: Array<keyof typeof tier> = ['unit', 'contribution', 'match', 'total', 'intern'];
+      for (const key of fields) {
         const el = fundingVisual.querySelector<HTMLElement>(`[data-funding="${key}"]`);
-        if (el) el.textContent = value;
+        if (el) el.textContent = tier[key];
       }
     }
 
-    fundingToggle?.addEventListener('click', () => {
-      setFundingModel(fundingToggle.getAttribute('aria-checked') !== 'true');
+    programButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const program = btn.dataset.program as ProgramKey | undefined;
+        if (program && program in lastTierByProgram) {
+          selectTier(lastTierByProgram[program]);
+        }
+      });
+    });
+
+    tierButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tierKey = btn.dataset.tier as TierKey | undefined;
+        if (tierKey && tierKey in TIERS) {
+          selectTier(tierKey);
+        }
+      });
     });
   </script>
 </BaseLayout>

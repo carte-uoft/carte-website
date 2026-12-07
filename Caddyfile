@@ -25,6 +25,13 @@ carte.utoronto.ca {
     @mitacs_explorer path /mitacs-project-explorer /mitacs-project-explorer/
     redir @mitacs_explorer /students permanent
 
+    # Legacy WordPress post ("Internship Opportunities with MITACS") — redirect to student opportunities
+    @wp_mitacs {
+        path /
+        query p=1464
+    }
+    redir @wp_mitacs /students permanent
+
     # Redirect US spelling to Canadian spelling
     @us_spelling path_regexp us_spelling ^/neighborhoods(/.*)?$
     redir @us_spelling /neighbourhoods{re.us_spelling.1} permanent

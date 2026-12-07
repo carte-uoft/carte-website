@@ -56,11 +56,15 @@
     border-radius: var(--radius-pill);
     color: var(--text-on-inverse);
     background: var(--brand-primary);
-    transition: background-color var(--dur-fast) var(--ease-out);
+    transition: background-color var(--dur-base) var(--ease-out);
   }
   .header-contact-btn { display: inline-flex; align-items: center; padding: 0.625rem 1.5rem; margin-left: 1rem; }
   .header-contact-btn:hover,
   .mobile-menu-cta:hover { background: var(--brand-secondary); color: var(--text-on-inverse); }
+  .header-contact-btn:active,
+  .mobile-menu-cta:active { background: var(--color-secondary-blue-dark); }
+  .header-contact-btn:focus-visible,
+  .mobile-menu-cta:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 3px; }
 
   .header-menu-wrap { margin-right: -0.5rem; display: flex; align-items: center; }
   .header-menu-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.5rem; border-radius: var(--radius-sm); color: var(--text-subtle); }
@@ -109,7 +113,7 @@
   .footer-uoft-link { display: block; margin-bottom: 1rem; }
   .footer-uoft-logo { height: 2rem; width: auto; filter: brightness(0) invert(1); }
   .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 1rem; }
-  .footer-land { padding: 1.5rem 0 1rem; }
+  .footer-land { padding-block: 1.5rem 1rem; }
   .footer-land p { text-align: center; font-size: 0.875rem; line-height: 1.625; color: var(--text-on-inverse-muted); max-width: 32rem; margin-inline: auto; }
   .footer-meta { padding-bottom: 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1rem; }
   .footer-defy-logo { height: 2rem; width: auto; }
@@ -269,7 +273,7 @@
 
   @media (min-width: 1024px) {
     .header-nav { margin-left: 2.5rem; gap: 2rem; }
-    .hero-content { max-width: 42rem; width: 100%; padding-bottom: 2rem; text-align: left; }
+    .hero-content { max-width: min(38rem, 50%); width: 100%; padding-bottom: 2rem; text-align: left; }
     .hero-lead { margin-inline: 0; }
     .hero-media { display: flex; position: absolute; inset-block: 0; left: 50%; right: max(2rem, calc((100% - 80rem) / 2 + 2rem)); padding: 3rem 0 3rem 3rem; align-items: center; justify-content: center; }
     .hero-mobile,

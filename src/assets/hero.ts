@@ -12,26 +12,24 @@ export const BLANK_GIF =
 
 const HERO_WIDTHS = [400, 640, 800, 1120] as const;
 
+async function buildHeroVariants(format: 'avif' | 'webp') {
+  return Promise.all(
+    HERO_WIDTHS.map(async (width) => {
+      const img = await getImage({ src: heroImage, width, format, quality: 50 });
+      return { width, src: img.src };
+    })
+  );
+}
+
 export async function getHeroImages() {
-  const [avifSources, webpSources, fallback] = await Promise.all([
-    Promise.all(
-      HERO_WIDTHS.map(async (width) => {
-        const img = await getImage({ src: heroImage, width, format: 'avif', quality: 50 });
-        return `${img.src} ${width}w`;
-      })
-    ),
-    Promise.all(
-      HERO_WIDTHS.map(async (width) => {
-        const img = await getImage({ src: heroImage, width, format: 'webp', quality: 50 });
-        return `${img.src} ${width}w`;
-      })
-    ),
-    getImage({ src: heroImage, width: 1120, format: 'webp', quality: 50 }),
+  const [avif, webp] = await Promise.all([
+    buildHeroVariants('avif'),
+    buildHeroVariants('webp'),
   ]);
 
   return {
-    avifSrcset: avifSources.join(', '),
-    webpSrcset: webpSources.join(', '),
-    fallbackSrc: fallback.src,
+    avifSrcset: avif.map(({ src, width }) => `${src} ${width}w`).join(', '),
+    webpSrcset: webp.map(({ src, width }) => `${src} ${width}w`).join(', '),
+    fallbackSrc: webp[webp.length - 1].src,
   };
 }

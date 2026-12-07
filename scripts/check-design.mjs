@@ -80,11 +80,18 @@ function checkTailwindRemnants(file, content, findings) {
 }
 
 // Palette single-source check: no --color-* hex token declared in theme.css
-// may be redeclared in any other CSS file under src/styles/.
+// may be redeclared (with any value) in any other CSS file under src/styles/.
 const paletteHexTokens = (filePath) =>
   Object.fromEntries(
     [...readFileSync(filePath, 'utf8').matchAll(/(--color-[\w-]+)\s*:\s*(#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}))\b/g)].map(
       ([, k, v]) => [k, v.toLowerCase()]
+    )
+  );
+
+const declaredColorTokens = (filePath) =>
+  Object.fromEntries(
+    [...readFileSync(filePath, 'utf8').matchAll(/(--color-[\w-]+)\s*:\s*([^;]+);/g)].map(
+      ([, k, v]) => [k, v.trim()]
     )
   );
 
@@ -114,7 +121,7 @@ for (const file of files) {
   }
 
   if (/src\/styles\//.test(file) && file.endsWith('.css') && file !== themePath) {
-    const otherColours = paletteHexTokens(file);
+    const otherColours = declaredColorTokens(file);
     for (const k of Object.keys(themeColours)) {
       if (k in otherColours) {
         findings.push({

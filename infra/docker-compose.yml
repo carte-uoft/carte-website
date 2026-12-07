@@ -15,7 +15,7 @@ services:
       - carte-net
 
   neighbourhoods:
-    image: ghcr.io/uoft-carte/toronto-neighbourhoods:latest
+    image: ghcr.io/carte-uoft/toronto-neighbourhoods:latest
     container_name: carte-neighbourhoods
     restart: unless-stopped
     networks:

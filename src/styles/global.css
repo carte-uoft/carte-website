@@ -1,8 +1,12 @@
-@import "tailwindcss";
+@layer reset, tokens, base, components, patterns, layout, site, utilities;
+
+@import "./reset.css";
 @import "./fonts.css";
 @import "./theme.css";
+@import "./base.css";
+@import "./carte-type.css";
 @import "./carte-components.css";
 @import "./carte-patterns.css";
-@import "./carte-type.css";
-@import "./base.css";
+@import "./layout.css";
+@import "./site.css";
 @import "./utilities.css";

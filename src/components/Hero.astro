@@ -1,56 +1,43 @@
 ---
-import { getImage } from 'astro:assets';
-import { heroImage, heroAlt } from '../assets/hero';
+import { heroImage, heroAlt, BLANK_GIF, getHeroImages } from '../assets/hero';
 
-// The photo renders from lg (1024px) up, in a column between the middle of
-// the page and the content rail (at most 560px wide). Build a srcset for that
-// slot; below lg the <picture> resolves to a 1×1 transparent GIF so phones
-// never fetch the desktop sizes; the homepage serves them a smaller copy
-// after the doors.
-const heroWidths = [640, 960, 1280, 1600];
-const heroSources = await Promise.all(
-  heroWidths.map(async (width) => {
-    const img = await getImage({ src: heroImage, width, format: 'webp' });
-    return `${img.src} ${width}w`;
-  })
-);
-const heroSrcset = heroSources.join(', ');
-const heroFallback = await getImage({ src: heroImage, width: 1280, format: 'webp' });
-const BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+// The photo renders from 1024px up, in a column between the middle of the
+// page and the content rail (at most 560px wide). Below 1024px the <picture>
+// resolves to a 1x1 transparent GIF so phones never fetch desktop sizes.
+const { avifSrcset, webpSrcset, fallbackSrc } = await getHeroImages();
 ---
-<div class="relative bg-transparent overflow-visible">
-  <div class="max-w-7xl mx-auto overflow-visible">
-    <div class="relative z-10 pb-8 sm:pb-12 md:pb-14 lg:max-w-2xl lg:w-full lg:pb-8 pt-8 sm:pt-12 overflow-visible">
-      <div class="mt-4 mx-auto max-w-7xl px-4 sm:mt-6 sm:px-6 md:mt-8 lg:px-8 overflow-visible">
-        <div class="sm:text-center lg:text-left overflow-visible">
-          <h1 class="text-5xl tracking-tight font-extrabold text-uoft-blue sm:text-6xl md:text-7xl leading-[1.08]">
-            Applied AI at UofT Engineering
-          </h1>
-          <p class="mt-6 text-lg sm:mt-8 sm:text-xl sm:max-w-xl sm:mx-auto md:mt-8 md:text-xl lg:mx-0 font-normal leading-relaxed text-muted">
-            Carte is an applied AI research centre in the Faculty of Applied Science & Engineering. We work with industry and public-sector partners, faculty, and students who want to understand AI, apply it to research, or deploy it in practice.
-          </p>
-          <div class="mt-8 sm:mt-10">
-            <a class="carte-btn-primary" href="/contact">Contact us</a>
-          </div>
+
+<div class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-copy">
+        <h1 class="carte-display hero-title">
+          Applied AI at UofT Engineering
+        </h1>
+        <p class="hero-lead">
+          Carte is an applied AI research centre in the Faculty of Applied Science &amp; Engineering. We work with industry and public-sector partners, faculty, and students who want to understand AI, apply it to research, or deploy it in practice.
+        </p>
+        <div class="hero-actions">
+          <a class="carte-btn-primary" href="/contact">Contact us</a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Photo column (desktop only; below lg the photo follows the front doors).
-       Right edge sits on the content rail (max-w-7xl less its 2rem padding);
-       anchored bottom-right so cropping never hides the photo credit. -->
-  <div class="hidden lg:flex lg:absolute lg:inset-y-0 lg:left-1/2 lg:right-[max(2rem,calc((100%-80rem)/2+2rem))] lg:py-12 lg:pl-12 items-center justify-center">
-    <div class="w-full h-96 lg:h-full bg-uoft-blue flex items-center justify-center overflow-hidden relative rounded-xl">
-      <picture class="contents">
+  <!-- Photo column (desktop only; below 1024px the photo follows the front doors).
+       Anchored bottom-right so cropping never hides the photo credit. -->
+  <div class="hero-media">
+    <div class="hero-frame">
+      <picture class="hero-picture">
         <source media="(max-width: 1023px)" srcset={BLANK_GIF} />
-        <source media="(min-width: 1024px)" srcset={heroSrcset} sizes="min(calc(50vw - 5rem), 560px)" type="image/webp" />
+        <source type="image/avif" srcset={avifSrcset} sizes="min(calc(50vw - 5rem), 560px)" />
+        <source type="image/webp" srcset={webpSrcset} sizes="min(calc(50vw - 5rem), 560px)" />
         <img
-          src={heroFallback.src}
+          src={fallbackSrc}
           width={heroImage.width}
           height={heroImage.height}
           alt={heroAlt}
-          class="w-full h-full object-cover object-right-bottom"
+          class="hero-img"
           loading="eager"
           decoding="async"
           fetchpriority="high"

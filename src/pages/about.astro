@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import alexHeadshot from '../assets/alex-headshot.jpg';
 
 const departments = [
@@ -17,25 +17,25 @@ const departments = [
 
 <BaseLayout title="About" description="About Carte, the Centre for Analytics and Artificial Intelligence Engineering at the University of Toronto.">
   <!-- Hero -->
-  <section class="relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 lg:pt-20 pb-10">
-      <div class="max-w-3xl">
-        <h1 class="carte-h1 mb-5">About Carte</h1>
-        <p class="text-xl text-muted leading-relaxed">
-          The Centre for Analytics and Artificial Intelligence Engineering at the University of Toronto's Faculty of Applied Science & Engineering.
+  <section class="page-hero">
+    <div class="container band--hero">
+      <div class="lead-measure">
+        <h1 class="carte-h1 page-hero-title">About Carte</h1>
+        <p class="carte-lead text-muted">
+          The Centre for Analytics and Artificial Intelligence Engineering at the University of Toronto's Faculty of Applied Science &amp; Engineering.
         </p>
       </div>
     </div>
   </section>
 
   <!-- Overview -->
-  <section class="pb-16 lg:pb-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-[38rem] space-y-6 text-lg text-body leading-relaxed">
-        <p>
+  <section class="about-overview">
+    <div class="container">
+      <div class="prose-measure stack stack--lg">
+        <p class="carte-body-lg">
           Carte has operated since 2019 as UofT Engineering's applied AI centre. We work with external organizations, faculty, and students who want to understand AI, apply it to research, or put it to work in engineering and operations.
         </p>
-        <p class="text-muted">
+        <p class="carte-body-lg text-muted">
           Unlike a traditional research institute focused primarily on publishing papers, our mandate is practical translation. We match partner problems to faculty and students across the Faculty and help coordinate government-matched funding through NSERC Alliance and Mitacs.
         </p>
       </div>
@@ -43,23 +43,23 @@ const departments = [
   </section>
 
   <!-- How we work -->
-  <section class="py-14 lg:py-16 border-t border-subtle">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="carte-h2 mb-8">How we work</h2>
-      <div class="max-w-[38rem]">
-        <div class="py-6 border-t border-subtle">
-          <h3 class="carte-h4 mb-2">Partnerships</h3>
-          <p class="text-muted leading-relaxed mb-3">We scope projects with external organizations, connect them with UofT Engineering faculty and students, and assist with NSERC Alliance and Mitacs funding applications.</p>
+  <section class="band--compact border-top">
+    <div class="container">
+      <h2 class="carte-h2 section-heading--lg">How we work</h2>
+      <div class="prose-measure">
+        <div class="about-pillar">
+          <h3 class="carte-h4">Partnerships</h3>
+          <p class="carte-body text-muted">We scope projects with external organizations, connect them with UofT Engineering faculty and students, and assist with NSERC Alliance and Mitacs funding applications.</p>
           <a href="/partnerships" class="link-arrow">Partnership options →</a>
         </div>
-        <div class="py-6 border-t border-subtle">
-          <h3 class="carte-h4 mb-2">Training</h3>
-          <p class="text-muted leading-relaxed mb-3">Sector-specific AI and machine learning training for corporate teams, university faculty, and research groups, from half-day briefings to five-day workshops.</p>
+        <div class="about-pillar">
+          <h3 class="carte-h4">Training</h3>
+          <p class="carte-body text-muted">Sector-specific AI and machine learning training for corporate teams, university faculty, and research groups, from half-day briefings to five-day workshops.</p>
           <a href="/training" class="link-arrow">Training programs →</a>
         </div>
-        <div class="py-6 border-t border-subtle">
-          <h3 class="carte-h4 mb-2">Research</h3>
-          <p class="text-muted leading-relaxed mb-3">Applied research projects set with external partners across engineering domains, producing peer-reviewed papers, datasets, and tools partners can use.</p>
+        <div class="about-pillar">
+          <h3 class="carte-h4">Research</h3>
+          <p class="carte-body text-muted">Applied research projects set with external partners across engineering domains, producing peer-reviewed papers, datasets, and tools partners can use.</p>
           <a href="/research" class="link-arrow">Research publications →</a>
         </div>
       </div>
@@ -67,14 +67,14 @@ const departments = [
   </section>
 
   <!-- Faculty scope -->
-  <section class="py-14 lg:py-16 border-t border-subtle">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <h2 class="carte-h2 mb-4">Across UofT Engineering</h2>
-        <p class="text-muted leading-relaxed mb-8 max-w-[38rem]">
+  <section class="band--compact border-top">
+    <div class="container">
+      <div class="lead-measure">
+        <h2 class="carte-h2 section-heading">Across UofT Engineering</h2>
+        <p class="carte-body text-muted prose-measure about-scope-copy">
           Because Carte sits at the Faculty level rather than inside a single lab, one relationship can draw on researchers across all eight academic units in UofT Engineering.
         </p>
-        <ul class="plain-list sm:grid-cols-2 gap-x-10 text-body">
+        <ul class="plain-list about-depts text-body">
           {departments.map(dept => (
             <li>{dept}</li>
           ))}
@@ -84,20 +84,28 @@ const departments = [
   </section>
 
   <!-- Leadership -->
-  <section class="py-14 lg:py-16 border-t border-subtle">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="carte-h2 mb-8">Leadership</h2>
-      <div class="flex flex-col md:flex-row items-start gap-8 max-w-3xl">
-        <div class="flex-shrink-0">
-          <div class="w-40 h-40 rounded-xl overflow-hidden">
-            <Image src={alexHeadshot} alt="Alex Olson" class="w-full h-full object-cover" />
-          </div>
+  <section class="band--compact border-top">
+    <div class="container">
+      <h2 class="carte-h2 section-heading--lg">Leadership</h2>
+      <div class="leadership-row lead-measure">
+        <div class="headshot-frame">
+          <Picture
+            src={alexHeadshot}
+            alt="Alex Olson"
+            widths={[160, 320]}
+            sizes="160px"
+            width={160}
+            height={160}
+            formats={['avif', 'webp']}
+            quality={50}
+            class="headshot-img"
+          />
         </div>
         <div>
-          <h3 class="carte-h3 mb-1">Alex Olson</h3>
-          <p class="text-base text-secondary-blue font-semibold mb-4">Director</p>
-          <p class="text-muted leading-relaxed">
-            Alex Olson is the Director of Carte at the University of Toronto's Faculty of Applied Science & Engineering. He holds bachelor's and master's degrees in artificial intelligence, works with researchers across the university to apply AI in new fields, and teaches AI workshops for technical and non-technical audiences.
+          <h3 class="carte-h3 leadership-name">Alex Olson</h3>
+          <p class="leadership-role">Director</p>
+          <p class="carte-body text-muted">
+            Alex Olson is the Director of Carte at the University of Toronto's Faculty of Applied Science &amp; Engineering. He holds bachelor's and master's degrees in artificial intelligence, works with researchers across the university to apply AI in new fields, and teaches AI workshops for technical and non-technical audiences.
           </p>
         </div>
       </div>
@@ -105,29 +113,29 @@ const departments = [
   </section>
 
   <!-- Location -->
-  <section class="py-14 lg:py-16 border-t border-subtle">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-[38rem]">
-        <h2 class="carte-h2 mb-6">Location</h2>
-        <p class="text-lg font-semibold text-uoft-blue mb-2">
+  <section class="band--compact border-top">
+    <div class="container">
+      <div class="prose-measure">
+        <h2 class="carte-h2 section-heading">Location</h2>
+        <p class="location-building">
           Myhal Centre for Engineering Innovation and Entrepreneurship
         </p>
-        <p class="text-muted mb-4">
-          55 St. George Street<br/>
+        <p class="carte-body text-muted location-address">
+          55 St. George Street<br />
           Toronto, Ontario, M5S 0C9
         </p>
-        <p class="text-subtle text-sm mb-6">
+        <p class="carte-small text-subtle location-note">
           Located on the University of Toronto's St. George campus in downtown Toronto.
         </p>
         <a
           href="https://ai.utoronto.ca"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center min-h-6 text-secondary-blue font-semibold hover:text-secondary-blue-dark transition-colors"
+          class="external-link"
         >
           AI at UofT
-          <svg class="ml-1.5 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+          <svg class="external-link-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
           </svg>
         </a>
       </div>
@@ -135,8 +143,8 @@ const departments = [
   </section>
 
   <!-- Page close -->
-  <section class="pb-16 lg:pb-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="band--close">
+    <div class="container">
       <div class="page-close">
         <h2>Work with Carte</h2>
         <p>If you have a project, a training request, or a question about working with UofT Engineering, send us an email and we will follow up with next steps.</p>

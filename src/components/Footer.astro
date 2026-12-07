@@ -1,41 +1,40 @@
 ---
-import uoftEngWhite from '../assets/uoft-eng-white.svg';
-import { Image } from "astro:assets";
-import defyGravityWhite from "../assets/defy-gravity-white.png";
+import uoftEngBlue from '../assets/uoft-eng-blue.svg';
+import { Image } from 'astro:assets';
+import defyGravityWhite from '../assets/defy-gravity-white.png';
 import SocialLinks from './SocialLinks.astro';
 
 const year = new Date().getFullYear();
-
 ---
 
-<footer class="bg-uoft-blue text-white on-inverse">
-  <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+<footer class="site-footer on-inverse">
+  <div class="container footer-grid grid-4">
     <div>
-      <h2 class="text-white text-lg font-bold mb-4">Carte</h2>
-      <p class="text-on-inverse-muted text-sm mb-4">
-        Centre for Analytics and Artificial Intelligence Engineering<br/>
+      <h2 class="footer-heading">Carte</h2>
+      <p class="footer-copy">
+        Centre for Analytics and Artificial Intelligence Engineering<br />
         University of Toronto
       </p>
-      <SocialLinks class="flex items-center -ml-3" linkClass="text-on-inverse-muted hover:text-on-inverse" />
+      <SocialLinks class="social-links social-links--flush" />
     </div>
     <div>
-      <h2 class="text-white text-lg font-bold mb-4">Contact</h2>
-      <address class="text-on-inverse-muted text-sm not-italic">
-        Myhal Centre for Engineering Innovation & Entrepreneurship<br/>
-        55 St George St<br/>
-        Toronto, ON M5S 0C9<br/>
-        <a href="mailto:carte@utoronto.ca" class="text-on-inverse-muted hover:text-white underline mt-2 inline-block py-1">carte@utoronto.ca</a>
+      <h2 class="footer-heading">Contact</h2>
+      <address class="footer-address">
+        Myhal Centre for Engineering Innovation &amp; Entrepreneurship<br />
+        55 St George St<br />
+        Toronto, ON M5S 0C9<br />
+        <a href="mailto:carte@utoronto.ca" class="footer-email">carte@utoronto.ca</a>
       </address>
     </div>
     <div>
-      <h2 class="text-white text-lg font-bold mb-4">Quick links</h2>
-      <ul class="text-on-inverse-muted text-sm space-y-1">
-        <li><a href="/research" class="inline-block py-1 text-on-inverse-muted hover:text-white transition-colors">Research</a></li>
-        <li><a href="/training" class="inline-block py-1 text-on-inverse-muted hover:text-white transition-colors">Training</a></li>
-        <li><a href="/partnerships" class="inline-block py-1 text-on-inverse-muted hover:text-white transition-colors">Partnerships</a></li>
-        <li><a href="/faculty" class="inline-block py-1 text-on-inverse-muted hover:text-white transition-colors">Faculty</a></li>
-        <li><a href="/students" class="inline-block py-1 text-on-inverse-muted hover:text-white transition-colors">Students</a></li>
-        <li><a href="/about" class="inline-block py-1 text-on-inverse-muted hover:text-white transition-colors">About</a></li>
+      <h2 class="footer-heading">Quick links</h2>
+      <ul class="footer-links">
+        <li><a href="/research" class="footer-link">Research</a></li>
+        <li><a href="/training" class="footer-link">Training</a></li>
+        <li><a href="/partnerships" class="footer-link">Partnerships</a></li>
+        <li><a href="/faculty" class="footer-link">Faculty</a></li>
+        <li><a href="/students" class="footer-link">Students</a></li>
+        <li><a href="/about" class="footer-link">About</a></li>
       </ul>
     </div>
     <div>
@@ -43,26 +42,28 @@ const year = new Date().getFullYear();
         href="https://www.engineering.utoronto.ca/"
         target="_blank"
         rel="noopener noreferrer"
-        class="block mb-4"
+        class="footer-uoft-link"
       >
         <img
-          src={uoftEngWhite.src}
+          src={uoftEngBlue.src}
           alt="University of Toronto Engineering"
-          width={uoftEngWhite.width}
-          height={uoftEngWhite.height}
-          class="h-8 w-auto"
+          width={uoftEngBlue.width}
+          height={uoftEngBlue.height}
+          loading="lazy"
+          decoding="async"
+          class="footer-uoft-logo"
         />
       </a>
-      <ul class="text-on-inverse-muted text-sm space-y-1">
-        <li><a href="https://www.engineering.utoronto.ca/" target="_blank" rel="noopener noreferrer" class="inline-block py-1 text-on-inverse-muted hover:text-white transition-colors">UofT Engineering</a></li>
-        <li><a href="https://www.utoronto.ca/" target="_blank" rel="noopener noreferrer" class="inline-block py-1 text-on-inverse-muted hover:text-white transition-colors">University of Toronto</a></li>
-        <li><a href="https://ai.utoronto.ca/" target="_blank" rel="noopener noreferrer" class="inline-block py-1 text-on-inverse-muted hover:text-white transition-colors">AI at UofT</a></li>
+      <ul class="footer-links">
+        <li><a href="https://www.engineering.utoronto.ca/" target="_blank" rel="noopener noreferrer" class="footer-link">UofT Engineering</a></li>
+        <li><a href="https://www.utoronto.ca/" target="_blank" rel="noopener noreferrer" class="footer-link">University of Toronto</a></li>
+        <li><a href="https://ai.utoronto.ca/" target="_blank" rel="noopener noreferrer" class="footer-link">AI at UofT</a></li>
       </ul>
     </div>
   </div>
-  <div class="border-t border-white/10 mt-4">
-    <div class="max-w-7xl mx-auto pt-6 pb-4 px-4 sm:px-6 lg:px-8">
-      <p class="text-center text-sm text-on-inverse-muted max-w-lg mx-auto leading-relaxed">
+  <div class="footer-bottom">
+    <div class="container footer-land">
+      <p>
         We wish to acknowledge this land on which the University of Toronto operates.
         For thousands of years it has been the traditional land of the Wendat Nation,
         the Seneca, and the Mississaugas of the Credit. Today, this meeting place is
@@ -70,20 +71,28 @@ const year = new Date().getFullYear();
         grateful to have the opportunity to work on this land.
       </p>
     </div>
-    <div class="max-w-7xl mx-auto pb-6 px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="container footer-meta">
       <a
         href="https://defygravitycampaign.utoronto.ca/"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Defy Gravity campaign"
       >
-        <Image src={defyGravityWhite} alt="Defy Gravity" width={60} densities={[1, 2, 3]} class="h-8 w-auto" />
+        <Image
+          src={defyGravityWhite}
+          alt="Defy Gravity"
+          width={60}
+          densities={[1, 2, 3]}
+          format="webp"
+          loading="lazy"
+          decoding="async"
+          class="footer-defy-logo"
+        />
       </a>
-      <p class="text-center text-sm text-on-inverse-muted">
+      <p class="footer-copyright">
         &copy; {year} Centre for Analytics and Artificial Intelligence Engineering.
         All rights reserved.
       </p>
     </div>
   </div>
 </footer>
-

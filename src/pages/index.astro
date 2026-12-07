@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
-import { Image } from 'astro:assets';
+import SubscribeForm from '../components/SubscribeForm.astro';
 import { getEntry } from 'astro:content';
-import { heroImage, heroAlt } from '../assets/hero';
+import { heroImage, heroAlt, BLANK_GIF, getHeroImages } from '../assets/hero';
 
 // Three equal entry points inside the first viewport, one per audience.
 const doors = [
@@ -24,7 +24,7 @@ const doors = [
   {
     tone: 'students',
     audience: 'For students',
-    pitch: 'Browse paid applied AI research roles in the Mitacs Project Explorer, or add your CV to the bank that UofT professors search.',
+    pitch: 'Join the opportunities mailing list for paid applied AI research roles, or add your CV to the bank that UofT professors search.',
     label: 'Student opportunities',
     href: '/students',
   },
@@ -37,14 +37,16 @@ const recentWork = await Promise.all(recentWorkIds.map(async id => {
   if (!paper) throw new Error(`Recent work: no research entry "${id}"`);
   return paper;
 }));
+
+const { avifSrcset, webpSrcset, fallbackSrc } = await getHeroImages();
 ---
 
 <BaseLayout title="Home" scrollColorTransition={true}>
   <Hero />
 
   <!-- Three audience entry points -->
-  <section class="pb-12 sm:pb-16" aria-label="Who Carte is for">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="doors-band" aria-label="Who Carte is for">
+    <div class="container">
       <div class="door-row">
         {doors.map(door => (
           <div class:list={['door', `door--${door.tone}`]}>
@@ -57,24 +59,30 @@ const recentWork = await Promise.all(recentWorkIds.map(async id => {
     </div>
   </section>
 
-  <!-- Below lg the hero photo sits after the doors so the doors stay in the first viewport. -->
-  <div class="lg:hidden max-w-7xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
-    <Image
-      src={heroImage}
-      alt={heroAlt}
-      widths={[400, 800, 1200]}
-      sizes="calc(100vw - 2rem)"
-      format="webp"
-      loading="eager"
-      class="w-full aspect-video object-cover rounded-xl"
-    />
+  <!-- Below 1024px the hero photo sits after the doors so the doors stay in the first viewport.
+       On desktop (>= 1024px) the <source> resolves to a 1x1 transparent GIF so desktop never double-downloads it. -->
+  <div class="container hero-mobile">
+    <picture>
+      <source media="(min-width: 1024px)" srcset={BLANK_GIF} />
+      <source type="image/avif" srcset={avifSrcset} sizes="calc(100vw - 2rem)" />
+      <source type="image/webp" srcset={webpSrcset} sizes="calc(100vw - 2rem)" />
+      <img
+        src={fallbackSrc}
+        width={heroImage.width}
+        height={heroImage.height}
+        alt={heroAlt}
+        loading="eager"
+        decoding="async"
+        class="hero-mobile-img"
+      />
+    </picture>
   </div>
 
   <!-- Recent work and closing band -->
-  <section class="py-16 lg:py-24 bg-inverse">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="on-inverse mb-14">
-        <h2 class="carte-h2 mb-8 text-on-inverse">Recent work</h2>
+  <section class="home-work-band">
+    <div class="container">
+      <div class="on-inverse home-work-block">
+        <h2 class="carte-h2 home-work-heading">Recent work</h2>
         <ul class="work-list">
           {recentWork.map(paper => (
             <li>
@@ -101,23 +109,16 @@ const recentWork = await Promise.all(recentWorkIds.map(async id => {
   </section>
 
   <!-- Newsletter signup -->
-  <section class="py-14 bg-card border-t border-subtle" aria-label="Newsletter">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <form id="home-subscribe-form" class="max-w-md" data-subscribe>
-        <div data-subscribe-fields>
-          <label for="home-email" class="carte-label">Mailing list</label>
-          <div class="flex items-stretch gap-2">
-            <input type="email" name="email" id="home-email" class="carte-input h-auto" autocomplete="email" placeholder="you@example.com" required />
-            <button type="submit" class="carte-btn-primary shrink-0">Subscribe</button>
-          </div>
-          <p class="carte-help">Occasional emails when new training sessions, funding calls, or student openings are posted.</p>
+  <section class="home-subscribe-band" aria-label="Newsletter">
+    <div class="container">
+      <SubscribeForm id="home-subscribe-form" class="subscribe-inline">
+        <label for="home-email" class="carte-label">Mailing list</label>
+        <div class="subscribe-inline-row">
+          <input type="email" name="email" id="home-email" class="carte-input" autocomplete="email" placeholder="you@example.com" required />
+          <button type="submit" class="carte-btn-primary">Subscribe</button>
         </div>
-        <p class="carte-status" role="status" data-subscribe-status></p>
-      </form>
+        <p class="carte-help">Occasional emails when new training sessions, funding calls, or student openings are posted.</p>
+      </SubscribeForm>
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  import "../scripts/subscribe";
-</script>

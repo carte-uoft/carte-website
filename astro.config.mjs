@@ -1,17 +1,17 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-import tailwindcss from '@tailwindcss/vite';
-
-import mdx from '@astrojs/mdx';
-
 // https://astro.build/config
 export default defineConfig({
   site: 'https://carte.utoronto.ca',
-  base: process.env.BASE_PATH || '/',
+  compressHTML: true,
   vite: {
-    plugins: [tailwindcss()]
+    css: { transformer: 'lightningcss' },
+    build: {
+      cssMinify: 'lightningcss',
+      // Keep bundled component scripts external so Header and SubscribeForm
+      // are cached once under /_astro/*.js instead of duplicated in HTML.
+      assetsInlineLimit: (filePath) => (filePath.endsWith('.js') ? false : undefined),
+    },
   },
-
-  integrations: [mdx()]
 });

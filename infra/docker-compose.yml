@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   web:
-    image: ghcr.io/uoft-carte/carte-website:latest
+    image: ghcr.io/carte-uoft/carte-website:latest
     container_name: carte-web
     restart: unless-stopped
     ports:
@@ -13,18 +13,6 @@ services:
       - caddy_config:/config
     networks:
       - carte-net
-
-  beta:
-    image: ghcr.io/uoft-carte/carte-website:beta
-    container_name: carte-beta
-    restart: unless-stopped
-    networks:
-      - carte-net
-    healthcheck:
-      test: [ "CMD", "wget", "-q", "--spider", "http://localhost/" ]
-      interval: 30s
-      timeout: 10s
-      retries: 3
 
   neighbourhoods:
     image: ghcr.io/uoft-carte/toronto-neighbourhoods:latest
@@ -39,7 +27,7 @@ services:
       retries: 3
 
   subscribe-api:
-    image: ghcr.io/uoft-carte/carte-website-subscribe-api:latest
+    image: ghcr.io/carte-uoft/carte-website-subscribe-api:latest
     container_name: carte-subscribe-api
     restart: unless-stopped
     env_file: .env

@@ -1,8 +1,9 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const research = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/research" }),
+  loader: glob({ pattern: "**/*.md", base: "./src/content/research" }),
   schema: z.object({
     title: z.string(),
     authors: z.string(),
@@ -18,7 +19,7 @@ const research = defineCollection({
 });
 
 const training = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/training" }),
+  loader: glob({ pattern: "**/*.md", base: "./src/content/training" }),
   schema: z.object({
     title: z.string(),
     audience: z.string(),
@@ -37,7 +38,7 @@ const training = defineCollection({
 });
 
 const partnerships = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/partnerships" }),
+  loader: glob({ pattern: "**/*.md", base: "./src/content/partnerships" }),
   schema: z.object({
     title: z.string(),
     description: z.string(),

@@ -12,11 +12,11 @@ const fundingMailto = `mailto:carte@utoronto.ca?subject=${encodeURIComponent('Fu
 
 <BaseLayout title="Faculty" description="Support for UofT Engineering faculty working with AI: Mitacs Accelerate supervision, the annual ML bootcamp, and NSERC Alliance funding applications.">
   <!-- Hero -->
-  <section class="relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 lg:pt-20 pb-10">
-      <div class="max-w-3xl">
-        <h1 class="carte-h1 mb-5">Support for UofT Engineering faculty</h1>
-        <p class="text-xl text-muted leading-relaxed max-w-2xl">
+  <section class="page-hero">
+    <div class="container band--hero">
+      <div class="lead-measure">
+        <h1 class="carte-h1 page-hero-title">Support for UofT Engineering faculty</h1>
+        <p class="carte-lead text-muted section-measure">
           Supervise a funded Mitacs intern, attend the annual faculty ML bootcamp, or get help putting together an NSERC Alliance or Mitacs proposal.
         </p>
       </div>
@@ -25,22 +25,22 @@ const fundingMailto = `mailto:carte@utoronto.ca?subject=${encodeURIComponent('Fu
     </div>
   </section>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 lg:pb-20 lg:grid lg:grid-cols-[13rem_1fr] lg:gap-16">
+  <div class="container sidebar-layout">
     <SectionIndex sections={sections} variant="rail" />
 
-    <div class="max-w-[38rem]">
+    <div class="prose-measure">
       <!-- Mitacs Accelerate -->
-      <section id="mitacs-faculty" class="pb-14 scroll-mt-28">
-        <h2 class="carte-h2 mb-5">Mitacs Accelerate supervision</h2>
-        <p class="text-lg text-body leading-relaxed mb-4">
+      <section id="mitacs-faculty" class="prose-section prose-section--first scroll-target">
+        <h2 class="carte-h2">Mitacs Accelerate supervision</h2>
+        <p class="carte-body-lg">
           Mitacs Accelerate pairs an external partner, a faculty supervisor, and a student or postdoctoral intern on an applied research project. The partner brings the problem and half of the funding, and Mitacs matches their contribution.
         </p>
-        <p class="text-body leading-relaxed mb-8">
+        <p class="carte-body">
           Each four- to six-month internship carries a $15,000 CAD research award, or $20,000 CAD for a postdoctoral fellow. Units are repeatable: three four-month internships fund a full year of research without drawing on your own grants.
         </p>
 
-        <h3 class="carte-h4 mb-3">What Carte handles</h3>
-        <ul class="plain-list text-muted mb-8">
+        <h3 class="carte-h4">What Carte handles</h3>
+        <ul class="plain-list text-muted">
           <li>Finding students interested in your research area</li>
           <li>Introducing industry partners looking for an academic collaborator</li>
           <li>Drafting and submitting the application and staying involved through completion</li>
@@ -50,12 +50,12 @@ const fundingMailto = `mailto:carte@utoronto.ca?subject=${encodeURIComponent('Fu
       </section>
 
       <!-- Faculty training -->
-      <section id="training" class="py-14 border-t border-subtle scroll-mt-28">
-        <h2 class="carte-h2 mb-5">Annual faculty ML bootcamp</h2>
-        <p class="text-lg text-body leading-relaxed mb-4">
+      <section id="training" class="prose-section scroll-target">
+        <h2 class="carte-h2">Annual faculty ML bootcamp</h2>
+        <p class="carte-body-lg">
           Each year we run a five-day machine learning bootcamp for faculty in partnership with the Data Sciences Institute. The syllabus moves from foundations through deep learning and reinforcement learning, and we revise it every year to reflect current tools and methods.
         </p>
-        <p class="text-body leading-relaxed mb-8">
+        <p class="carte-body">
           Between bootcamps we also run shorter workshops on large language models and domain-specific topics for faculty and research groups.
         </p>
 
@@ -63,13 +63,13 @@ const fundingMailto = `mailto:carte@utoronto.ca?subject=${encodeURIComponent('Fu
       </section>
 
       <!-- Funding support -->
-      <section id="funding" class="pt-14 border-t border-subtle scroll-mt-28">
-        <h2 class="carte-h2 mb-5">NSERC Alliance and Mitacs applications</h2>
-        <p class="text-lg text-body leading-relaxed mb-6">
+      <section id="funding" class="prose-section prose-section--last scroll-target">
+        <h2 class="carte-h2">NSERC Alliance and Mitacs applications</h2>
+        <p class="carte-body-lg">
           We work with faculty preparing NSERC Alliance grants for collaborative research with external organizations, as well as Mitacs programs beyond Accelerate.
         </p>
 
-        <h3 class="carte-h4 mb-3">How we can help</h3>
+        <h3 class="carte-h4">How we can help</h3>
         <ul class="plain-list text-muted">
           <li>Feedback on draft proposals before submission</li>
           <li>Introductions to industry partners interested in your research area</li>
@@ -81,8 +81,8 @@ const fundingMailto = `mailto:carte@utoronto.ca?subject=${encodeURIComponent('Fu
   </div>
 
   <!-- Page close -->
-  <section class="pb-16 lg:pb-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section class="band--close">
+    <div class="container">
       <div class="page-close">
         <h2>Get in touch</h2>
         <p>If you are putting together an NSERC Alliance or Mitacs proposal, looking for a partner, or asking about the next faculty bootcamp, send us an email.</p>

@@ -1,5 +1,5 @@
 {
-  "name": "celestial-crater",
+  "name": "carte-website",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -11,10 +11,7 @@
     "design:check": "node scripts/check-design.mjs"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.1.6",
-    "@tailwindcss/vite": "^4.1.17",
-    "astro": "^7.4.13",
-    "tailwindcss": "^4.1.17"
+    "astro": "^7.4.13"
   },
   "devDependencies": {
     "pa11y-ci": "^5.0.0"

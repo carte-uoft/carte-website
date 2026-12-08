@@ -26,7 +26,8 @@ function build(env) {
 const read = (dir, path) => readFileSync(join(dir, path), 'utf8');
 
 before(() => {
-  published = build({ SHOW_DRAFTS: '' });
+  // '0' rather than '': a false-looking value must not switch drafts on.
+  published = build({ SHOW_DRAFTS: '0' });
   drafts = build({ SHOW_DRAFTS: '1' });
 });
 
@@ -67,12 +68,28 @@ test('drafts build: plain post renders as an article', () => {
   }
 });
 
+test('drafts build: cover and body images are optimised, with alt text', () => {
+  const page = read(drafts, 'blog/example-plain-post/index.html');
+  // Cover: from the nested `cover: { src, alt }` frontmatter
+  assert.match(page, /<figure class="post-cover">\s*<img src="\/_astro\/cover\.[^"]+\.webp"[^>]*alt="A laptop on a lectern/);
+  // Body: a bare filename (as the CMS writes it) still resolves to an optimised asset
+  const body = page.slice(page.indexOf('class="post-body"'));
+  assert.match(body, /<img alt="[^"]+"[^>]*src="\/_astro\/cover\.[^"]+\.webp"/);
+});
+
 test('drafts build: interactive post contains the chart and its script', () => {
   const page = read(drafts, 'blog/example-interactive-post/index.html');
   assert.match(page, /data-papers-by-year/);
   assert.match(page, /<figure class="post-wide"/);
   assert.match(page, /<figcaption>/);
   assert.match(page, /<script type="module"[^>]*src="\/_astro\/[^"]+\.js"/);
+});
+
+test('drafts build: every chart list is readable without JavaScript', () => {
+  const page = read(drafts, 'blog/example-interactive-post/index.html');
+  const lists = page.match(/<div class="pby-list[^"]*"[^>]*>/g) ?? [];
+  assert.ok(lists.length > 1, 'one list per year');
+  for (const list of lists) assert.doesNotMatch(list, /\shidden/, `hidden in static HTML: ${list}`);
 });
 
 test('drafts build: feed has absolute post links', () => {

@@ -21,7 +21,8 @@ backend:
 # Each post becomes a pull request; CI checks it before "Publish" merges it.
 publish_mode:
   type: editorial_workflow
-  # Drafts must pass the content schema, so CI stays green on every save.
+  # Required fields must be filled before a draft can be saved, so most
+  # saves pass the content schema; CI catches anything the form can't.
   allow_incomplete_drafts: false
 
 # Site-wide Asset Library (Sveltia requires one). Post images are saved
@@ -71,12 +72,24 @@ collections:
         min: 1
         hint: One name per item.
       - { name: tags, label: Tags, widget: list, required: false }
-      - { name: cover, label: Cover image, widget: image, required: false }
-      - name: coverAlt
-        label: Cover image description
-        widget: string
+      # Optional: a checkbox adds or removes the cover. When present, both
+      # the image and its description are required (matches the schema).
+      - name: cover
+        label: Cover image
+        widget: object
         required: false
-        hint: Required if there is a cover image. Describe what it shows for people who can't see it.
+        fields:
+          - name: src
+            label: Image
+            widget: image
+            # Pick and upload only within this post's folder: a site-wide
+            # /blog-media/ path can't be optimised and would fail the build.
+            media_folder: ''
+            public_folder: ''
+          - name: alt
+            label: Image description
+            widget: string
+            hint: Describe what the image shows for people who can't see it.
       - name: draft
         label: Draft
         widget: boolean

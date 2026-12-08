@@ -1,9 +1,9 @@
 ---
 // Example interactive chart for a blog post: Carte-supported publications per
 // year, from the research collection. Each bar is a button; choosing one
-// lists that year's papers. Everything is rendered at build time, so the
-// chart and every list are readable without JavaScript; the script only
-// switches which list is shown.
+// lists that year's papers. Everything is rendered at build time: without
+// JavaScript the bars and every year's list are shown in full. The script
+// then narrows the view to one year at a time.
 import { getCollection } from 'astro:content';
 
 const papers = await getCollection('research');
@@ -15,7 +15,6 @@ for (const paper of papers) {
 }
 const years = [...byYear.keys()].sort((a, b) => a - b);
 const max = Math.max(...years.map((y) => byYear.get(y)!.length));
-const latest = years.at(-1);
 ---
 
 <div class="pby" data-papers-by-year>
@@ -27,7 +26,7 @@ const latest = years.at(-1);
           type="button"
           class="pby-bar"
           data-year={year}
-          aria-pressed={String(year === latest)}
+          aria-pressed="false"
           aria-controls={`pby-list-${year}`}
         >
           <span class="pby-year">{year}</span>
@@ -41,7 +40,7 @@ const latest = years.at(-1);
   </div>
 
   {years.map((year) => (
-    <div class="pby-list" id={`pby-list-${year}`} data-list-year={year} hidden={year !== latest}>
+    <div class="pby-list" id={`pby-list-${year}`} data-list-year={year}>
       <p class="pby-list-heading">Papers from {year}</p>
       <ul>
         {byYear.get(year)!
@@ -75,6 +74,7 @@ const latest = years.at(-1);
     transition: border-color var(--dur-fast) var(--ease-out);
   }
   .pby-bar:hover { border-color: var(--brand-secondary); }
+  .pby-bar:active { border-color: var(--color-secondary-blue-dark); }
   .pby-bar[aria-pressed="true"] { border-color: var(--brand-primary); }
   .pby-year { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-strong); }
   .pby-track { width: 100%; height: 14px; background: var(--surface-sunken); border-radius: var(--radius-sm); }
@@ -90,14 +90,14 @@ const latest = years.at(-1);
 
 <script>
   for (const chart of document.querySelectorAll<HTMLElement>('[data-papers-by-year]')) {
-    const bars = chart.querySelectorAll<HTMLButtonElement>('[data-year]');
+    const bars = [...chart.querySelectorAll<HTMLButtonElement>('[data-year]')];
     const lists = chart.querySelectorAll<HTMLElement>('[data-list-year]');
-    for (const bar of bars) {
-      bar.addEventListener('click', () => {
-        const year = bar.dataset.year;
-        bars.forEach((b) => b.setAttribute('aria-pressed', String(b === bar)));
-        lists.forEach((list) => { list.hidden = list.dataset.listYear !== year; });
-      });
-    }
+    const select = (bar: HTMLButtonElement) => {
+      bars.forEach((b) => b.setAttribute('aria-pressed', String(b === bar)));
+      lists.forEach((list) => { list.hidden = list.dataset.listYear !== bar.dataset.year; });
+    };
+    for (const bar of bars) bar.addEventListener('click', () => select(bar));
+    // Start on the latest year (the last bar)
+    if (bars.length) select(bars[bars.length - 1]);
   }
 </script>

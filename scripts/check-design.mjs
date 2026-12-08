@@ -7,9 +7,12 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-// src/content/blog holds components for interactive posts; the colour rules
-// apply to them too (docs/adr/0002-blog-mdx-and-sveltia-cms.md).
+// src/content/blog holds interactive posts (.mdx) and their components
+// (.astro). Every rule applies there except the <style>-block ban: a post's
+// own component may carry scoped styles (docs/adr/0002-blog-mdx-and-sveltia-cms.md).
 const SCAN = ['src/pages', 'src/components', 'src/layouts', 'src/styles', 'src/content/blog'];
+const STYLES = /src\/(?:styles|content\/blog)\//;
+const MARKUP = /src\/(?:pages|components|layouts|content\/blog)\//;
 
 const TAILWIND_REMNANT_PATTERNS = [
   /\b(?:sm|md|lg|xl|2xl|hover|focus):/,
@@ -23,14 +26,14 @@ const TAILWIND_REMNANT_PATTERNS = [
 
 const RULES = [
   // Raw-CSS guards
-  { id: 'no-box-shadow', re: /\bbox-shadow\s*:\s*(?!none\b)/i, only: /src\/styles\//, why: 'No drop shadows. Depth = border + surface + spacing.' },
-  { id: 'no-gradient', re: /\b(?:linear|radial|conic)-gradient\s*\(/i, only: /src\/styles\//, why: 'No CSS gradients.' },
-  { id: 'no-backdrop-filter', re: /\bbackdrop-filter\s*:/i, only: /src\/styles\//, why: 'No backdrop-filter blur/glassmorphism.' },
-  { id: 'no-outline-none', re: /\boutline\s*:\s*(?:none|0)\b/i, only: /src\/styles\//, why: 'Keep the global :focus-visible ring; never remove the outline.' },
-  { id: 'no-tailwind-directives', re: /@(?:theme|utility|source|custom-variant)\b|@import\s+["']tailwindcss["']/, only: /src\/styles\//, why: 'Pure vanilla CSS only; no Tailwind directives or imports.' },
+  { id: 'no-box-shadow', re: /\bbox-shadow\s*:\s*(?!none\b)/i, only: STYLES, why: 'No drop shadows. Depth = border + surface + spacing.' },
+  { id: 'no-gradient', re: /\b(?:linear|radial|conic)-gradient\s*\(/i, only: STYLES, why: 'No CSS gradients.' },
+  { id: 'no-backdrop-filter', re: /\bbackdrop-filter\s*:/i, only: STYLES, why: 'No backdrop-filter blur/glassmorphism.' },
+  { id: 'no-outline-none', re: /\boutline\s*:\s*(?:none|0)\b/i, only: STYLES, why: 'Keep the global :focus-visible ring; never remove the outline.' },
+  { id: 'no-tailwind-directives', re: /@(?:theme|utility|source|custom-variant)\b|@import\s+["']tailwindcss["']/, only: STYLES, why: 'Pure vanilla CSS only; no Tailwind directives or imports.' },
 
   // Markup hard bans
-  { id: 'no-inline-style', re: /\bstyle\s*=/, only: /src\/(?:pages|components|layouts)\//, skip: /^\s*(\/\/|\*)/, why: 'No inline style= attributes; 100% of CSS lives in src/styles/.' },
+  { id: 'no-inline-style', re: /\bstyle\s*=/, only: MARKUP, skip: /^\s*(\/\/|\*)/, why: 'No inline style= attributes; 100% of CSS lives in src/styles/.' },
   { id: 'no-component-style-block', re: /<style\b/i, only: /src\/(?:pages|components|layouts)\//, why: 'No per-component <style> blocks; 100% of CSS lives in src/styles/.' },
 
   // Single-source colour guards
@@ -43,15 +46,15 @@ const RULES = [
   { id: 'no-title-case-buttons', re: />(Partner With Us|Build AI Skills|Get in Touch|Explore Training|Contact Us|View All Training Programs|Subscribe to Mailing List|Submit Your CV|Learn More About Mitacs|Get Funding Support|Explore Available Projects)</, why: 'Buttons are sentence case and imperative.' },
   { id: 'no-title-case-stats', re: /class="lbl">(Professionals Trained|Sectors Served|Student Community|Applied AI Projects)</, why: 'Labels are sentence case.' },
   { id: 'no-arrow-on-pill', re: /<slot \/> →/, why: 'The → arrow belongs to .link-arrow, not pill buttons.' },
-  { id: 'no-nested-main', re: /<main\b/, only: /src\/components\//, why: 'One <main> landmark per page; it lives in BaseLayout.' },
-  { id: 'decorative-svg-hidden', re: /<svg(?![^>]*aria-hidden)(?![^>]*role=)/, only: /src\/(?:pages|components)\//, why: 'Inline icons are decorative: add aria-hidden="true"; the adjacent text carries the meaning.' },
+  { id: 'no-nested-main', re: /<main\b/, only: /src\/(?:components|content\/blog)\//, why: 'One <main> landmark per page; it lives in BaseLayout.' },
+  { id: 'decorative-svg-hidden', re: /<svg(?![^>]*aria-hidden)(?![^>]*role=)/, only: /src\/(?:pages|components|content\/blog)\//, why: 'Inline icons are decorative: add aria-hidden="true"; the adjacent text carries the meaning.' },
 ];
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) walk(p, out);
-    else if (/\.(astro|css)$/.test(name)) out.push(p);
+    else if (/\.(astro|css|mdx)$/.test(name)) out.push(p);
   }
   return out;
 }
@@ -118,7 +121,7 @@ for (const file of files) {
     }
   });
 
-  if (/src\/(?:pages|components|layouts)\//.test(file) && file.endsWith('.astro')) {
+  if (MARKUP.test(file) && /\.(astro|mdx)$/.test(file)) {
     checkTailwindRemnants(file, content, findings);
   }
 

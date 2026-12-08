@@ -286,7 +286,8 @@ Institutional, quiet, and direct. Controls rest in U of T Blue and white; Second
 
 ### Long-form post body (`.post-body`)
 - Styles the bare HTML that Markdown and MDX produce (Markdown cannot add role classes, so this is the one place headings are sized by tag, inside the wrapper): 18px/1.7 body capped at 38rem; h2 24–30px, h3 22px, h4 18px; disc and decimal lists with U of T Blue 80 markers; underlined links; blockquotes with a 3px U of T Yellow rule; code in the system mono stack (inline on Cool Gray 25, blocks on white with a 1px hairline and the `github-light` highlighting theme, which passes WCAG AA only on white); tables with mono uppercase heads; figures with 14px muted captions.
-- `.post-wide` lets a figure or chart run to 56rem beside the text column.
+- Each direct child of `.post-body` is capped at 38rem; `.post-wide` lets a figure or chart run to 56rem. No viewport units, so nothing overflows on phones.
+- Links: Secondary Blue, Secondary Blue Dark on hover, U of T Blue when pressed. Images and the cover share the 12px radius.
 - Charts in interactive posts use the accent colours as keys per the Colors section, read from tokens, never literals.
 
 ### Page Close (`.page-close` & `.home-close`)

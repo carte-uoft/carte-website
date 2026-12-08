@@ -64,16 +64,16 @@ const blog = defineCollection({
     // One or two sentences: shown on /blog, in the feed and as the page description
     description: z.string(),
     date: z.coerce.date(),
-    updated: z.coerce.date().optional(),
     authors: z.array(z.string()).min(1),
     tags: z.array(z.string()).default([]),
-    cover: image().optional(),
-    coverAlt: z.string().optional(),
+    // Optional, but a cover always carries its alt text. The CMS saves a
+    // removed cover as null.
+    cover: z.object({
+      src: image(),
+      alt: z.string().min(1),
+    }).nullish(),
     // Drafts appear in `npm run dev` and SHOW_DRAFTS=1 builds only
     draft: z.boolean().default(false),
-  }).refine((post) => !post.cover || post.coverAlt, {
-    message: "coverAlt is required when cover is set",
-    path: ["coverAlt"],
   }),
 });
 

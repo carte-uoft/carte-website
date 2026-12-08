@@ -6,8 +6,9 @@ authors:
   - Carte
 tags:
   - Guide
-cover: cover.jpg
-coverAlt: Students working together at laptops in a bright study space
+cover:
+  src: cover.jpg
+  alt: A laptop on a lectern at the front of a seminar room, with people talking at round tables behind it
 draft: true
 ---
 
@@ -40,7 +41,7 @@ Use **bold** sparingly for the one thing a reader must not miss, and *italics* f
 
 Put the image file in the post's folder and refer to it by name:
 
-![Students working together at laptops](./cover.jpg)
+![A laptop on a lectern at the front of a seminar room](cover.jpg)
 
 Every image needs alternative text in the square brackets that describes what it shows.
 
@@ -55,7 +56,7 @@ def greet(name: str) -> str:
 
 ## Tables
 
-| Programme | Length | Format |
+| Program | Length | Format |
 | --- | --- | --- |
 | Short course | 2 days | In person |
 | Certificate | 6 weeks | Online |

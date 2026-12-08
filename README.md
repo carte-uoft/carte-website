@@ -12,7 +12,7 @@ Static Astro site with pure vanilla CSS (compiled via Vite 8 LightningCSS) for C
 - `npm run a11y` — run WCAG 2 AA checks across all 9 routes against `npm run preview` (`.pa11yci.json`)
 
 ## Styling architecture
-All CSS lives in `src/styles/` (zero `<style>` blocks, zero inline `style=` attributes) and compiles into a single minified stylesheet under an explicit cascade order (`src/styles/global.css`):
+All site CSS lives in `src/styles/` (no `<style>` blocks or inline `style=` attributes in pages, components or layouts; the one exception is a component belonging to a single interactive blog post, see [ADR 0002](docs/adr/0002-blog-mdx-and-sveltia-cms.md)) and compiles into a single minified stylesheet under an explicit cascade order (`src/styles/global.css`):
 
 ```css
 @layer reset, tokens, base, components, patterns, layout, site, utilities;
@@ -43,7 +43,7 @@ See [docs/adr/0001-stripped-astro-and-vanilla-css.md](docs/adr/0001-stripped-ast
 
 Posts live in `src/content/blog/`, one folder per post. The folder name becomes the address (`src/content/blog/my-post/` → `/blog/my-post`). Every post reaches the live site through a pull request, so the design check and build run on it first. Background: [docs/adr/0002-blog-mdx-and-sveltia-cms.md](docs/adr/0002-blog-mdx-and-sveltia-cms.md).
 
-Two templates show everything a post can do. They are drafts, so they never appear on the live site: run `npm run dev` and open `/blog` to see them.
+Two templates show everything a post can do. They are drafts, so they aren't listed, linked or given a page on the live site (their source is still public in this repository, and their images may be copied into the build output): run `npm run dev` and open `/blog` to see them. Only `SHOW_DRAFTS=1` or `SHOW_DRAFTS=true` includes drafts in a build.
 
 - `src/content/blog/example-plain-post/`: every field, and each kind of Markdown formatting
 - `src/content/blog/example-interactive-post/`: an MDX post with a small interactive chart
@@ -54,7 +54,7 @@ Two templates show everything a post can do. They are drafts, so they never appe
 2. Go to `https://carte.utoronto.ca/admin/`, choose **Sign in using access token**, and paste the token. It is stored only in that browser.
 3. Create a post. Saving opens a draft pull request (`cms/blog/<slug>`) and runs CI. Set the status to **In review** and ask a colleague to look. **Publish** merges it and the site redeploys.
 
-Images you add in the editor are saved in the post's folder. Every image needs a description (alt text).
+Images you add in the editor are saved in the post's folder. Every image needs a description (alt text); a cover image can't be saved without one.
 
 To try the editor without touching GitHub, run `npm run dev`, open `http://localhost:4321/admin/index.html` in Chrome or Edge, and choose **Work with Local Repository**. It edits files in your clone.
 

@@ -4,7 +4,8 @@ export type Post = CollectionEntry<'blog'>;
 
 // Drafts are visible while developing and in SHOW_DRAFTS=1 builds (used by
 // tests and for previewing locally), never in a normal production build.
-const showDrafts = import.meta.env.DEV || Boolean(process.env.SHOW_DRAFTS);
+// Only "1" or "true" count, so SHOW_DRAFTS=0 can't publish drafts by accident.
+const showDrafts = import.meta.env.DEV || ['1', 'true'].includes(process.env.SHOW_DRAFTS ?? '');
 
 /** Posts to publish, newest first. The single source for /blog, posts and the feed. */
 export async function getPosts(): Promise<Post[]> {

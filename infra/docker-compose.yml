@@ -34,6 +34,19 @@ services:
     networks:
       - carte-net
 
+  # "Sign in with GitHub" for the blog editor at /admin/ (cms-auth/).
+  # The deploy writes cms-auth.env and starts this only once the GitHub App
+  # secrets exist; the file is optional so other services deploy without it.
+  cms-auth:
+    image: ghcr.io/carte-uoft/carte-website-cms-auth:latest
+    container_name: carte-cms-auth
+    restart: unless-stopped
+    env_file:
+      - path: cms-auth.env
+        required: false
+    networks:
+      - carte-net
+
 volumes:
   caddy_data:
   caddy_config:

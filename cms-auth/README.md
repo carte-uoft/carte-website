@@ -37,7 +37,7 @@ The deploy workflow writes `cms-auth.env` on the server from two GitHub Actions 
 3. **Install App** → `carte-uoft` → **Only select repositories** → `carte-website`.
 4. **Add the two Actions secrets** to `carte-website` (Settings → Secrets and variables → Actions).
 5. Re-run the **Deploy** workflow (or merge anything to `main`). Its health check confirms the service redirects to GitHub with the app's Client ID.
-6. Switch the editor over: in `public/admin/config.yml`, add `base_url: https://carte.utoronto.ca/cms-auth` under `backend` and set `auth_methods: [oauth, token]`.
+6. Switch the editor over: in `public/admin/config.yml`, add `base_url: https://carte.utoronto.ca/cms-auth` under `backend` and set `auth_methods: [oauth, token]`. (Done 2026-12-08.)
 
 Editors then need only write access to `carte-website`. On first sign-in GitHub asks them to authorize the app once. Access tokens last 8 hours and refresh automatically; people sign in again only after six months without using the editor. Each person can review or revoke the app under GitHub → Settings → Applications → Authorized GitHub Apps.
 

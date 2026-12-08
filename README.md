@@ -50,8 +50,10 @@ Two templates show everything a post can do. They are drafts, so they aren't lis
 
 ### Plain posts: in the editor
 
-1. Create a fine-grained GitHub token once: GitHub → Settings → Developer settings → Fine-grained tokens. Resource owner: `carte-uoft`; repository: `carte-website` only; permissions: **Contents** and **Pull requests**, both read and write. If the organization requires approval for tokens, an owner must approve it.
-2. Go to `https://carte.utoronto.ca/admin/`, choose **Sign in using access token**, and paste the token. It is stored only in that browser.
+1. You need write access to `carte-uoft/carte-website` on GitHub.
+2. Go to `https://carte.utoronto.ca/admin/` and choose **Sign in with GitHub**. The first time, GitHub asks you to authorize the Carte blog editor app. You stay signed in on that browser; you only sign in again after six months without using it.
+
+   If GitHub sign-in is unavailable, the fallback is a fine-grained token: GitHub → Settings → Developer settings → Fine-grained tokens, resource owner `carte-uoft`, repository `carte-website` only, **Contents** and **Pull requests** read and write. Choose **Sign in using access token** and paste it.
 3. Create a post. Saving opens a draft pull request (`cms/blog/<slug>`) and runs CI. Set the status to **In review** and ask a colleague to look. **Publish** merges it and the site redeploys.
 
 Images you add in the editor are saved in the post's folder. Every image needs a description (alt text); a cover image can't be saved without one.

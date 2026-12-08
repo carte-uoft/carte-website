@@ -8,7 +8,7 @@ Carte needs a blog at `/blog` that Carte staff and students can post to, without
 - **Plain posts are Markdown** and can be written by hand or in [Sveltia CMS](https://sveltiacms.app/) at `/admin/`. Sveltia is two static files in `public/admin/`; it commits to this repository through the GitHub API, so there is no database or server to run.
 - **Interactive posts are MDX**, written in code through a pull request. The CMS collection is set to `extension: md`, so it never lists or edits `.mdx` posts (Sveltia cannot yet edit MDX without damaging components).
 - **Every post is a pull request.** The CMS uses Sveltia's editorial workflow (branch `cms/blog/<slug>`, draft pull request, CI, then "Publish" merges). Posts written by hand follow the usual branch-and-pull-request flow.
-- **CMS sign-in is "Sign in with GitHub"**, through Sveltia's authenticator running as our own `cms-auth` container (see amendment 5). A fine-grained GitHub access token per editor remains as a fallback (`auth_methods: [oauth, token]`).
+- **CMS sign-in is "Sign in with GitHub"**, through Sveltia's authenticator running as our own `cms-auth` container (see amendment 5). A fine-grained GitHub access token per editor remains as a fallback (`auth_methods: [oauth, token]`). Switched on 2026-12-08.
 
 ## Amendments to ADR 0001
 

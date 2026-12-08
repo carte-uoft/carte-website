@@ -52,6 +52,12 @@ jobs:
           push: true
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-subscribe-api:latest
 
+      - uses: docker/build-push-action@v7
+        with:
+          context: ./cms-auth
+          push: true
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-cms-auth:latest
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -81,25 +87,42 @@ jobs:
         uses: appleboy/ssh-action@v1
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          # GitHub App for "Sign in with GitHub" in the blog editor (cms-auth/).
+          # Actions secrets can't start with GITHUB_, hence the CMS_AUTH_ names.
+          CMS_AUTH_CLIENT_ID: ${{ secrets.CMS_AUTH_CLIENT_ID }}
+          CMS_AUTH_CLIENT_SECRET: ${{ secrets.CMS_AUTH_CLIENT_SECRET }}
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.DEPLOY_SSH_KEY }}
-          envs: GITHUB_REPOSITORY,RESEND_API_KEY
+          envs: GITHUB_REPOSITORY,RESEND_API_KEY,CMS_AUTH_CLIENT_ID,CMS_AUTH_CLIENT_SECRET
           script: |
             cd ~/carte
 
             # Write env file for subscribe-api
             printf "RESEND_API_KEY=%s\n" "$RESEND_API_KEY" > .env
 
+            # Sign-in service for the blog editor: started only once its GitHub
+            # App secrets exist, so deploys work before the app is registered.
+            SERVICES="web subscribe-api"
+            if [ -n "$CMS_AUTH_CLIENT_ID" ] && [ -n "$CMS_AUTH_CLIENT_SECRET" ]; then
+              (umask 077; printf "GITHUB_CLIENT_ID=%s\nGITHUB_CLIENT_SECRET=%s\nALLOWED_DOMAINS=carte.utoronto.ca\n" \
+                "$CMS_AUTH_CLIENT_ID" "$CMS_AUTH_CLIENT_SECRET" > cms-auth.env)
+              SERVICES="$SERVICES cms-auth"
+            else
+              echo "CMS_AUTH secrets not set: skipping cms-auth"
+            fi
+
             # Deploy
-            docker compose pull web subscribe-api
-            docker compose up -d --remove-orphans web subscribe-api
+            docker compose pull $SERVICES
+            docker compose up -d --remove-orphans $SERVICES
 
             # Prune old images
             docker image prune -f
 
       - name: Health check
+        env:
+          CMS_AUTH_CLIENT_ID: ${{ secrets.CMS_AUTH_CLIENT_ID }}
         run: |
           set -euo pipefail
           echo "Waiting for deployment to stabilize..."
@@ -122,5 +145,14 @@ jobs:
             echo "Unexpected Alt-Svc h3 header found:"
             echo "$home_headers"
             exit 1
+          fi
+
+          # Verify the blog editor's sign-in service (only once it's configured):
+          # it redirects to GitHub with our app's client ID
+          if [ -n "${CMS_AUTH_CLIENT_ID:-}" ]; then
+            # GET, not HEAD (-I): the service only answers GET on /auth
+            auth_headers=$(curl -sS -o /dev/null -D - "https://carte.utoronto.ca/cms-auth/auth?provider=github&site_id=carte.utoronto.ca" | tr -d '\r')
+            echo "$auth_headers" | grep -qiE '^HTTP/[0-9.]+ 302\b'
+            echo "$auth_headers" | grep -qiE "^location: https://github\.com/login/oauth/authorize\?.*client_id=${CMS_AUTH_CLIENT_ID}"
           fi
 

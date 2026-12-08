@@ -40,6 +40,7 @@ Mitacs project flow (students finding projects, faculty listing them) is served 
 - Recurring rituals: an annual 5-day faculty ML bootcamp; researcher bootcamps. The Generative AI Training Program page was removed from the site on 2026-10-25 (Director); don't reintroduce it without asking.
 - Physical location: Myhal Centre for Engineering Innovation and Entrepreneurship, 55 St. George Street, Toronto, on the St. George campus.
 - Contact channel: carte@utoronto.ca. Meeting booking on the contact page is temporarily disabled (commented out in code).
+- The blog editor at `/admin/` signs people in with GitHub through a second small Node service (`cms-auth/`, see its README).
 - Newsletter signups post to a small Node service (`subscribe-api/`) that creates Resend contacts. The form collects email, name, organisation, UofT academic unit, and affiliation (graduate, faculty, postdoc, external).
 
 ## Capabilities and Constraints

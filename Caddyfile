@@ -46,6 +46,12 @@ carte.utoronto.ca {
         reverse_proxy subscribe-api:3000
     }
 
+    # "Sign in with GitHub" for the blog editor (/admin/). The prefix is
+    # stripped so the service sees /auth and /callback (cms-auth/server.mjs).
+    handle_path /cms-auth/* {
+        reverse_proxy cms-auth:3000
+    }
+
     # Main site
     handle {
         root * /srv

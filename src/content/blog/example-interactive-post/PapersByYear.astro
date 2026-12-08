@@ -1,0 +1,103 @@
+---
+// Example interactive chart for a blog post: Carte-supported publications per
+// year, from the research collection. Each bar is a button; choosing one
+// lists that year's papers. Everything is rendered at build time, so the
+// chart and every list are readable without JavaScript; the script only
+// switches which list is shown.
+import { getCollection } from 'astro:content';
+
+const papers = await getCollection('research');
+const byYear = new Map<number, typeof papers>();
+for (const paper of papers) {
+  const list = byYear.get(paper.data.year) ?? [];
+  list.push(paper);
+  byYear.set(paper.data.year, list);
+}
+const years = [...byYear.keys()].sort((a, b) => a - b);
+const max = Math.max(...years.map((y) => byYear.get(y)!.length));
+const latest = years.at(-1);
+---
+
+<div class="pby" data-papers-by-year>
+  <div class="pby-bars" role="group" aria-label="Publications by year">
+    {years.map((year) => {
+      const count = byYear.get(year)!.length;
+      return (
+        <button
+          type="button"
+          class="pby-bar"
+          data-year={year}
+          aria-pressed={String(year === latest)}
+          aria-controls={`pby-list-${year}`}
+        >
+          <span class="pby-year">{year}</span>
+          <svg class="pby-track" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+            <rect width={(count / max) * 100} height="10" />
+          </svg>
+          <span class="pby-count">{count} {count === 1 ? 'paper' : 'papers'}</span>
+        </button>
+      );
+    })}
+  </div>
+
+  {years.map((year) => (
+    <div class="pby-list" id={`pby-list-${year}`} data-list-year={year} hidden={year !== latest}>
+      <p class="pby-list-heading">Papers from {year}</p>
+      <ul>
+        {byYear.get(year)!
+          .sort((a, b) => a.data.title.localeCompare(b.data.title))
+          .map((paper) => (
+            <li><strong>{paper.data.title}</strong> · {paper.data.venue}</li>
+          ))}
+      </ul>
+    </div>
+  ))}
+</div>
+
+<style>
+  /* Scoped to this post (docs/adr/0002-blog-mdx-and-sveltia-cms.md). Tokens only. */
+  .pby-bars { display: flex; flex-direction: column; gap: var(--space-2); }
+  .pby-bar {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr 6rem;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--surface-card);
+    font: inherit;
+    font-size: 15px;
+    color: var(--text-body);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+  .pby-bar:hover { border-color: var(--brand-secondary); }
+  .pby-bar[aria-pressed="true"] { border-color: var(--brand-primary); }
+  .pby-year { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-strong); }
+  .pby-track { width: 100%; height: 14px; background: var(--surface-sunken); border-radius: var(--radius-sm); }
+  .pby-track rect { fill: var(--color-uoft-blue-500); transition: fill var(--dur-fast) var(--ease-out); }
+  .pby-bar[aria-pressed="true"] .pby-track rect { fill: var(--brand-primary); }
+  .pby-count { font-size: 14px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+  .pby-list { margin-top: var(--space-6); }
+  .pby-list-heading { font-weight: 700; color: var(--text-strong); }
+  .pby-list ul { list-style: disc; padding-left: 1.5em; margin-top: var(--space-2); font-size: 15px; line-height: 1.55; }
+  .pby-list li + li { margin-top: var(--space-2); }
+</style>
+
+<script>
+  for (const chart of document.querySelectorAll<HTMLElement>('[data-papers-by-year]')) {
+    const bars = chart.querySelectorAll<HTMLButtonElement>('[data-year]');
+    const lists = chart.querySelectorAll<HTMLElement>('[data-list-year]');
+    for (const bar of bars) {
+      bar.addEventListener('click', () => {
+        const year = bar.dataset.year;
+        bars.forEach((b) => b.setAttribute('aria-pressed', String(b === bar)));
+        lists.forEach((list) => { list.hidden = list.dataset.listYear !== year; });
+      });
+    }
+  }
+</script>

@@ -54,8 +54,32 @@ const partnerships = defineCollection({
   }),
 });
 
+// Blog posts: one folder per post, so images and (for .mdx posts) components
+// sit beside the text. Plain posts are index.md (editable in Sveltia CMS at
+// /admin/); interactive posts are index.mdx and written in code only.
+const blog = defineCollection({
+  loader: glob({ pattern: "*/index.{md,mdx}", base: "./src/content/blog" }),
+  schema: ({ image }) => z.object({
+    title: z.string(),
+    // One or two sentences: shown on /blog, in the feed and as the page description
+    description: z.string(),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    authors: z.array(z.string()).min(1),
+    tags: z.array(z.string()).default([]),
+    cover: image().optional(),
+    coverAlt: z.string().optional(),
+    // Drafts appear in `npm run dev` and SHOW_DRAFTS=1 builds only
+    draft: z.boolean().default(false),
+  }).refine((post) => !post.cover || post.coverAlt, {
+    message: "coverAlt is required when cover is set",
+    path: ["coverAlt"],
+  }),
+});
+
 export const collections = {
   research,
   training,
   partnerships,
+  blog,
 };

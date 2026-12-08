@@ -7,7 +7,9 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const SCAN = ['src/pages', 'src/components', 'src/layouts', 'src/styles'];
+// src/content/blog holds components for interactive posts; the colour rules
+// apply to them too (docs/adr/0002-blog-mdx-and-sveltia-cms.md).
+const SCAN = ['src/pages', 'src/components', 'src/layouts', 'src/styles', 'src/content/blog'];
 
 const TAILWIND_REMNANT_PATTERNS = [
   /\b(?:sm|md|lg|xl|2xl|hover|focus):/,

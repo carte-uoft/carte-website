@@ -8,9 +8,12 @@
     "preview": "astro preview",
     "astro": "astro",
     "a11y": "pa11y-ci --config .pa11yci.json",
-    "design:check": "node scripts/check-design.mjs"
+    "design:check": "node scripts/check-design.mjs",
+    "test": "node --test tests/"
   },
   "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.20",
     "astro": "^7.4.13"
   },
   "devDependencies": {

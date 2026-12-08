@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts, formatDate, isoDate, formatAuthors } from '../../lib/blog';
+
+const posts = await getPosts();
+---
+
+<BaseLayout title="Blog" description="Notes, findings and interactive stories from Carte, the Centre for Analytics and Artificial Intelligence Engineering at the University of Toronto.">
+  <link slot="head" rel="alternate" type="application/rss+xml" title="Carte blog" href="/blog/rss.xml" />
+
+  <section class="page-hero">
+    <div class="container band--hero">
+      <div class="lead-measure">
+        <h1 class="carte-h1 page-hero-title">Blog</h1>
+        <p class="carte-lead text-muted">
+          Notes, findings and interactive stories from Carte's work with faculty, students and partners.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band--compact">
+    <div class="container">
+      {posts.length === 0 ? (
+        <p class="carte-body text-muted section-measure">No posts yet. Check back soon.</p>
+      ) : (
+        <ul class="record-list record-list--dated record-measure">
+          {posts.map((post) => (
+            <li>
+              <time class="year" datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+              <div class="body">
+                <h2 class="title"><a href={`/blog/${post.id}`}>{post.data.title}</a></h2>
+                <p class="meta">{[formatAuthors(post.data.authors), ...post.data.tags].join(' · ')}</p>
+                <p class="summary">{post.data.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p class="blog-feed-link"><a class="link-arrow" href="/blog/rss.xml">Follow by RSS →</a></p>
+    </div>
+  </section>
+</BaseLayout>

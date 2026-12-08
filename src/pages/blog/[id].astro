@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts, formatDate, isoDate, formatAuthors, type Post } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+const { title, description, date, updated, authors, tags, cover, coverAlt } = post.data;
+---
+
+<BaseLayout title={title} description={description} ogType="article" ogImage={cover?.src}>
+  <Fragment slot="head">
+    <link rel="alternate" type="application/rss+xml" title="Carte blog" href="/blog/rss.xml" />
+    <meta property="article:published_time" content={date.toISOString()} />
+    {updated && <meta property="article:modified_time" content={updated.toISOString()} />}
+  </Fragment>
+
+  <article>
+    <header class="page-hero">
+      <div class="container band--hero">
+        <div class="lead-measure">
+          <p class="post-kicker"><a class="link-arrow" href="/blog">← Blog</a></p>
+          <h1 class="carte-h1 page-hero-title">{title}</h1>
+          <p class="carte-lead text-muted">{description}</p>
+          <p class="post-byline">
+            {formatAuthors(authors)}
+            {' · '}<time datetime={isoDate(date)}>{formatDate(date)}</time>
+            {updated && <>{' · Updated '}<time datetime={isoDate(updated)}>{formatDate(updated)}</time></>}
+            {tags.length > 0 && <>{' · '}{tags.join(', ')}</>}
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="container post-band">
+      {cover && (
+        <figure class="post-cover">
+          <Image src={cover} alt={coverAlt ?? ''} widths={[640, 960, 1280]} sizes="(min-width: 56rem) 56rem, 100vw" />
+        </figure>
+      )}
+      <div class="post-body">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  <section class="band--close">
+    <div class="container">
+      <div class="page-close">
+        <h2>More from Carte</h2>
+        <p>Read other posts, or get in touch if you'd like to work with us on a project like this.</p>
+        <div class="row">
+          <a class="carte-btn-primary" href="/contact">Contact us</a>
+          <a class="link-arrow" href="/blog">All posts →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

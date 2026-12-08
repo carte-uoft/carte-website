@@ -1,0 +1,36 @@
+---
+title: How to write an interactive Carte blog post
+description: A template for posts with live charts or maps. Copy this folder and replace the example chart with your own component.
+date: 2026-01-02
+authors:
+  - Carte
+tags:
+  - Guide
+draft: true
+---
+
+import PapersByYear from './PapersByYear.astro';
+
+This post is a template for interactive posts. It is written in MDX, which is Markdown that can also place components between paragraphs. It never appears on the live site, because `draft` is `true`.
+
+Interactive posts are written in code and published through a pull request. The editor at `/admin/` only shows plain `.md` posts, so it can't damage the components in an `.mdx` post.
+
+## An example chart
+
+The chart below counts the Carte-supported papers in the research list by year. Choose a year to see its papers.
+
+<figure class="post-wide">
+  <PapersByYear />
+  <figcaption>Carte-supported publications by year. Source: the research list on carte.utoronto.ca.</figcaption>
+</figure>
+
+## How it's built
+
+The chart is the file `PapersByYear.astro` in this post's folder. It:
+
+- reads its data when the site is built, so the page loads with the chart already drawn and readable without JavaScript
+- uses a short script only to switch which year's list is shown
+- uses the site's colour tokens (such as `var(--brand-primary)`), never colour codes, so the design check keeps it on brand
+- keeps its styles in its own `<style>` block, so they load only on this post
+
+To start your own, copy this folder, rename it, replace the component, and import it at the top of `index.mdx`. Put any data files (CSV or JSON) in the same folder and import them.

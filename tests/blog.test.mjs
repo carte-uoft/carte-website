@@ -112,3 +112,11 @@ test('CMS config: GitHub sign-in through our cms-auth service, token as fallback
   assert.match(config, /^\s+base_url: https:\/\/carte\.utoronto\.ca\/cms-auth$/m);
   assert.match(config, /^\s+auth_methods: \[oauth, token\]$/m);
 });
+
+test('drafts build: every post table sits in a focusable, labelled scroll box', () => {
+  const page = read(drafts, 'blog/example-plain-post/index.html');
+  const tables = page.match(/<table/g) ?? [];
+  const wrapped = page.match(/<div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table/g) ?? [];
+  assert.ok(tables.length > 0, 'template has a table');
+  assert.equal(wrapped.length, tables.length);
+});

@@ -94,8 +94,14 @@
 
   .post-body hr { border: 0; border-top: 1px solid var(--border-subtle); margin-block: 2.5em; }
 
+  /* Wide tables scroll inside this box instead of widening the page
+     (src/lib/table-scroll.mjs). Below 34rem the table keeps that
+     width, so columns stay readable and the box scrolls. */
+  .post-body .table-scroll { overflow-x: auto; }
+  .post-body .table-scroll:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
   .post-body table {
     width: 100%;
+    min-width: 34rem;
     border-collapse: collapse;
     font-size: 15px;
     line-height: 1.5;

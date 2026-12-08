@@ -95,7 +95,7 @@ Continue applying to the RAC as usual; EuroHPC is completely separate from the [
 - **SciNet:** Email support@scinet.utoronto.ca for help building, profiling, and scaling code on Trillium. Include your code, target EuroHPC machine, and the largest job size you need to demonstrate.
 - **EuroHPC and hosting centres:** Direct eligibility questions to access@eurohpc-ju.europa.eu. Once awarded, the hosting centre handles accounts and first-line support, and EuroHPC's EPICURE project assists with porting, scaling, and optimization ([FAQ](https://www.eurohpc-ju.europa.eu/supercomputers/supercomputers-access-policy-and-faq_en)).
 - **U of T Research Services Office:** If a European group invites you into a consortium applying for EuroHPC research funding, contact the RSO international team before committing—Canadian eligibility for research funding is determined call by call ([VPRI contacts](https://research.utoronto.ca/contact-us)).
-- **CARTE:** For questions about this guide, contact carte@utoronto.ca.
+- **Carte:** For questions about this guide, contact carte@utoronto.ca.
 
 ## Further reading
 

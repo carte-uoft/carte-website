@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Sveltia CMS configuration for plain (Markdown) blog posts.
+# The fields below must match the `blog` schema in src/content.config.ts.
+# Interactive posts (index.mdx) are written in code; `extension: md` keeps
+# them out of the editor. See README.md, "Writing a blog post".
+
+backend:
+  name: github
+  repo: carte-uoft/carte-website
+  branch: main
+  # Editors sign in with a fine-grained GitHub token (no OAuth service to run).
+  auth_methods: [token]
+  commit_messages:
+    create: 'blog: create "{{slug}}"'
+    update: 'blog: update "{{slug}}"'
+    delete: 'blog: delete "{{slug}}"'
+    uploadMedia: 'blog: upload "{{path}}"'
+    deleteMedia: 'blog: delete "{{path}}"'
+
+# Each post becomes a pull request; CI checks it before "Publish" merges it.
+publish_mode:
+  type: editorial_workflow
+  # Drafts must pass the content schema, so CI stays green on every save.
+  allow_incomplete_drafts: false
+
+# Site-wide Asset Library (Sveltia requires one). Post images are saved
+# beside each post instead; see `media_folder: ''` in the collection.
+media_folder: public/blog-media
+public_folder: /blog-media
+
+site_url: https://carte.utoronto.ca
+display_url: https://carte.utoronto.ca/blog
+app_title: Carte blog
+
+# Empty optional fields would otherwise be written as "" and fail validation.
+output:
+  omit_empty_optional_fields: true
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    description: Plain posts. Interactive posts with charts are written in code (see README).
+    folder: src/content/blog
+    extension: md
+    format: yaml-frontmatter
+    path: '{{slug}}/index'
+    # Images are saved in the post's own folder, beside index.md.
+    media_folder: ''
+    public_folder: ''
+    create: true
+    summary: '{{title}} ({{date}})'
+    sortable_fields:
+      - { field: date, default_sort: desc }
+      - title
+    fields:
+      - { name: title, label: Title, widget: string, hint: Sentence case. }
+      - name: description
+        label: Summary
+        widget: text
+        hint: One or two sentences, shown on the blog page, in the feed and in search results.
+      - { name: date, label: Date, widget: datetime, type: date, picker_utc: true }
+      - name: authors
+        label: Authors
+        widget: list
+        min: 1
+        hint: One name per item.
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: cover, label: Cover image, widget: image, required: false }
+      - name: coverAlt
+        label: Cover image description
+        widget: string
+        required: false
+        hint: Required if there is a cover image. Describe what it shows for people who can't see it.
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: false
+        hint: Leave off. A post only goes live when you choose Publish; turn this on only to merge a post that should stay hidden.
+      - { name: body, label: Body, widget: markdown }

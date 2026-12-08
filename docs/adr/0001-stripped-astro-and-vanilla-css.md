@@ -1,5 +1,7 @@
 # Use stripped Astro and vanilla CSS with layout primitives
 
+> Amended by [ADR 0002](0002-blog-mdx-and-sveltia-cms.md): MDX and RSS for the blog, scoped styles for interactive post components, and the Sveltia CMS admin page.
+
 `carte.utoronto.ca` is a small static institutional site (8 routes, 49 Markdown+YAML content files) whose top two priorities are minimal end-user payload/runtime cost and clean maintainability for both humans and AI agents without AI-slop defaults. We will keep Astro (v7+) stripped of Tailwind v4 and unused `@astrojs/mdx`, and replace Tailwind with pure vanilla CSS (~15 small layout primitives on top of the Carte design system) bundled and minified by Vite 8's built-in LightningCSS transformer. Stripped Astro matches the static-output floor of compiled SSGs (0 B framework runtime JS, native AVIF/WebP via Sharp, content-hashed assets, HTML/CSS/JS minification) while keeping `.astro` ergonomics and built-in Zod frontmatter validation, and exiting Tailwind v4 cuts shipped CSS by ~62% raw / ~54% gzip (71.5 KB → ~27.3 KB raw; 13.6 KB → ~6.3 KB gzip; 69 → 0 `@property` rules) while making off-brand utility classes structurally unavailable.
 
 ## Considered Options

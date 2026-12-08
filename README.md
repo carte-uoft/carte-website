@@ -5,10 +5,11 @@ Static Astro site with pure vanilla CSS (compiled via Vite 8 LightningCSS) for C
 ## Local development
 - `npm install`
 - `npm run dev` — start the dev server
-- `npm run build` — production build to `dist/` (validates all 49 `.md` files via `src/content.config.ts`)
+- `npm run build` — production build to `dist/` (validates all content files via `src/content.config.ts`; `SHOW_DRAFTS=1` includes draft blog posts)
+- `npm test` — builds the site with and without drafts and checks the blog output and CMS config (`tests/`)
 - `npm run preview` — serve the built site locally at `http://localhost:4321`
 - `npm run design:check` — run design-system and raw-CSS guardrails (`scripts/check-design.mjs`)
-- `npm run a11y` — run WCAG 2 AA checks across all 8 routes against `npm run preview` (`.pa11yci.json`)
+- `npm run a11y` — run WCAG 2 AA checks across all 9 routes against `npm run preview` (`.pa11yci.json`)
 
 ## Styling architecture
 All CSS lives in `src/styles/` (zero `<style>` blocks, zero inline `style=` attributes) and compiles into a single minified stylesheet under an explicit cascade order (`src/styles/global.css`):
@@ -25,7 +26,7 @@ See [docs/adr/0001-stripped-astro-and-vanilla-css.md](docs/adr/0001-stripped-ast
 
 ## Deployment
 - `Dockerfile` runs `npm ci --omit=dev` and `npm run build` in `node:24-alpine`, then serves `dist/` with `caddy:alpine`.
-- `.github/workflows/ci.yml` runs `npm ci --omit=dev`, `npm run design:check`, and `npm run build` on pull requests targeting `main`.
+- `.github/workflows/ci.yml` runs `npm ci --omit=dev`, `npm run design:check`, `npm run build`, and `npm test` on pull requests targeting `main`.
 - `.github/workflows/deploy.yml` gates on `scripts/check-design.mjs`, builds/pushes images to GHCR (`ghcr.io/carte-uoft/*`), and deploys via SSH to the VM.
 - Caddy configuration lives in `Caddyfile` (HTTP/2-only `protocols h1 h2`, `zstd`/`gzip`, immutable asset caching, security headers, and legacy `301` redirects).
 
@@ -36,4 +37,38 @@ See [docs/adr/0001-stripped-astro-and-vanilla-css.md](docs/adr/0001-stripped-ast
 - Requires ports 80 (ACME + redirect) and 443 (HTTPS) to be open on the VM
 
 ## Content
-- Content is updated by editing the Markdown+YAML `.md` files under `src/content/` (`research`, `training`, `partnerships`), validated by `astro/zod` schemas in `src/content.config.ts`.
+- Content is updated by editing the Markdown+YAML files under `src/content/` (`research`, `training`, `partnerships`, `blog`), validated by `astro/zod` schemas in `src/content.config.ts`. Blog posts: see below.
+
+## Writing a blog post
+
+Posts live in `src/content/blog/`, one folder per post. The folder name becomes the address (`src/content/blog/my-post/` → `/blog/my-post`). Every post reaches the live site through a pull request, so the design check and build run on it first. Background: [docs/adr/0002-blog-mdx-and-sveltia-cms.md](docs/adr/0002-blog-mdx-and-sveltia-cms.md).
+
+Two templates show everything a post can do. They are drafts, so they never appear on the live site: run `npm run dev` and open `/blog` to see them.
+
+- `src/content/blog/example-plain-post/`: every field, and each kind of Markdown formatting
+- `src/content/blog/example-interactive-post/`: an MDX post with a small interactive chart
+
+### Plain posts: in the editor
+
+1. Create a fine-grained GitHub token once: GitHub → Settings → Developer settings → Fine-grained tokens. Resource owner: `carte-uoft`; repository: `carte-website` only; permissions: **Contents** and **Pull requests**, both read and write. If the organization requires approval for tokens, an owner must approve it.
+2. Go to `https://carte.utoronto.ca/admin/`, choose **Sign in using access token**, and paste the token. It is stored only in that browser.
+3. Create a post. Saving opens a draft pull request (`cms/blog/<slug>`) and runs CI. Set the status to **In review** and ask a colleague to look. **Publish** merges it and the site redeploys.
+
+Images you add in the editor are saved in the post's folder. Every image needs a description (alt text).
+
+To try the editor without touching GitHub, run `npm run dev`, open `http://localhost:4321/admin/index.html` in Chrome or Edge, and choose **Work with Local Repository**. It edits files in your clone.
+
+### Plain posts: by hand
+
+Copy `example-plain-post/`, rename the folder, edit `index.md`, set `draft: false`, and open a pull request.
+
+### Interactive posts
+
+Copy `example-interactive-post/`, rename it, and replace `PapersByYear.astro` with your own component (import it at the top of `index.mdx`). Interactive posts are written in code only: the editor doesn't list `.mdx` files, so it can't damage them.
+
+- Put data files (CSV or JSON) in the post's folder and import them, or read a content collection as the example does.
+- Use colour tokens (`var(--brand-primary)`, the accent colours for chart keys), never colour codes; `npm run design:check` scans post components.
+- Styles can go in the component's own `<style>` block, so they load only on that post.
+- Wrap a chart in `<figure class="post-wide">` with a `<figcaption>` that names the data source.
+- Render the chart at build time so it reads without JavaScript, use real `<button>` elements for controls, and run `npm run a11y` before opening the pull request.
+- A post that needs a charting or mapping library adds it as a dependency in its pull request; say why in the description.

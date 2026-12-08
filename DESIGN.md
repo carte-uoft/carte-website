@@ -239,6 +239,7 @@ Each page uses the layout its content needs rather than a shared template:
 - **Partnerships:** comparison table first, named partner projects ledger, a Cool Gray 25 Mitacs band with the interactive Accelerate and AI Advantage funding breakdown, and a 3-column grid for shorter engagements.
 - **Training & Research:** 3-up grid for core formats or selected papers at top, followed by a chronological `.record-list` ledger (year column on left from 640px, title/metadata/summary on right) rather than horizontal carousels.
 - **Students & Faculty:** handbook layout with a 13rem sticky section index rail on desktop (horizontal jump row below 1024px) beside a 38rem reading column.
+- **Blog:** `/blog` is a dated `.record-list--dated` ledger (full date column, linked title, authors and tags, summary). A post is a page hero (back link, h1, lead summary, byline) over an optional cover image (56rem) and a 38rem `.post-body` reading column, ending with `.page-close`.
 - **About & Contact:** left-aligned editorial reading columns (two-column split on Contact pairing direct email/office info with an always-open mailing-list panel).
 
 The header is the only sticky element (96px tall), transparent at scroll top and solid white with a 1px hairline once scrolled.
@@ -282,6 +283,11 @@ Institutional, quiet, and direct. Controls rest in U of T Blue and white; Second
 - **Plain list (`.plain-list`):** replaces circle-checkmark icons across handbook and detail pages; clean grid rows with a 6px × 1.5px Secondary Blue dash marker and 1.6 line-height.
 - **Record list (`.record-list`):** ruled chronological ledger for Research publications and past Training programs. 1px Cool Gray 50 rules, tabular year/cadence column (`4.5rem`) on the left from 640px, title + inline metadata + 62ch summary on the right.
 - **Work list (`.work-list`):** used on the home U of T Blue band (white rules at 20% opacity) and light variant on Partnerships (partner-led rows).
+
+### Long-form post body (`.post-body`)
+- Styles the bare HTML that Markdown and MDX produce (Markdown cannot add role classes, so this is the one place headings are sized by tag, inside the wrapper): 18px/1.7 body capped at 38rem; h2 24–30px, h3 22px, h4 18px; disc and decimal lists with U of T Blue 80 markers; underlined links; blockquotes with a 3px U of T Yellow rule; code in the system mono stack (inline on Cool Gray 25, blocks on white with a 1px hairline and the `github-light` highlighting theme, which passes WCAG AA only on white); tables with mono uppercase heads; figures with 14px muted captions.
+- `.post-wide` lets a figure or chart run to 56rem beside the text column.
+- Charts in interactive posts use the accent colours as keys per the Colors section, read from tokens, never literals.
 
 ### Page Close (`.page-close` & `.home-close`)
 - **Interior pages (`.page-close`):** left-aligned, 1px Cool Gray 50 top rule, 40px top padding, 700 heading (22px–28px), one concise sentence (max 54ch), and page-specific action button(s). Replaces the retired dark-blue `.inverse-cta` card box.

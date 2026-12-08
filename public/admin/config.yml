@@ -9,8 +9,10 @@ backend:
   name: github
   repo: carte-uoft/carte-website
   branch: main
-  # Editors sign in with a fine-grained GitHub token (no OAuth service to run).
-  auth_methods: [token]
+  # "Sign in with GitHub" goes through our own sign-in service (cms-auth/,
+  # see its README); a fine-grained GitHub token still works as a fallback.
+  base_url: https://carte.utoronto.ca/cms-auth
+  auth_methods: [oauth, token]
   commit_messages:
     create: 'blog: create "{{slug}}"'
     update: 'blog: update "{{slug}}"'

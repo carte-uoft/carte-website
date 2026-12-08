@@ -106,3 +106,9 @@ test('CMS config: site-wide media folder set and only .md posts editable', () =>
   assert.match(config, /^\s+extension: md$/m);
   assert.match(config, /^\s+folder: src\/content\/blog$/m);
 });
+
+test('CMS config: GitHub sign-in through our cms-auth service, token as fallback', () => {
+  const config = readFileSync(join(ROOT, 'public/admin/config.yml'), 'utf8');
+  assert.match(config, /^\s+base_url: https:\/\/carte\.utoronto\.ca\/cms-auth$/m);
+  assert.match(config, /^\s+auth_methods: \[oauth, token\]$/m);
+});

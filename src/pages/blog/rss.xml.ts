@@ -6,7 +6,7 @@ export async function GET(context: APIContext) {
   const posts = await getPosts();
   return rss({
     title: 'Carte blog',
-    description: 'Notes, findings and interactive stories from Carte at the University of Toronto.',
+    description: 'Project write-ups and news from Carte at UofT Engineering.',
     site: context.site ?? 'https://carte.utoronto.ca',
     items: posts.map((post) => ({
       title: post.data.title,

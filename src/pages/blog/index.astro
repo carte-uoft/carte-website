@@ -5,7 +5,7 @@ import { getPosts, formatDate, isoDate, formatAuthors } from '../../lib/blog';
 const posts = await getPosts();
 ---
 
-<BaseLayout title="Blog" description="Notes, findings and interactive stories from Carte, the Centre for Analytics and Artificial Intelligence Engineering at the University of Toronto.">
+<BaseLayout title="Blog" description="Project write-ups and news from Carte at UofT Engineering.">
   <link slot="head" rel="alternate" type="application/rss+xml" title="Carte blog" href="/blog/rss.xml" />
 
   <section class="page-hero">
@@ -13,7 +13,7 @@ const posts = await getPosts();
       <div class="lead-measure">
         <h1 class="carte-h1 page-hero-title">Blog</h1>
         <p class="carte-lead text-muted">
-          Notes, findings and interactive stories from Carte's work with faculty, students and partners.
+          Project write-ups and news from Carte at UofT Engineering.
         </p>
       </div>
     </div>
@@ -22,7 +22,7 @@ const posts = await getPosts();
   <section class="band--compact">
     <div class="container">
       {posts.length === 0 ? (
-        <p class="carte-body text-muted section-measure">No posts yet. Check back soon.</p>
+        <p class="carte-body text-muted section-measure">No posts yet.</p>
       ) : (
         <ul class="record-list record-list--dated record-measure">
           {posts.map((post) => (
@@ -43,10 +43,10 @@ const posts = await getPosts();
   <section class="band--close">
     <div class="container">
       <div class="page-close">
-        <h2>Get new posts</h2>
-        <p>Follow the blog in any feed reader, or get in touch about working with Carte.</p>
+        <h2>Stay updated</h2>
+        <p>New posts go out in our RSS feed, and we announce training and events on the mailing list.</p>
         <div class="row">
-          <a class="carte-btn-primary" href="/contact">Contact us</a>
+          <a class="carte-btn-primary" href="/contact#newsletter">Join the mailing list</a>
           <a class="link-arrow" href="/blog/rss.xml">RSS feed →</a>
         </div>
       </div>

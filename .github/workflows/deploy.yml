@@ -104,7 +104,7 @@ jobs:
 
             # Sign-in service for the blog editor: started only once its GitHub
             # App secrets exist, so deploys work before the app is registered.
-            SERVICES="web subscribe-api"
+            SERVICES="web subscribe-api model-guide"
             if [ -n "$CMS_AUTH_CLIENT_ID" ] && [ -n "$CMS_AUTH_CLIENT_SECRET" ]; then
               (umask 077; printf "GITHUB_CLIENT_ID=%s\nGITHUB_CLIENT_SECRET=%s\nALLOWED_DOMAINS=carte.utoronto.ca\n" \
                 "$CMS_AUTH_CLIENT_ID" "$CMS_AUTH_CLIENT_SECRET" > cms-auth.env)
@@ -138,6 +138,14 @@ jobs:
           wp_redirect_headers=$(curl -sSI "https://carte.utoronto.ca/?p=1464" | tr -d '\r')
           echo "$wp_redirect_headers" | grep -qiE '^HTTP/[0-9.]+ 301\b'
           echo "$wp_redirect_headers" | grep -qiE '^location:\s*/students$'
+
+          # Verify /model-guide returns 301 -> /model-guide/ and serves pages + JSON export
+          mg_redirect=$(curl -sSI https://carte.utoronto.ca/model-guide | tr -d '\r')
+          echo "$mg_redirect" | grep -qiE '^HTTP/[0-9.]+ 301\b'
+          echo "$mg_redirect" | grep -qiE '^location:\s*/model-guide/$'
+          curl -fL --retry 5 --retry-delay 10 https://carte.utoronto.ca/model-guide/ > /dev/null
+          curl -fL --retry 3 --retry-delay 5 https://carte.utoronto.ca/model-guide/teaching > /dev/null
+          curl -fL --retry 3 --retry-delay 5 https://carte.utoronto.ca/model-guide/recommendations.json > /dev/null
 
           # Verify HTTP/2-only (no Alt-Svc: h3 advertised)
           home_headers=$(curl -sSI https://carte.utoronto.ca/ | tr -d '\r')

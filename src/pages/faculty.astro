@@ -6,6 +6,7 @@ const sections = [
   { id: 'mitacs-faculty', label: 'Mitacs supervision' },
   { id: 'training', label: 'Faculty bootcamp' },
   { id: 'funding', label: 'Funding applications' },
+  { id: 'model-guide', label: 'Model guide' },
 ];
 const fundingMailto = `mailto:carte@utoronto.ca?subject=${encodeURIComponent('Funding application')}`;
 ---
@@ -76,7 +77,7 @@ const fundingMailto = `mailto:carte@utoronto.ca?subject=${encodeURIComponent('Fu
       </section>
 
       <!-- Funding support -->
-      <section id="funding" class="prose-section prose-section--last scroll-target">
+      <section id="funding" class="prose-section scroll-target">
         <h2 class="carte-h2">NSERC Alliance and Mitacs applications</h2>
         <p class="carte-body-lg">
           We work with faculty preparing NSERC Alliance grants for collaborative research with external organizations, as well as other Mitacs programs, including <a href="https://innovation.mitacs.ca/en/ai-advantage" target="_blank" rel="noopener noreferrer" class="inline-link">AI Advantage</a> and <a href="https://www.mitacs.ca/our-programs/business-strategy-internship/" target="_blank" rel="noopener noreferrer" class="inline-link">Business Strategy Internships</a>.
@@ -89,6 +90,22 @@ const fundingMailto = `mailto:carte@utoronto.ca?subject=${encodeURIComponent('Fu
           <li>Budget planning that fits the program's rules</li>
           <li>Tracking requirements and submission deadlines</li>
         </ul>
+      </section>
+
+      <!-- Model guide -->
+      <section id="model-guide" class="prose-section prose-section--last scroll-target">
+        <h2 class="carte-h2">Carte Model Guide</h2>
+        <p class="carte-body-lg">
+          Practical model recommendations and starter scripts for batch research workflows on laptops, lab GPUs, Digital Research Alliance of Canada clusters, and commercial APIs.
+        </p>
+        <p class="carte-body">
+          For courses and labs, a separate Teaching Guide covers local CPU-only models that run on 8 GB student laptops without a GPU or API keys.
+        </p>
+
+        <div class="mitacs-links">
+          <a class="link-arrow" href="/model-guide/">Open the Model Guide →</a>
+          <a class="link-arrow" href="/model-guide/teaching">Teaching Guide (8 GB laptops) →</a>
+        </div>
       </section>
     </div>
   </div>

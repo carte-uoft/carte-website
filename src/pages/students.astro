@@ -16,6 +16,7 @@ const sections = [
   },
   { id: 'cv-bank', label: 'Student CV bank' },
   { id: 'mailing-list', label: 'Mailing list' },
+  { id: 'model-guide', label: 'Model guide' },
 ];
 
 const cvMailto = "mailto:carte@utoronto.ca?subject=Student CV Bank Submission&body=Hi, I'd like to add my CV to the Student CV Bank.%0D%0A%0D%0AMy research interests include: [Please describe]%0D%0AAvailability: [Full-time/Part-time/Summer/etc.]%0D%0A%0D%0A[Please attach your CV]";
@@ -125,13 +126,26 @@ const cvMailto = "mailto:carte@utoronto.ca?subject=Student CV Bank Submission&bo
       </section>
 
       <!-- Mailing list -->
-      <section id="mailing-list" class="prose-section prose-section--last scroll-target">
+      <section id="mailing-list" class="prose-section scroll-target">
         <h2 class="carte-h2">Opportunities mailing list</h2>
         <p class="carte-body-lg">
           Our mailing list shares applied AI openings from industry partners and UofT professors, including Mitacs projects, paid research assistantships, competitions, workshops, and speaker seminars.
         </p>
 
         <a class="link-arrow" href="/contact#newsletter">Join the mailing list →</a>
+      </section>
+
+      <!-- Model guide -->
+      <section id="model-guide" class="prose-section prose-section--last scroll-target">
+        <h2 class="carte-h2">Carte Model Guide</h2>
+        <p class="carte-body-lg">
+          Tested model picks and starter scripts for running embeddings, extraction, classification, and document parsing on your laptop, a lab GPU, an Alliance cluster, or a commercial API.
+        </p>
+
+        <div class="mitacs-links">
+          <a class="link-arrow" href="/model-guide/">Browse the Model Guide →</a>
+          <a class="link-arrow" href="/model-guide/teaching">8 GB laptop Teaching Guide →</a>
+        </div>
       </section>
     </div>
   </div>

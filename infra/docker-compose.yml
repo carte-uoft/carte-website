@@ -26,6 +26,18 @@ services:
       timeout: 10s
       retries: 3
 
+  model-guide:
+    image: ghcr.io/carte-uoft/carte-model-guide:latest
+    container_name: carte-model-guide
+    restart: unless-stopped
+    networks:
+      - carte-net
+    healthcheck:
+      test: [ "CMD", "wget", "-q", "--spider", "http://localhost/" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
   subscribe-api:
     image: ghcr.io/carte-uoft/carte-website-subscribe-api:latest
     container_name: carte-subscribe-api

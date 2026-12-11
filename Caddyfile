@@ -42,6 +42,12 @@ carte.utoronto.ca {
         reverse_proxy neighbourhoods:80
     }
 
+    # Proxy /model-guide to the carte-model-guide service
+    redir /model-guide /model-guide/ permanent
+    handle_path /model-guide/* {
+        reverse_proxy model-guide:80
+    }
+
     handle /api/subscribe {
         reverse_proxy subscribe-api:3000
     }

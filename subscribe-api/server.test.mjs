@@ -24,6 +24,7 @@ before(async () => {
 });
 
 after(async () => {
+  global.fetch = realFetch;
   await new Promise(resolve => server.close(resolve));
 });
 
@@ -110,4 +111,25 @@ test('returns 500 when Resend API fails', async () => {
 test('returns 404 for unknown routes', async () => {
   const res = await fetch(`http://localhost:${port}/other`, { method: 'POST', body: '{}' });
   assert.equal(res.status, 404);
+});
+
+test('GET and HEAD /healthz return 200', async () => {
+  const res = await fetch(`http://localhost:${port}/healthz`);
+  assert.equal(res.status, 200);
+  const json = await res.json();
+  assert.deepEqual(json, { ok: true });
+  const head = await fetch(`http://localhost:${port}/healthz`, { method: 'HEAD' });
+  assert.equal(head.status, 200);
+});
+
+test('passes an AbortSignal timeout to the Resend fetch', async () => {
+  let capturedSignal;
+  mockFetch = async (url, options) => {
+    capturedSignal = options?.signal;
+    return { ok: true, json: async () => ({}) };
+  };
+
+  const res = await post({ email: 'jane@example.com' });
+  assert.equal(res.status, 200);
+  assert.ok(capturedSignal instanceof AbortSignal, 'Resend fetch must receive an AbortSignal timeout');
 });

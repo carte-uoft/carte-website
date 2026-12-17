@@ -1,101 +1,101 @@
 {
-    servers {
-        protocols h1 h2
-    }
+	servers {
+		protocols h1 h2
+	}
 }
 
 # Redirect www to non-www (canonical URL)
 www.carte.utoronto.ca {
-    redir https://carte.utoronto.ca{uri} permanent
+	redir https://carte.utoronto.ca{uri} permanent
 }
 
 # Main site
 carte.utoronto.ca {
-    encode zstd gzip
+	encode zstd gzip
 
-    # Legacy WordPress URL — the "What is Carte" page is now /about
-    @what_is_carte path /what-is-carte /what-is-carte/
-    redir @what_is_carte /about permanent
+	# Legacy WordPress URL — the "What is Carte" page is now /about
+	@what_is_carte path /what-is-carte /what-is-carte/
+	redir @what_is_carte /about permanent
 
-    # Generative AI Training Program page removed 2026-10-25
-    @genai_program path /genai-training-program /genai-training-program/
-    redir @genai_program /faculty permanent
+	# Generative AI Training Program page removed 2026-10-25
+	@genai_program path /genai-training-program /genai-training-program/
+	redir @genai_program /faculty permanent
 
-    # Mitacs Project Explorer retired — redirect to student opportunities
-    @mitacs_explorer path /mitacs-project-explorer /mitacs-project-explorer/
-    redir @mitacs_explorer /students permanent
+	# Mitacs Project Explorer retired — redirect to student opportunities
+	@mitacs_explorer path /mitacs-project-explorer /mitacs-project-explorer/
+	redir @mitacs_explorer /students permanent
 
-    # Legacy WordPress post ("Internship Opportunities with MITACS") — redirect to student opportunities
-    @wp_mitacs {
-        path /
-        query p=1464
-    }
-    redir @wp_mitacs /students permanent
+	# Legacy WordPress post ("Internship Opportunities with MITACS") — redirect to student opportunities
+	@wp_mitacs {
+		path /
+		query p=1464
+	}
+	redir @wp_mitacs /students permanent
 
-    # Redirect US spelling to Canadian spelling
-    @us_spelling path_regexp us_spelling ^/neighborhoods(/.*)?$
-    redir @us_spelling /neighbourhoods{re.us_spelling.1} permanent
+	# Redirect US spelling to Canadian spelling
+	@us_spelling path_regexp us_spelling ^/neighborhoods(/.*)?$
+	redir @us_spelling /neighbourhoods{re.us_spelling.1} permanent
 
-    # Proxy /neighbourhoods to the toronto-neighbourhoods service
-    redir /neighbourhoods /neighbourhoods/
-    handle_path /neighbourhoods/* {
-        reverse_proxy neighbourhoods:80
-    }
+	# Proxy /neighbourhoods to the toronto-neighbourhoods service
+	redir /neighbourhoods /neighbourhoods/
+	handle_path /neighbourhoods/* {
+		reverse_proxy neighbourhoods:80
+	}
 
-    # Proxy /model-guide to the carte-model-guide service
-    redir /model-guide /model-guide/ permanent
-    handle_path /model-guide/* {
-        reverse_proxy model-guide:80
-    }
+	# Proxy /model-guide to the carte-model-guide service
+	redir /model-guide /model-guide/ permanent
+	handle_path /model-guide/* {
+		reverse_proxy model-guide:80
+	}
 
-    handle /api/subscribe {
-        reverse_proxy subscribe-api:3000
-    }
+	handle /api/subscribe {
+		reverse_proxy subscribe-api:3000
+	}
 
-    # "Sign in with GitHub" for the blog editor (/admin/). The prefix is
-    # stripped so the service sees /auth and /callback (cms-auth/server.mjs).
-    handle_path /cms-auth/* {
-        reverse_proxy cms-auth:3000
-    }
+	# "Sign in with GitHub" for the blog editor (/admin/). The prefix is
+	# stripped so the service sees /auth and /callback (cms-auth/server.mjs).
+	handle_path /cms-auth/* {
+		reverse_proxy cms-auth:3000
+	}
 
-    # Main site
-    handle {
-        root * /srv
-        route {
-            try_files {path}/index.html {path} {path}.html
+	# Main site
+	handle {
+		root * /srv
+		route {
+			try_files {path}/index.html {path} {path}.html
 
-            # Immutable cache for content-hashed Astro assets and self-hosted fonts
-            @immutable path /_astro/* /fonts/*
-            header @immutable Cache-Control "public, max-age=31536000, immutable"
+			# Immutable cache for content-hashed Astro assets and self-hosted fonts
+			@immutable path /_astro/* /fonts/*
+			header @immutable Cache-Control "public, max-age=31536000, immutable"
 
-            # Revalidate HTML documents on every navigation
-            @html path *.html
-            header @html Cache-Control "public, max-age=0, must-revalidate"
+			# Revalidate HTML documents on every navigation
+			@html path *.html
+			header @html Cache-Control "public, max-age=0, must-revalidate"
 
-            # 7-day cache for unhashed static assets
-            @static path /favicon.svg /hero-image.jpg
-            header @static Cache-Control "public, max-age=604800"
+			# 7-day cache for unhashed static assets
+			@static path /favicon.svg /hero-image.jpg
+			header @static Cache-Control "public, max-age=604800"
 
-            file_server
-        }
-    }
+			file_server
+		}
+	}
 
-    # Security headers (global)
-    header {
-        Strict-Transport-Security "max-age=31536000"
-        Permissions-Policy "camera=(), microphone=(), geolocation=()"
-        X-Content-Type-Options "nosniff"
-        X-Frame-Options "DENY"
-        Referrer-Policy "strict-origin-when-cross-origin"
-    }
+	# Security headers (global)
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
 
-    # Handle 404s gracefully
-    handle_errors {
-        respond "{err.status_code} {err.status_text}"
-    }
+	# Handle 404s gracefully
+	handle_errors {
+		respond "{err.status_code} {err.status_text}"
+	}
 }
 
 # Fallback for direct IP access or other hostnames (optional, for testing)
 :80 {
-    redir https://carte.utoronto.ca{uri} permanent
+	redir https://carte.utoronto.ca{uri} permanent
 }

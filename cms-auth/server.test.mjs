@@ -124,3 +124,11 @@ test('oversized request bodies are rejected before reaching the authenticator', 
   });
   assert.equal(res.status, 413);
 });
+
+test('GET and HEAD /healthz return 200', async () => {
+  const res = await get('/healthz');
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), 'ok');
+  const head = await realFetch(base + '/healthz', { method: 'HEAD' });
+  assert.equal(head.status, 200);
+});

@@ -3,8 +3,15 @@ import { createServer } from 'node:http';
 const PORT = process.env.PORT || 3000;
 const MAX_BODY_BYTES = 10_000;
 const MAX_EMAIL_LENGTH = 254;
+const RESEND_TIMEOUT_MS = 10_000;
 
 export async function handleRequest(req, res) {
+  if ((req.method === 'GET' || req.method === 'HEAD') && req.url === '/healthz') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(req.method === 'HEAD' ? undefined : JSON.stringify({ ok: true }));
+    return;
+  }
+
   if (req.method !== 'POST' || req.url !== '/api/subscribe') {
     res.writeHead(404, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ error: 'Not found' }));
@@ -47,6 +54,7 @@ export async function handleRequest(req, res) {
       'https://api.resend.com/contacts',
       {
         method: 'POST',
+        signal: AbortSignal.timeout(RESEND_TIMEOUT_MS),
         headers: {
           Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
           'Content-Type': 'application/json',

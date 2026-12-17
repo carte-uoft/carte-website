@@ -99,8 +99,8 @@ jobs:
           script: |
             cd ~/carte
 
-            # Write env file for subscribe-api
-            printf "RESEND_API_KEY=%s\n" "$RESEND_API_KEY" > .env
+            # Write env file for subscribe-api (rm first so an existing 0664 file becomes 0600)
+            (umask 077; rm -f .env && printf "RESEND_API_KEY=%s\n" "$RESEND_API_KEY" > .env)
 
             # Sign-in service for the blog editor: started only once its GitHub
             # App secrets exist, so deploys work before the app is registered.

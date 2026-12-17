@@ -8,4 +8,5 @@ RUN npm run build
 FROM caddy:alpine
 COPY --from=builder /app/dist /srv
 COPY Caddyfile /etc/caddy/Caddyfile
-HEALTHCHECK CMD wget -q --spider --no-check-certificate --header="Host: carte.utoronto.ca" https://localhost/ || exit 1
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
+  CMD wget -q --spider http://127.0.0.1:2019/config/ || exit 1

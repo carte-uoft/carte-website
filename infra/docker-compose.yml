@@ -4,6 +4,7 @@ services:
   web:
     image: ghcr.io/carte-uoft/carte-website:latest
     container_name: carte-web
+    init: true
     restart: unless-stopped
     ports:
       - "80:80"

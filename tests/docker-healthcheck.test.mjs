@@ -44,13 +44,50 @@ function getComposeServiceBlock(compose, serviceName) {
   return body.join('\n');
 }
 
-test('docker-compose web service enables init: true to reap orphaned child processes', () => {
+test('docker-compose services omit obsolete version and enable init: true', () => {
   const compose = readFileSync(join(ROOT, 'infra/docker-compose.yml'), 'utf8');
-  const webBlock = getComposeServiceBlock(compose, 'web');
-  assert.ok(webBlock, 'infra/docker-compose.yml must define a web service');
+  assert.doesNotMatch(
+    compose,
+    /^version:/m,
+    'infra/docker-compose.yml should omit the obsolete top-level version attribute',
+  );
+  for (const service of ['web', 'neighbourhoods', 'model-guide', 'subscribe-api', 'cms-auth']) {
+    const block = getComposeServiceBlock(compose, service);
+    assert.ok(block, `infra/docker-compose.yml must define a ${service} service`);
+    assert.match(
+      block,
+      /^    init:\s*true\b/m,
+      `${service} service must set init: true so Docker runs tini as PID 1 to reap orphans`,
+    );
+  }
+});
+
+test('docker-compose Node services define plain-HTTP /healthz healthchecks', () => {
+  const compose = readFileSync(join(ROOT, 'infra/docker-compose.yml'), 'utf8');
+  for (const service of ['subscribe-api', 'cms-auth']) {
+    const block = getComposeServiceBlock(compose, service);
+    assert.ok(block, `infra/docker-compose.yml must define a ${service} service`);
+    assert.match(block, /^    healthcheck:/m, `${service} must define a healthcheck`);
+    assert.match(
+      block,
+      /http:\/\/127\.0\.0\.1:3000\/healthz/,
+      `${service} healthcheck should probe http://127.0.0.1:3000/healthz`,
+    );
+  }
+});
+
+test('Node service Dockerfiles run as non-root USER node', () => {
+  for (const path of ['subscribe-api/Dockerfile', 'cms-auth/Dockerfile']) {
+    const dockerfile = readFileSync(join(ROOT, path), 'utf8');
+    assert.match(dockerfile, /^USER node$/m, `${path} must drop root privileges with USER node`);
+  }
+});
+
+test('deploy workflow writes .env with restrictive permissions (umask 077)', () => {
+  const workflow = readFileSync(join(ROOT, '.github/workflows/deploy.yml'), 'utf8');
   assert.match(
-    webBlock,
-    /^    init:\s*true\b/m,
-    'web service must set init: true so Docker runs tini as PID 1 to reap orphans',
+    workflow,
+    /\(umask 077;[^\n]*RESEND_API_KEY[^\n]*>\s*\.env\)/,
+    'deploy.yml must write .env under umask 077 so RESEND_API_KEY is not world-readable',
   );
 });

@@ -16,6 +16,12 @@ const MAX_BODY_BYTES = 10_000;
 export function createHandler(env) {
   return async (req, res) => {
     try {
+      if ((req.method === 'GET' || req.method === 'HEAD') && req.url === '/healthz') {
+        res.writeHead(200, { 'Content-Type': 'text/plain' });
+        res.end(req.method === 'HEAD' ? undefined : 'ok');
+        return;
+      }
+
       let body;
       if (req.method !== 'GET' && req.method !== 'HEAD') {
         const chunks = [];
